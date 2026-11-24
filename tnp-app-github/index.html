@@ -1196,7 +1196,15 @@ const PROG_PROD={
  MENOPAUSIA:"plan_menopausia",
  LIFESTYLE:"plan_lifestyle",
 };
-/* Estado al 17 de noviembre de 2026. LA VENTA ESTA ABIERTA.
+/* Estado al 23 de noviembre de 2026. LA VENTA ESTA CERRADA OTRA VEZ.
+   Juan la cerro el 23 de noviembre: pidio que ningun boton de ningun plan
+   quede activo. Estuvo abierta del 17 al 23 de noviembre y NADIE compro en
+   esos seis dias (verificado en la tabla `compras`), asi que cerrar no dejo
+   a ningun cliente a medias.
+   La plomeria sigue intacta y probada: para reabrir basta poner
+   VENTA_ABIERTA = true aqui y volver a poner los botones del sitio
+   (carpeta tnp-sitio/ del mismo repo). No hay nada mas que tocar.
+   -- lo de abajo sigue siendo cierto --
    Los 7 productos estan en Stripe, cuenta "Tu Nuevo Plan"
    (acct_1UNIfoI9LezkSoCM), en PRODUCCION, cada uno con su lookup key igual
    al id de aqui (plan_peso, plan_lifestyle, ...), y los 7 price_id de
@@ -1239,7 +1247,7 @@ const planDeProg=p=>PROG_PROD[p]||null;
    equivocado, o el producto equivocado.
    Cuando Juan acomode los seis productos: poner esto en true. Es el unico
    cambio necesario — la venta abre completa por los mismos botones. */
-const VENTA_ABIERTA=true;
+const VENTA_ABIERTA=false;
 function hojaProximamente(){
  sheet(`<h3>Muy pronto</h3>
   <div class="sm" style="margin-top:7px">Los programas abren en unos días. Todavía no se puede comprar aquí.</div>
