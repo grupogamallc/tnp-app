@@ -1196,7 +1196,17 @@ const PROG_PROD={
  MENOPAUSIA:"plan_menopausia",
  LIFESTYLE:"plan_lifestyle",
 };
-/* Estado al 23 de noviembre de 2026. LA VENTA ESTA CERRADA OTRA VEZ.
+/* Estado al 30 de noviembre de 2026. LA VENTA ESTA ABIERTA.
+   Juan aprobo Plan Ligero, Lifestyle y Plena el 30 de noviembre, tomando el
+   visto bueno en lugar de la nutriologa: ella no ha contestado desde el 13 de
+   noviembre. Detalle en claude/aprobacion-de-juan-30nov.md.
+   En el sitio quedan abiertos 4 botones: Desinflama, Plan Ligero, Amigo GLP-1
+   y Plena. BODY RECOMP SIGUE EN "PROXIMAMENTE" porque no tiene ni un video de
+   ejercicio. Lifestyle esta aprobado pero no tiene boton: se desbloquea al
+   terminar otro programa.
+   Para cerrar otra vez: VENTA_ABIERTA = false aqui, y los botones del sitio
+   de vuelta a "Proximamente" (carpeta tnp-sitio/ del mismo repo).
+   -- lo de abajo sigue siendo cierto --
    Juan la cerro el 23 de noviembre: pidio que ningun boton de ningun plan
    quede activo. Estuvo abierta del 17 al 23 de noviembre y NADIE compro en
    esos seis dias (verificado en la tabla `compras`), asi que cerrar no dejo
@@ -1247,7 +1257,7 @@ const planDeProg=p=>PROG_PROD[p]||null;
    equivocado, o el producto equivocado.
    Cuando Juan acomode los seis productos: poner esto en true. Es el unico
    cambio necesario — la venta abre completa por los mismos botones. */
-const VENTA_ABIERTA=false;
+const VENTA_ABIERTA=true;
 function hojaProximamente(){
  sheet(`<h3>Muy pronto</h3>
   <div class="sm" style="margin-top:7px">Los programas abren en unos días. Todavía no se puede comprar aquí.</div>
