@@ -60,6 +60,29 @@ module.exports = async (req, res) => {
         const pagado = o.payment_status === "paid" || o.payment_status === "no_payment_required";
         if (!pagado) break;
         const r = await L.activarCompra({ sesion: o });
+        /* Una consulta no abre acceso: el correo lleva al calendario. */
+        if (r.esConsulta) {
+          try {
+            if (r.urlAgenda) {
+              await L.correo(r.correo, "Agenda tu consulta",
+                L.plantilla("Tu pago quedó confirmado.",
+                  ["Ya tienes tu " + r.nombreProducto + " pagada.",
+                   "Lo único que falta es elegir el día y la hora que te acomoden. Toca el botón y escoge tu cita."],
+                  "Agendar mi cita", r.urlAgenda),
+                "Tu pago quedó confirmado. Agenda tu cita aquí: " + r.urlAgenda);
+            } else {
+              /* Sin calendario configurado no se manda un correo roto: se avisa. */
+              console.error("consulta sin url_agenda", r.correo);
+              await L.correo(r.correo, "Tu pago quedó confirmado",
+                L.plantilla("Tu pago quedó confirmado.",
+                  ["Ya tienes tu " + r.nombreProducto + " pagada.",
+                   "En un momento te contactamos para agendar tu cita. Si prefieres, escríbenos a info@tunuevoplan.com."],
+                  null, null),
+                "Tu pago quedó confirmado. En un momento te contactamos para agendar.");
+            }
+          } catch (e) { console.error("correo de consulta", e && e.message); }
+          break;
+        }
         /* El correo de acceso: Stripe manda el recibo, pero no puede mandar la
            llave del producto. Va fuera del camino critico — si falla, el acceso
            ya quedo dado y la persona puede entrar pidiendo otra liga. */
