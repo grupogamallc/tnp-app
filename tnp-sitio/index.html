@@ -37,6 +37,22 @@
 .presInc li{display:flex;gap:10px;align-items:flex-start;font-size:13.8px;line-height:1.45}
 .presInc li svg{flex:none;width:17px;height:17px;margin-top:2px;color:var(--salvia-tx)}
 .presFoot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--borde);padding-top:20px}
+/* Tres maneras de entrar: pagar la consulta, pagar la evaluacion, o llamar.
+   La llamada es un tel: de verdad para que marque desde el celular. */
+.tresOp{border-top:1px solid var(--borde);padding-top:20px;display:grid;gap:10px}
+.tresOpTit{font-family:var(--sans);font-weight:800;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--gris)}
+.opc{display:grid;grid-template-columns:1fr auto;gap:12px 14px;align-items:center;background:#fff;border:1px solid var(--borde);border-radius:16px;padding:14px 16px}
+.opc b{display:block;font-family:var(--sans);font-size:14.5px;color:var(--tinta)}
+.opc span{display:block;font-size:12.2px;color:var(--gris);line-height:1.42;margin-top:3px}
+.opc .pz{font-family:var(--sans);font-weight:800;font-size:18px;color:var(--coral-tx);white-space:nowrap}
+.opc .pz.libre{color:var(--salvia-tx);font-size:13.5px;letter-spacing:.02em}
+.opc .btn{grid-column:1/-1;width:100%;padding:13px 20px;font-size:14.5px}
+@media(min-width:620px){
+  .opc{grid-template-columns:1fr auto auto}
+  /* anchos fijos para que los tres botones queden alineados en columna */
+  .opc .btn{grid-column:auto;width:auto;min-width:228px}
+  .opc .pz{min-width:72px;text-align:right}
+}
 .presFoot .precio{display:flex;align-items:baseline;gap:8px}
 .presFoot .precio b{font-family:var(--serif);font-weight:700;font-size:33px;letter-spacing:-.02em;color:var(--tinta)}
 .presFoot .precio small{font-size:13px;color:var(--gris)}
@@ -293,20 +309,20 @@
     </article>
 
   </div>
-  <p class="compara">Desinflama 10 Días es un pago único; los demás son mensuales y se renuevan cada mes. Los botones de compra se activan muy pronto — la página ya está en vivo con todos los programas.</p>
+  <p class="compara">Desinflama 10 Días es un pago único; los demás son mensuales y se renuevan cada mes. Puedes cancelar cuando quieras desde la app y el cobro se detiene al siguiente mes.</p>
 </div></section>
 
-<!-- ======================= CONSULTA PRESENCIAL ======================= -->
+<!-- ======================= CONSULTA INICIAL (presencial) ======================= -->
 <section class="sec presc" id="presencial"><div class="wrap ancho">
   <div class="cab centro rev presCab">
     <p class="kick">¿La prefieres cara a cara?</p>
     <h2 class="d2">También en persona,<br>en Dallas.</h2>
   </div>
   <div class="presCard rev r1">
-    <div class="presFoto"><img src="/img/plan-presencial.jpg" alt="Consulta presencial con la nutrióloga en el consultorio de Dallas" loading="lazy"></div>
+    <div class="presFoto"><img src="/img/plan-presencial.jpg" alt="Consulta inicial con la nutrióloga en el consultorio de Dallas" loading="lazy"></div>
     <div class="presTx">
       <span class="presBadge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Presencial · Dallas, TX</span>
-      <h3 class="presTit">Consulta Presencial<span>Método &ldquo;Skinny Sekret&rdquo;</span></h3>
+      <h3 class="presTit">Consulta Inicial<span>Método &ldquo;Skinny Sekret&rdquo;</span></h3>
       <p class="presLede">Bajar de peso es un proceso de tres dimensiones: <b>cuerpo, mente y espíritu</b>. Una consulta holística, en persona y bilingüe, donde armamos tu plan alrededor de ti — sin dejar de comer comida real.</p>
       <div class="presPil">
         <div><b>Cuerpo</b><span>Nutrición de precisión y energía</span></div>
@@ -320,11 +336,25 @@
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Suplementación profesional opcional</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Atención bilingüe (español e inglés)</li>
       </ul>
-      <div class="presFoot">
-        <div class="precio"><b>$200</b><small>la consulta</small></div>
-        <button class="btn prox" type="button" disabled>Próximamente</button>
+      <div class="tresOp">
+        <p class="tresOpTit">Elige cómo empezar</p>
+        <div class="opc">
+          <div><b>Consulta Inicial</b><span>En persona, en Dallas. El método completo: cuerpo, mente y espíritu.</span></div>
+          <div class="pz">$200</div>
+          <button class="btn" type="button" data-prod="consulta_presencial" data-nom="Consulta Inicial" data-tipo="consulta">Agendar y pagar</button>
+        </div>
+        <div class="opc">
+          <div><b>Evaluación con InBody</b><span>En persona. Medimos tu composición corporal y te explicamos qué significa.</span></div>
+          <div class="pz">$50</div>
+          <button class="btn" type="button" data-prod="consulta_evaluacion" data-nom="Evaluación con InBody" data-tipo="consulta">Agendar y pagar</button>
+        </div>
+        <div class="opc">
+          <div><b>Llamada de información</b><span>¿Tienes dudas antes de decidir? Márcanos y te contamos.</span></div>
+          <div class="pz libre">Sin costo</div>
+          <a class="btn fantasma" href="tel:+19727857171"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg>Llamar (972) 785-7171</a>
+        </div>
       </div>
-      <p class="presNota">La consulta presencial es acompañamiento nutricional y no sustituye la atención de tu médico. Los resultados varían.</p>
+      <p class="presNota">La consulta inicial y la evaluación son acompañamiento nutricional y no sustituyen la atención de tu médico. Los resultados varían.</p>
     </div>
   </div>
 
@@ -497,10 +527,7 @@
   <div id="cmpErr" class="err" style="display:none"></div>
   <button class="ir" id="cmpIr">Continuar al pago</button>
   <button class="cancel" id="cmpNo">Ahora no</button>
-  <p class="fina"><strong>Todas las ventas son finales: los planes no tienen reembolso.</strong>
-  Puedes cancelar cuando quieras desde la app y el cobro se detiene al siguiente mes.<br>
-  El pago lo procesa Stripe en su propia página: tu tarjeta nunca pasa por aquí.
-  Al continuar aceptas los <a href="/terminos.html">Términos</a>, la <a href="/reembolsos.html">Política de reembolsos</a> y el <a href="/privacidad.html">Aviso de privacidad</a>.</p>
+  <p class="fina" id="cmpFina"></p>
 </div></div>
 <script>
 (function(){
@@ -509,15 +536,31 @@
      sub=document.getElementById("cmpSub"), nom=document.getElementById("cmpNom"),
      mail=document.getElementById("cmpMail"), err=document.getElementById("cmpErr"),
      ir=document.getElementById("cmpIr"), no=document.getElementById("cmpNo");
- var prod=null;
- function abrir(p,n){prod=p;tit.textContent=n;sub.textContent="Te pedimos solo esto. La cuenta se crea sola cuando tu pago se confirma.";
+ var fina=document.getElementById("cmpFina");
+ var prod=null, esConsulta=false;
+ /* Una consulta NO abre cuenta en la app ni se renueva: se paga una vez y se
+    agenda. Prometerle acceso o cancelacion seria mentirle. (30 nov 2026) */
+ var LEGAL_PLAN='<strong>Todas las ventas son finales: los planes no tienen reembolso.</strong> '+
+   'Puedes cancelar cuando quieras desde la app y el cobro se detiene al siguiente mes.<br>'+
+   'El pago lo procesa Stripe en su propia página: tu tarjeta nunca pasa por aquí. ';
+ var LEGAL_CON='Es un pago único. La consulta no da acceso a la app: es tiempo con nosotros. '+
+   'Si necesitas cambiar tu cita, la puedes reagendar desde el mismo calendario.<br>'+
+   'El pago lo procesa Stripe en su propia página: tu tarjeta nunca pasa por aquí. ';
+ var LEGAL_LIGAS='Al continuar aceptas los <a href="/terminos.html">Términos</a>, '+
+   'la <a href="/reembolsos.html">Política de reembolsos</a> y el '+
+   '<a href="/privacidad.html">Aviso de privacidad</a>.';
+ function abrir(p,n,t){prod=p;tit.textContent=n;esConsulta=(t==="consulta");
+  sub.textContent=esConsulta
+   ? "Te pedimos solo esto. Cuando tu pago se confirme te llega un correo con el calendario para que elijas el día y la hora de tu cita."
+   : "Te pedimos solo esto. La cuenta se crea sola cuando tu pago se confirma.";
+  fina.innerHTML=(esConsulta?LEGAL_CON:LEGAL_PLAN)+LEGAL_LIGAS;
   err.style.display="none";ir.disabled=false;ir.textContent="Continuar al pago";
   bg.classList.add("on");setTimeout(function(){mail.focus()},60)}
  function cerrar(){bg.classList.remove("on")}
  function fallo(m){err.textContent=m;err.style.display="block";ir.disabled=false;ir.textContent="Continuar al pago"}
  document.addEventListener("click",function(e){
   var b=e.target.closest("[data-prod]");
-  if(b){abrir(b.dataset.prod,b.dataset.nom||"Empezar");return}
+  if(b){abrir(b.dataset.prod,b.dataset.nom||"Empezar",b.dataset.tipo||"");return}
   if(e.target===bg)cerrar();
  });
  no.addEventListener("click",cerrar);
@@ -527,7 +570,7 @@
  });
  ir.addEventListener("click",function(){
   var m=(mail.value||"").trim();
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){fallo("Escribe un correo válido. Ahí te llega tu acceso.");mail.focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){fallo("Escribe un correo válido. "+(esConsulta?"Ahí te llega el calendario para agendar.":"Ahí te llega tu acceso."));mail.focus();return}
   ir.disabled=true;ir.textContent="Abriendo el pago…";err.style.display="none";
   fetch(API+"/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},
     body:JSON.stringify({producto:prod,correo:m,nombre:(nom.value||"").trim()})})
