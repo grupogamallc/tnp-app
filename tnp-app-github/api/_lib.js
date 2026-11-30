@@ -202,6 +202,7 @@ function plantilla(titulo, parrafos, textoBoton, liga) {
 <p style="margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#E94B3C">Tu Nuevo Plan</p>
 <h1 style="margin:0 0 18px;font-size:25px;line-height:1.2;color:#111827;font-weight:800">${titulo}</h1>
 ${cuerpo}
+${(liga && textoBoton) ? `
 <!-- boton con tabla y color solido: Outlook ignora los degradados -->
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0"><tr>
 <td align="center" bgcolor="#E94B3C" style="border-radius:999px">
@@ -210,6 +211,7 @@ ${cuerpo}
 <p style="margin:0 0 6px;font-size:12px;color:#6B7280">Si el boton no funciona, copia y pega esta direccion:</p>
 <p style="margin:0 0 20px;font-size:12px;color:#1E3A8A;word-break:break-all">${liga}</p>
 <p style="margin:0;font-size:12px;line-height:1.6;color:#9CA3AF">Esta liga sirve una sola vez. Si no pediste esto, puedes ignorar el correo.</p>
+` : ``}
 </td></tr></table>
 <p style="margin:16px 0 0;font-size:11px;color:#9CA3AF;font-family:-apple-system,sans-serif">Tu Nuevo Plan &middot; tunuevoplan.com</p>
 </td></tr></table></body></html>`;
@@ -264,8 +266,17 @@ async function activarCompra({ sesion, suscripcion }) {
   if (!correoCompra) throw new Error("la sesion no trae correo");
 
   const productoId = (sesion.metadata && sesion.metadata.producto) || null;
-  const prod = productoId ? unaFila(await dbSel("productos", "select=id,tipo&id=eq." + encodeURIComponent(productoId))) : null;
+  const prod = productoId ? unaFila(await dbSel("productos", "select=id,nombre,tipo,url_agenda&id=eq." + encodeURIComponent(productoId))) : null;
   const nivel = prod ? ({ app: "app", plan: "plan", top: "top" }[prod.tipo] || "plan") : "plan";
+
+  /* UNA CONSULTA NO ES UN PLAN (decision de Juan, 30 nov 2026).
+     Quien paga una consulta compro TIEMPO EN EL CONSULTORIO, no acceso a la
+     app. Antes caia en el "|| plan" de la linea de arriba y se le abria una
+     membresia y le llegaba "Ya tienes acceso": las dos cosas falsas.
+     Aqui se registra la compra y se para. El correo que recibe lleva al
+     calendario de GoHighLevel, y el agendado y el seguimiento los maneja la
+     clinica. */
+  const esConsulta = !!(prod && prod.tipo === "consulta");
 
   const sub = suscripcion || (sesion.subscription
     ? await stripe("/subscriptions/" + sesion.subscription).catch(() => null) : null);
@@ -285,6 +296,13 @@ async function activarCompra({ sesion, suscripcion }) {
     termina: hasta,
     actualizado: new Date().toISOString(),
   }], "stripe_session");
+
+  /* Una consulta termina aqui: compra registrada, sin cuenta y sin membresia. */
+  if (esConsulta) {
+    return { correo: correoCompra, esConsulta: true,
+             urlAgenda: (prod && prod.url_agenda) || null,
+             nombreProducto: (prod && prod.nombre) || "tu consulta" };
+  }
 
   /* 2. la cuenta: si no existe, se crea. El pago es el registro. */
   let u = await usuarioPorCorreo(correoCompra);
@@ -308,7 +326,7 @@ async function activarCompra({ sesion, suscripcion }) {
   await dbUpd("compras", "stripe_session=eq." + encodeURIComponent(sesion.id), { perfil_id: uid })
     .catch(() => {});
 
-  return { uid, correo: correoCompra, nueva, nivel, hasta };
+  return { uid, correo: correoCompra, nueva, nivel, hasta, esConsulta: false };
 }
 
 module.exports = {
