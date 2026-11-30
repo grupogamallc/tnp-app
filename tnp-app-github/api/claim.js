@@ -25,6 +25,14 @@ module.exports = async (req, res) => {
     if (!pagada) { res.status(402).json({ error: "no_pagada", mensaje: "Ese pago todavía no se confirma." }); return; }
 
     const r = await L.activarCompra({ sesion });
+
+    /* Una consulta no tiene a donde entrar: se manda al calendario. */
+    if (r.esConsulta) {
+      res.status(200).json({ url: r.urlAgenda || (L.SITIO_URL + "/#presencial"),
+                             correo: r.correo, consulta: true });
+      return;
+    }
+
     const liga = await L.ligaDeEntrada(r.correo, "magiclink");
     res.status(200).json({ url: liga, correo: r.correo });
 
