@@ -211,7 +211,7 @@
         </ul>
         <div class="precio"><b>$39.99</b><small class="uni">pago único</small></div>
         <p class="aldia">No es suscripción · los 10 días completos</p>
-        <button class="btn" type="button" data-prod="plan_desinflamar" data-nom="Desinflama 10 Días">Empezar ahora</button>
+        <button class="btn fantasma prox" type="button" disabled>Próximamente</button>
       </div>
     </article>
 
@@ -230,7 +230,7 @@
         </ul>
         <div class="precio"><b>$69.99</b><small>/mes</small></div>
         <p class="aldia">$2.33 al día</p>
-        <button class="btn" type="button" data-prod="plan_peso" data-nom="Plan Ligero">Empezar ahora</button>
+        <button class="btn fantasma prox" type="button" disabled>Próximamente</button>
       </div>
     </article>
 
@@ -268,7 +268,7 @@
         </ul>
         <div class="precio"><b>$69.99</b><small>/mes</small></div>
         <p class="aldia">$2.33 al día</p>
-        <button class="btn" type="button" data-prod="plan_glp1" data-nom="Amigo GLP-1">Empezar ahora</button>
+        <button class="btn fantasma prox" type="button" disabled>Próximamente</button>
       </div>
     </article>
 
@@ -287,7 +287,7 @@
         </ul>
         <div class="precio"><b>$69.99</b><small>/mes</small></div>
         <p class="aldia">$2.33 al día</p>
-        <button class="btn" type="button" data-prod="plan_menopausia" data-nom="Plena">Empezar ahora</button>
+        <button class="btn fantasma prox" type="button" disabled>Próximamente</button>
       </div>
     </article>
 
@@ -309,7 +309,7 @@
     </article>
 
   </div>
-  <p class="compara">Desinflama 10 Días es un pago único; los demás son mensuales y se renuevan cada mes. Puedes cancelar cuando quieras desde la app y el cobro se detiene al siguiente mes.</p>
+  <p class="compara">Desinflama 10 Días es un pago único; los demás son mensuales y se renuevan cada mes. Los botones de compra se activan muy pronto — la página ya está en vivo con todos los programas.</p>
 </div></section>
 
 <!-- ======================= CONSULTA INICIAL (presencial) ======================= -->
@@ -341,12 +341,12 @@
         <div class="opc">
           <div><b>Consulta Inicial</b><span>En persona, en Dallas. El método completo: cuerpo, mente y espíritu.</span></div>
           <div class="pz">$200</div>
-          <button class="btn" type="button" data-prod="consulta_presencial" data-nom="Consulta Inicial" data-tipo="consulta">Agendar y pagar</button>
+          <button class="btn prox" type="button" disabled>Próximamente</button>
         </div>
         <div class="opc">
           <div><b>Evaluación con InBody</b><span>En persona. Medimos tu composición corporal y te explicamos qué significa.</span></div>
           <div class="pz">$50</div>
-          <button class="btn" type="button" data-prod="consulta_evaluacion" data-nom="Evaluación con InBody" data-tipo="consulta">Agendar y pagar</button>
+          <button class="btn prox" type="button" disabled>Próximamente</button>
         </div>
         <div class="opc">
           <div><b>Llamada de información</b><span>¿Tienes dudas antes de decidir? Márcanos y te contamos.</span></div>
@@ -371,7 +371,7 @@
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Atención cercana y totalmente personalizada</li>
       </ul>
       <div class="presFoot">
-        <span class="presShop">Contáctanos para más información.</span>
+        <div class="precio"><b>$2,000</b><small>/mes</small></div>
         <button class="btn prox" type="button" disabled>Próximamente</button>
       </div>
     </div>
@@ -546,14 +546,18 @@
  var LEGAL_CON='Es un pago único. La consulta no da acceso a la app: es tiempo con nosotros. '+
    'Si necesitas cambiar tu cita, la puedes reagendar desde el mismo calendario.<br>'+
    'El pago lo procesa Stripe en su propia página: tu tarjeta nunca pasa por aquí. ';
+ var LEGAL_CON_MES='Es una suscripción mensual. No da acceso a la app: es tiempo con Stephanie. '+
+   'Puedes cancelar cuando quieras y el cobro se detiene al siguiente mes.<br>'+
+   'El pago lo procesa Stripe en su propia página: tu tarjeta nunca pasa por aquí. ';
  var LEGAL_LIGAS='Al continuar aceptas los <a href="/terminos.html">Términos</a>, '+
    'la <a href="/reembolsos.html">Política de reembolsos</a> y el '+
    '<a href="/privacidad.html">Aviso de privacidad</a>.';
- function abrir(p,n,t){prod=p;tit.textContent=n;esConsulta=(t==="consulta");
+ function abrir(p,n,t){prod=p;tit.textContent=n;
+  var mensual=(t==="consulta-mes"); esConsulta=mensual||(t==="consulta");
   sub.textContent=esConsulta
    ? "Te pedimos solo esto. Cuando tu pago se confirme te llega un correo con el calendario para que elijas el día y la hora de tu cita."
    : "Te pedimos solo esto. La cuenta se crea sola cuando tu pago se confirma.";
-  fina.innerHTML=(esConsulta?LEGAL_CON:LEGAL_PLAN)+LEGAL_LIGAS;
+  fina.innerHTML=(mensual?LEGAL_CON_MES:(esConsulta?LEGAL_CON:LEGAL_PLAN))+LEGAL_LIGAS;
   err.style.display="none";ir.disabled=false;ir.textContent="Continuar al pago";
   bg.classList.add("on");setTimeout(function(){mail.focus()},60)}
  function cerrar(){bg.classList.remove("on")}
