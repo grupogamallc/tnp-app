@@ -68,10 +68,15 @@
 .cierre{background:var(--sup);border:1px solid var(--borde);border-radius:26px;padding:clamp(24px,4vw,38px);margin-top:30px}
 .cierre h3{font-family:var(--serif);font-weight:700;font-size:clamp(23px,4vw,30px);line-height:1.12;color:var(--tinta)}
 .cierre .precioG{display:flex;align-items:baseline;gap:9px;margin-top:18px}
-.cierre .precioG b{font-family:var(--sans);font-weight:800;font-size:40px;color:var(--coral-tx);line-height:1}
+.cierre .precioG b{font-family:var(--serif);font-weight:700;font-size:40px;color:var(--tinta);line-height:1;letter-spacing:-.022em;font-variant-numeric:tabular-nums}
 .cierre .precioG small{font-size:14px;color:var(--gris)}
 .cierre .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .cierre .nota2{font-size:12.5px;color:var(--gris);margin-top:16px;line-height:1.55}
+.evalCaja{background:var(--papel);border:1px solid var(--borde);border-radius:20px;padding:22px 24px;margin-top:20px;scroll-margin-top:90px}
+.evalCaja b{display:block;font-family:var(--serif);font-weight:700;font-size:21px;color:var(--tinta);letter-spacing:-.02em}
+.evalCaja .pzev{font-family:var(--serif);font-weight:700;font-size:21px;color:var(--tinta);font-variant-numeric:tabular-nums}
+.evalCaja p{font-size:14px;color:var(--gris);line-height:1.55;margin-top:9px}
+.evalCaja .btn{margin-top:17px;padding:13px 24px;font-size:14.5px}
 
 /* la palomita de las listas vive en el <style> del index, no en base.css:
    sin esto los checks salen del tamaño de un camión */
@@ -189,19 +194,23 @@
       <a class="btn fantasma" href="tel:+19727857171"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg>Llamar (972) 785-7171</a>
     </div>
     <p class="nota2" style="font-style:italic">Esta consulta también puede ser hecha de manera virtual.</p>
-    <p class="nota2" id="evaluacion">También puedes empezar con una <b>Evaluación con InBody</b> de $50: medimos tu composición corporal y te explicamos qué significa. Pregúntanos en la llamada o déjanos tus datos aquí abajo.</p>
+    <div class="evalCaja" id="evaluacion">
+      <b>Evaluación con InBody · <span class="pzev">$50</span></b>
+      <p>¿Prefieres empezar más ligero? Medimos tu composición corporal con InBody —grasa, músculo y agua— y te explicamos qué significan tus números, en persona y en Dallas. Es un pago único y no incluye el plan completo de la consulta inicial.</p>
+      <button class="btn" type="button" data-prod="consulta_evaluacion" data-nom="Evaluación con InBody" data-tipo="consulta">Agendar y pagar</button>
+    </div>
   </div>
 </div></section>
 
 <!-- ======================= CONTACTO ======================= -->
 <section class="sec" id="contacto" style="background:var(--sup);border-block:1px solid var(--borde)"><div class="wrap ancho">
-  <div class="cab centro rev">
+  <div class="cab centro">
     <p class="kick">Contacto</p>
     <h2 class="d2">¿Tienes dudas?<br>Aquí estamos.</h2>
     <p class="lede">Déjanos tus datos y te buscamos nosotros. O márcanos — contestamos en horario de clínica.</p>
   </div>
 
-  <div class="cont rev r1" style="margin-top:30px">
+  <div class="cont" style="margin-top:30px">
     <div class="contDatos">
       <div class="contDato">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
