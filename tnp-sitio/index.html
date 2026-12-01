@@ -37,6 +37,10 @@
 .presInc li{display:flex;gap:10px;align-items:flex-start;font-size:13.8px;line-height:1.45}
 .presInc li svg{flex:none;width:17px;height:17px;margin-top:2px;color:var(--salvia-tx)}
 .presFoot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--borde);padding-top:20px}
+.presSub{font-family:var(--sans);font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gris);margin-top:18px;margin-bottom:-4px}
+.virtual{font-size:12.5px;color:var(--gris);margin-top:8px;font-style:italic}
+.masinf{color:var(--coral-tx);font-weight:600;text-decoration:none}
+.masinf:hover{text-decoration:underline}
 /* Tres maneras de entrar: pagar la consulta, pagar la evaluacion, o llamar.
    La llamada es un tel: de verdad para que marque desde el celular. */
 .tresOp{border-top:1px solid var(--borde);padding-top:20px;display:grid;gap:10px}
@@ -78,6 +82,36 @@
 .redes .et{font:600 11.5px/1 var(--logo);letter-spacing:.16em;text-transform:uppercase;
  color:var(--gris);opacity:.75;margin-right:5px}
 @media (max-width:520px){.redes{gap:9px}.redes a{width:38px;height:38px}}
+/* ---- la cápsula de informes, igual en todas las páginas ---- */
+.cont{display:grid;gap:18px}
+@media(min-width:900px){.cont{grid-template-columns:.9fr 1.1fr;gap:26px;align-items:start}}
+.contDatos{background:var(--sup);border:1px solid var(--borde);border-radius:24px;padding:26px}
+.contDato{display:flex;gap:13px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--borde)}
+.contDato:last-child{border-bottom:0;padding-bottom:0}
+.contDato:first-child{padding-top:0}
+.contDato svg{flex:none;width:19px;height:19px;color:var(--coral-tx);margin-top:2px}
+.contDato .et2{display:block;font-family:var(--sans);font-weight:800;font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--gris)}
+.contDato a,.contDato span.v{display:block;font-size:15.5px;color:var(--tinta);text-decoration:none;margin-top:4px;line-height:1.45}
+.contDato a:hover{color:var(--coral-tx)}
+.caja{background:var(--papel);border:1px solid var(--borde);border-radius:24px;padding:26px;
+  box-shadow:0 24px 60px -44px rgba(var(--sombra),.6)}
+.caja h3{font-family:var(--serif);font-weight:700;font-size:24px;line-height:1.15}
+.caja .sub2{font-size:14px;color:var(--gris);margin-top:8px;line-height:1.55}
+.campo{margin-top:15px}
+.campo label{display:block;font-family:var(--sans);font-weight:700;font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--gris);margin-bottom:6px}
+.campo input,.campo textarea,.campo select{width:100%;background:var(--sup);border:1.5px solid var(--borde);
+  border-radius:13px;padding:13px 15px;font-family:var(--sans);font-size:15.5px;color:var(--tinta);outline:none}
+.campo textarea{resize:vertical;min-height:92px;line-height:1.5}
+.campo input:focus,.campo textarea:focus,.campo select:focus{border-color:var(--coral)}
+.caja .btn{width:100%;margin-top:18px}
+.caja .err2{display:none;margin-top:12px;background:rgba(242,112,91,.12);border:1px solid rgba(242,112,91,.45);
+  border-radius:12px;padding:11px 13px;font-size:13.5px;color:var(--coral-tx)}
+.caja .ok2{display:none;text-align:center;padding:14px 0}
+.caja .ok2 b{display:block;font-family:var(--serif);font-weight:700;font-size:22px;margin-bottom:8px}
+.caja .ok2 p{font-size:14.5px;color:var(--gris);line-height:1.55}
+.caja .fina2{font-size:11.5px;color:var(--gris);line-height:1.5;margin-top:14px}
 </style>
 <title>TNP · Tu Nuevo Plan</title>
 <meta name="description" content="Tu plan de alimentación armado por una nutrióloga, en tu celular. Elige tu programa, contesta el cuestionario y empieza el mismo día.">
@@ -101,7 +135,7 @@
   <a class="mark" href="/"><img src="/logo.svg" width="34" height="34" alt=""><b>Tu Nuevo Plan</b></a>
   <nav class="navl">
     <a href="#programas">Programas</a><a href="#presencial">Presencial</a><a href="#incluye">La app</a>
-    <a href="#tienda">Tienda</a><a href="#clinica">Quién está detrás</a>
+    <a href="#tienda">Tienda</a><a href="#clinica">Quién está detrás</a><a href="#contacto">Contacto</a>
   </nav>
 </div></div>
 
@@ -228,8 +262,8 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Comida latina, sin contar calorías</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Menús nuevos cada mes</li>
         </ul>
-        <div class="precio"><b>$69.99</b><small>/mes</small></div>
-        <p class="aldia">$2.33 al día</p>
+        <div class="precio"><b>$89.99</b><small>/mes</small></div>
+        <p class="aldia">$3.00 al día</p>
         <button class="btn fantasma prox" type="button" disabled>Próximamente</button>
       </div>
     </article>
@@ -247,8 +281,8 @@
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Comida y entrenamiento en el mismo lugar</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Bajar grasa, marcarte y construir músculo</li>
         </ul>
-        <div class="precio"><b>$69.99</b><small>/mes</small></div>
-        <p class="aldia">$2.33 al día</p>
+        <div class="precio"><b>$89.99</b><small>/mes</small></div>
+        <p class="aldia">$3.00 al día</p>
         <button class="btn fantasma prox" type="button" disabled>Próximamente</button>
       </div>
     </article>
@@ -315,18 +349,18 @@
 <!-- ======================= CONSULTA INICIAL (presencial) ======================= -->
 <section class="sec presc" id="presencial"><div class="wrap ancho">
   <div class="cab centro rev presCab">
-    <p class="kick">¿La prefieres cara a cara?</p>
-    <h2 class="d2">También en persona,<br>en Dallas.</h2>
+    <p class="kick">Consulta personalizada para ti</p>
+    <h2 class="d2">Consulta en persona en Dallas, Texas,<br>y virtual en todo el mundo.</h2>
   </div>
   <div class="presCard rev r1">
     <div class="presFoto"><img src="/img/plan-presencial.jpg" alt="Consulta inicial con la nutrióloga en el consultorio de Dallas" loading="lazy"></div>
     <div class="presTx">
       <span class="presBadge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Presencial · Dallas, TX</span>
-      <h3 class="presTit">Consulta Inicial<span>Método &ldquo;Skinny Sekret&rdquo;</span></h3>
-      <p class="presLede">Bajar de peso es un proceso de tres dimensiones: <b>cuerpo, mente y espíritu</b>. Una consulta holística, en persona y bilingüe, donde armamos tu plan alrededor de ti — sin dejar de comer comida real.</p>
+      <h3 class="presTit">Consulta presencial con especialista de TNP<span>Método &ldquo;Skinny Sekret&rdquo;</span></h3>
+      <p class="presLede">Bajar de peso es un proceso de tres dimensiones: <b>cuerpo, mente y espíritu</b>. Una consulta holística, en persona y bilingüe, donde creamos el plan perfecto para que logres los resultados que deseas, comiendo comida real.</p>
       <div class="presPil">
-        <div><b>Cuerpo</b><span>Nutrición de precisión y energía</span></div>
-        <div><b>Mente</b><span>Bloqueos, miedos y hábitos</span></div>
+        <div><b>Cuerpo</b><span>Nutrición con precisión y ciencia</span></div>
+        <div><b>Mente</b><span>Aprende a dominar tus emociones y desbloquea tu fortaleza interna</span></div>
         <div><b>Espíritu</b><span>Reconstruir tu confianza</span></div>
       </div>
       <ul class="presInc">
@@ -339,14 +373,14 @@
       <div class="tresOp">
         <p class="tresOpTit">Elige cómo empezar</p>
         <div class="opc">
-          <div><b>Consulta Inicial</b><span>En persona, en Dallas. El método completo: cuerpo, mente y espíritu.</span></div>
+          <div><b>Consulta Inicial</b><span>En persona, en Dallas. El método completo: cuerpo, mente y espíritu. <a class="masinf" href="/consulta-inicial.html">Más informes</a></span></div>
           <div class="pz">$200</div>
-          <button class="btn prox" type="button" disabled>Próximamente</button>
+          <button class="btn" type="button" data-prod="consulta_presencial" data-nom="Consulta Inicial" data-tipo="consulta">Agendar y pagar</button>
         </div>
         <div class="opc">
-          <div><b>Evaluación con InBody</b><span>En persona. Medimos tu composición corporal y te explicamos qué significa.</span></div>
+          <div><b>Evaluación con InBody</b><span>En persona. Medimos tu composición corporal y te explicamos qué significa. <a class="masinf" href="/consulta-inicial.html#evaluacion">Más informes</a></span></div>
           <div class="pz">$50</div>
-          <button class="btn prox" type="button" disabled>Próximamente</button>
+          <button class="btn" type="button" data-prod="consulta_evaluacion" data-nom="Evaluación con InBody" data-tipo="consulta">Agendar y pagar</button>
         </div>
         <div class="opc">
           <div><b>Llamada de información</b><span>¿Tienes dudas antes de decidir? Márcanos y te contamos.</span></div>
@@ -355,6 +389,7 @@
         </div>
       </div>
       <p class="presNota">La consulta inicial y la evaluación son acompañamiento nutricional y no sustituyen la atención de tu médico. Los resultados varían.</p>
+      <p class="virtual">Esta consulta también puede ser hecha de manera virtual.</p>
     </div>
   </div>
 
@@ -362,17 +397,20 @@
     <div class="presFoto"><img src="/img/consulta-stephanie.jpg" alt="Stephanie Kantú en su oficina, en consulta personal" loading="lazy"></div>
     <div class="presTx">
       <span class="presBadge sb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.3 6.1L20.5 10l-6.2 1.9L12 18l-2.3-6.1L3.5 10l6.2-1.9z"/></svg>Consulta personal</span>
-      <h3 class="presTit">Consulta con Stephanie<span>Uno a uno, con Stephy</span></h3>
-      <p class="presLede">El mayor beneficio es estar con Stephy. Una consulta personal, uno a uno, donde ella te acompaña con su mirada integral: <b>nutrición, cuerpo, mente y espíritu</b>.</p>
+      <h3 class="presTit">Consulta con Stephanie Kantú<span>Uno a uno, con Stephy</span></h3>
+      <p class="presLede">Experimenta una consulta integral, transformativa y motivadora con Stephanie.</p>
+      <p class="presSub">En qué te puede ayudar</p>
       <ul class="presInc">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Tiempo personal, uno a uno con Stephanie Kantú</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Su enfoque integral: nutrición, cuerpo, mente y espíritu</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Su criterio y acompañamiento en todo tu proceso</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Atención cercana y totalmente personalizada</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Subir de peso</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Bajar de peso</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Crecer masa muscular</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Tonificar</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Apoyo nutricional contra enfermedades</li>
       </ul>
       <div class="presFoot">
-        <div class="precio"><b>$2,000</b><small>/mes</small></div>
-        <button class="btn prox" type="button" disabled>Próximamente</button>
+        <div class="precio"><b>$799</b><small>la consulta</small></div>
+        <button class="btn" type="button" data-prod="consulta_stephanie" data-nom="Consulta con Stephanie Kantú" data-tipo="consulta">Agendar y pagar</button>
+        <a class="masinf" href="/consulta-stephanie.html" style="flex-basis:100%">Más informes sobre esta consulta</a>
       </div>
     </div>
   </div>
@@ -486,10 +524,94 @@
     <p class="lede rev r2" style="color:rgba(245,242,235,.76);margin:20px auto 0;text-align:center">Contesta dos minutos y te decimos cuál es tu plan, con tus números: tus calorías, tu proteína y el programa que te toca.</p>
     <div class="cierreAct rev r3">
       <span class="btn claro" style="opacity:.55;cursor:default">Próximamente</span>
-      <span class="cierreNota">Muy pronto</span>
     </div>
   </div>
 </section>
+
+<!-- ======================= CONTACTO ======================= -->
+<section class="sec" id="contacto" style="background:var(--sup);border-block:1px solid var(--borde)"><div class="wrap ancho">
+  <div class="cab centro rev">
+    <p class="kick">Contacto</p>
+    <h2 class="d2">¿Tienes dudas?<br>Aquí estamos.</h2>
+    <p class="lede">Déjanos tus datos y te buscamos nosotros. O márcanos — contestamos en horario de clínica.</p>
+  </div>
+
+  <div class="cont rev r1" style="margin-top:30px">
+    <div class="contDatos">
+      <div class="contDato">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        <div>
+          <span class="et2">Dónde estamos</span>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=4101+McEwen+Rd+Ste+320+Dallas+TX" target="_blank" rel="noopener noreferrer">4101 McEwen Rd, Ste 320<br>Dallas, TX</a>
+        </div>
+      </div>
+      <div class="contDato">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></svg>
+        <div>
+          <span class="et2">Teléfono</span>
+          <a href="tel:+19727857171">(972) 785-7171</a>
+        </div>
+      </div>
+      <div class="contDato">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M3 7l9 6 9-6"/></svg>
+        <div>
+          <span class="et2">Correo</span>
+          <a href="mailto:info@tunuevoplan.com">info@tunuevoplan.com</a>
+        </div>
+      </div>
+      <div class="contDato">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 7v5.2l3.4 2"/></svg>
+        <div>
+          <span class="et2">Atención</span>
+          <span class="v">En español y en inglés</span>
+        </div>
+      </div>
+    </div>
+
+    <form class="caja" id="frmInf" data-interes="programas-app" novalidate>
+      <div id="infForm">
+        <h3>Pide informes</h3>
+        <p class="sub2">Cuéntanos qué te interesa y te contactamos. No es una compra y no te cobramos nada por preguntar.</p>
+
+        <div class="campo">
+          <label for="infNom">Tu nombre</label>
+          <input id="infNom" name="nombre" type="text" autocomplete="name" placeholder="Cómo te llamas" required>
+        </div>
+        <div class="campo">
+          <label for="infTel">Teléfono</label>
+          <input id="infTel" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="(214) 000-0000">
+        </div>
+        <div class="campo">
+          <label for="infMail">Correo</label>
+          <input id="infMail" name="correo" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com">
+        </div>
+        <div class="campo">
+          <label for="infInt">¿Qué te interesa?</label>
+          <select id="infInt" name="interes">
+            <option value="consulta-inicial">Consulta Inicial — en persona</option>
+            <option value="evaluacion-inbody">Evaluación con InBody</option>
+            <option value="consulta-stephanie">Consulta con Stephanie</option>
+            <option value="programas-app">Los programas de la app</option>
+            <option value="otra-cosa">Otra cosa</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="infMsg">Tu recado <span style="text-transform:none;letter-spacing:0;font-weight:500">(opcional)</span></label>
+          <textarea id="infMsg" name="mensaje" placeholder="Cuéntanos en pocas palabras qué necesitas"></textarea>
+        </div>
+
+        <div class="err2" id="infErr"></div>
+        <button class="btn" type="submit" id="infIr">Pedir informes</button>
+        <p class="fina2">Con uno de los dos basta: teléfono o correo. Usamos tus datos solo para contestarte — lee el <a href="/privacidad.html">Aviso de privacidad</a>.</p>
+      </div>
+
+      <div class="ok2" id="infOk">
+        <b>Listo, ya quedó.</b>
+        <p>Te vamos a buscar pronto. Si prefieres no esperar, márcanos al <a href="tel:+19727857171" style="color:var(--coral-tx);font-weight:600">(972) 785-7171</a>.</p>
+      </div>
+    </form>
+  </div>
+</div></section>
 
 <footer><div class="wrap ancho">
   <div>
@@ -688,6 +810,48 @@ if(v&&s){
     if(!v.muted) v.play().catch(function(){});
   });
 }
+})();
+</script>
+<script>
+/* La cápsula de informes. No vende: levanta la mano de alguien y la manda a
+   GoHighLevel a través de /api/informes. Si el envío falla, NO se le dice
+   "listo" a la persona: se le da el teléfono, que es lo único que de verdad
+   siempre funciona. */
+(function(){
+ var f=document.getElementById("frmInf"); if(!f) return;
+ var API="https://app.tunuevoplan.com";
+ var caja=document.getElementById("infForm"), ok=document.getElementById("infOk"),
+     err=document.getElementById("infErr"), ir=document.getElementById("infIr"),
+     nom=document.getElementById("infNom"), tel=document.getElementById("infTel"),
+     mail=document.getElementById("infMail"), sel=document.getElementById("infInt"),
+     msg=document.getElementById("infMsg");
+
+ /* Cada página llega con su interés ya elegido. */
+ var pre=f.getAttribute("data-interes");
+ if(pre){ for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value===pre){ sel.selectedIndex=i; break; } } }
+
+ function falla(m){ err.textContent=m; err.style.display="block";
+   ir.disabled=false; ir.textContent="Pedir informes"; }
+
+ f.addEventListener("submit",function(e){
+  e.preventDefault();
+  err.style.display="none";
+  var n=(nom.value||"").trim(), t=(tel.value||"").trim(), c=(mail.value||"").trim();
+  if(!n){ falla("Escribe tu nombre."); nom.focus(); return; }
+  if(!t && !c){ falla("Déjanos un teléfono o un correo para poder contestarte."); tel.focus(); return; }
+  if(c && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c)){ falla("Ese correo no se ve bien."); mail.focus(); return; }
+
+  ir.disabled=true; ir.textContent="Enviando…";
+  fetch(API+"/api/informes",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({nombre:n,telefono:t,correo:c,interes:sel.value,
+                         mensaje:(msg.value||"").trim(),origen:"sitio"})})
+   .then(function(r){ return r.json().then(function(b){ return {ok:r.ok,b:b}; }); })
+   .then(function(x){
+     if(x.ok){ caja.style.display="none"; ok.style.display="block"; return; }
+     falla((x.b&&x.b.mensaje)||"No se pudo enviar. Márcanos al (972) 785-7171.");
+   })
+   .catch(function(){ falla("No se pudo conectar. Revisa tu internet o márcanos al (972) 785-7171."); });
+ });
 })();
 </script>
 </body>
