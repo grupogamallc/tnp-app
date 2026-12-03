@@ -57,7 +57,9 @@ module.exports = async (req, res) => {
       /* La metadata va dos veces: la de la sesion la lee checkout.session.completed
          y la de la suscripcion la leen los eventos customer.subscription.* */
       metadata,
-      ...(prod.recurrente ? { subscription_data: { metadata } } : {}),
+      /* Con un cupon de 100% el total queda en cero y Stripe no pide tarjeta.
+         En una compra normal el total es mayor a cero y la sigue pidiendo. */
+      ...(prod.recurrente ? { subscription_data: { metadata }, payment_method_collection: "if_required" } : {}),
     });
 
     res.status(200).json({ url: sesion.url });
