@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Revisión interna · TNP</title>
+<style>
+  :root{--tinta:#1F2B45;--papel:#FBF9F6;--linea:#E6E0D8;--suave:#6B7488;--verde:#1F7A5A}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--papel);color:var(--tinta);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:32px 16px 72px}
+  h1{font-size:26px;margin:0 0 6px;letter-spacing:-.02em}
+  .sub{color:var(--suave);font-size:15px;margin:0 0 26px}
+  .caja{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:18px;margin-bottom:18px}
+  .caja h2{font-size:15px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.08em;color:var(--suave)}
+  label{display:block;font-size:13px;color:var(--suave);margin:10px 0 4px}
+  input{width:100%;padding:11px 12px;border:1px solid var(--linea);border-radius:9px;font-size:16px;
+        color:var(--tinta);background:#fff;font-family:inherit}
+  input:focus{outline:2px solid var(--tinta);outline-offset:-1px}
+  .codigo{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .codigo b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:19px;letter-spacing:.04em;
+            background:#F2EFE9;border:1px dashed var(--linea);border-radius:8px;padding:8px 12px}
+  .mini{background:none;border:1px solid var(--linea);border-radius:8px;padding:8px 12px;font-size:13px;
+        cursor:pointer;color:var(--tinta);font-family:inherit}
+  .mini:hover{background:#F2EFE9}
+  .lista{display:grid;gap:9px}
+  .fila{display:flex;align-items:center;justify-content:space-between;gap:12px;
+        border:1px solid var(--linea);border-radius:11px;padding:12px 14px;background:#fff}
+  .fila span{font-size:15px;font-weight:600}
+  .fila small{display:block;font-weight:400;color:var(--suave);font-size:12px;
+              font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .btn{background:var(--tinta);color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:14px;
+       font-weight:600;cursor:pointer;white-space:nowrap;font-family:inherit}
+  .btn:hover{opacity:.9}
+  .btn:disabled{opacity:.5;cursor:default}
+  .grupo{margin:22px 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--suave)}
+  .err{display:none;margin-top:12px;padding:11px 13px;border-radius:9px;background:#FDECEC;
+       color:#8A2020;font-size:14px}
+  .ok{color:var(--verde);font-size:13px}
+  .pasos{font-size:14px;color:var(--suave);padding-left:18px;margin:8px 0 0}
+  .pasos li{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Revisión interna · TNP</h1>
+  <p class="sub">Esta página no está ligada desde ningún lado del sitio. Sirve para recorrer el pago completo de cada programa sin pagar.</p>
+
+  <div class="caja">
+    <h2>Cómo se usa</h2>
+    <ol class="pasos">
+      <li>Escribe tu correo y tu nombre aquí abajo.</li>
+      <li>Aprieta el programa que quieras revisar: se abre la página de pago real de Stripe.</li>
+      <li>En Stripe, abre <b>“Add promotion code”</b> y pega el código.</li>
+      <li>El total se queda en <b>$0.00</b>. Termina y revisa el correo y el acceso que llegan.</li>
+    </ol>
+    <div class="codigo" style="margin-top:14px">
+      <b id="cod">REVISION-TNP-4K7Q</b>
+      <button class="mini" type="button" id="copiar">Copiar código</button>
+      <span class="ok" id="copiado" style="display:none">Copiado</span>
+    </div>
+  </div>
+
+  <div class="caja">
+    <h2>Tus datos</h2>
+    <label for="correo">Correo</label>
+    <input id="correo" type="email" placeholder="tucorreo@ejemplo.com" autocomplete="email">
+    <label for="nombre">Nombre</label>
+    <input id="nombre" type="text" placeholder="Stephanie Kantú" autocomplete="name">
+    <div class="err" id="err"></div>
+  </div>
+
+  <p class="grupo">Programas</p>
+  <div class="lista" id="planes"></div>
+
+  <p class="grupo">Consultas</p>
+  <div class="lista" id="consultas"></div>
+
+</div>
+
+<script>
+(function(){
+  var API = "https://app.tunuevoplan.com";
+
+  var PLANES = [
+    ["plan_desinflamar",  "Desinflama 10 Días"],
+    ["plan_peso",         "Plan Ligero"],
+    ["plan_fuerte",       "Body Recomp"],
+    ["plan_glp1",         "Amigo GLP-1"],
+    ["plan_menopausia",   "Plena"],
+    ["plan_lifestyle",    "Lifestyle"],
+    ["plan_personalizado","Personalizado"]
+  ];
+  var CONSULTAS = [
+    ["consulta_presencial", "Consulta Inicial"],
+    ["consulta_evaluacion", "Evaluación con InBody"],
+    ["consulta_stephanie",  "Consulta con Stephanie Kantú"]
+  ];
+
+  var err = document.getElementById("err");
+  var correo = document.getElementById("correo");
+  var nombre = document.getElementById("nombre");
+
+  function pintar(destino, lista){
+    var caja = document.getElementById(destino);
+    lista.forEach(function(p){
+      var fila = document.createElement("div");
+      fila.className = "fila";
+      var tx = document.createElement("span");
+      tx.textContent = p[1];
+      var id = document.createElement("small");
+      id.textContent = p[0];
+      tx.appendChild(id);
+      var b = document.createElement("button");
+      b.className = "btn";
+      b.type = "button";
+      b.textContent = "Ir al pago";
+      b.addEventListener("click", function(){ ir(p[0], b); });
+      fila.appendChild(tx);
+      fila.appendChild(b);
+      caja.appendChild(fila);
+    });
+  }
+
+  function fallo(m){ err.textContent = m; err.style.display = "block"; }
+
+  function ir(producto, boton){
+    var m = (correo.value || "").trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){
+      fallo("Escribe un correo válido arriba antes de abrir el pago.");
+      correo.focus();
+      return;
+    }
+    err.style.display = "none";
+    boton.disabled = true;
+    var antes = boton.textContent;
+    boton.textContent = "Abriendo…";
+    fetch(API + "/api/checkout", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({ producto: producto, correo: m, nombre: (nombre.value||"").trim() })
+    })
+    .then(function(r){ return r.json().then(function(b){ return {ok:r.ok, b:b}; }); })
+    .then(function(x){
+      if(x.ok && x.b && x.b.url){ location.href = x.b.url; return; }
+      boton.disabled = false; boton.textContent = antes;
+      fallo((x.b && x.b.mensaje) || ("No se pudo abrir el pago de " + producto + "."));
+    })
+    .catch(function(){
+      boton.disabled = false; boton.textContent = antes;
+      fallo("No se pudo conectar. Revisa tu internet e intenta otra vez.");
+    });
+  }
+
+  pintar("planes", PLANES);
+  pintar("consultas", CONSULTAS);
+
+  document.getElementById("copiar").addEventListener("click", function(){
+    var t = document.getElementById("cod").textContent;
+    var avisa = function(){
+      var s = document.getElementById("copiado");
+      s.style.display = "inline";
+      setTimeout(function(){ s.style.display = "none"; }, 1800);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(avisa, function(){});
+    }
+  });
+})();
+</script>
+</body>
+</html>
