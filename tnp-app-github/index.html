@@ -1111,7 +1111,7 @@
       <button class="wcta" data-a="wVerPlanes">Elegir mi plan<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <div class="wRe" id="wRe"><i></i>2 minutos · sin tarjeta</div>
     </div>
-    <div class="walt" id="wAlt">¿Ya tienes cuenta? <b data-a="wEntrar">Inicia sesión</b></div>
+    <div class="walt" id="wAlt">¿Ya tienes cuenta? <b data-a="wEntrar">Inicia sesión</b><br><span style="display:inline-block;margin-top:6px">¿Eres clienta de la clínica? <b data-a="wClinica">Entra con tu teléfono</b></span></div>
   </div>
 </div></div>
 
@@ -2268,6 +2268,7 @@ document.body.addEventListener("click",e=>{
  else if(act==="wPick"){$("sheetBg").classList.remove("on");$("welcome").classList.remove("on");$("onb").classList.add("on");ob={step:1,q:{prog:a.dataset.p,sexo:"F",edad:34,peso:72,est:162,act:"media",cond:[],dislikes:[],salud:SALUD0()}};obRender()}
  else if(act==="wStart"){$("welcome").classList.remove("on");$("onb").classList.add("on");ob={step:0,q:{prog:null,sexo:"F",edad:34,peso:72,est:162,act:"media",cond:[],dislikes:[],salud:SALUD0()}};obRender()}
  else if(act==="wEntrar"){accAbrir("entrar")}
+ else if(act==="wClinica"){accAbrir("tel")}
  else if(act==="salirW"){salirCuenta()}
  else if(act==="na"){toast("Disponible en la versión completa")}
 });
@@ -2703,6 +2704,13 @@ const API=location.origin.indexOf("tunuevoplan.com")>=0?"https://app.tunuevoplan
 
 let sbUser=null,sbEstado="",_syncT=null,_nubeT=null,_cuentaP=null;
 let MEMB=null;          /* {nivel,estado,acceso_hasta} — lo dice la base */
+/* CLINICA: clientas de la clinica entran con su telefono. Su acceso lo decide la base
+   (tabla clinica_clientas, que se actualiza con sus citas en GoHighLevel). */
+const CLIN_API=SB_URL+"/functions/v1/clinica-login";
+const CLIN_TEL="9727857171";
+let CLIN=null;          /* {estado:"activa"|"aviso"|"inactiva",motivo,proxima_cita} */
+let telNum="",telUlt="";
+const correoVisible=u=>{const e=(u&&u.email)||"";return /@clinica\.tunuevoplan\.com$/i.test(e)?"tu teléfono":e};
 let FORZAR_PW=false;    /* tras entrar con liga, pedir contraseña antes de soltarla */
 let accModo="entrar",accMsg="",accTok=null,accTipo="magiclink";
 
@@ -2769,13 +2777,13 @@ function pintarWelcome(){
  const w=$("wAlt"); if(!w)return;
  const re=$("wRe");
  if(!sbUser){
-  w.innerHTML='¿Ya tienes cuenta? <b data-a="wEntrar">Inicia sesión</b>';
+  w.innerHTML='¿Ya tienes cuenta? <b data-a="wEntrar">Inicia sesión</b><br><span style="display:inline-block;margin-top:6px">¿Eres clienta de la clínica? <b data-a="wClinica">Entra con tu teléfono</b></span>';
   if(re)re.innerHTML='<i></i>2 minutos · sin tarjeta';
   return;
  }
- const correo=esc(sbUser.email||"");
+ const correo=esc(correoVisible(sbUser));
  if(tieneAcceso()){
-  w.innerHTML='<b>Tu membresía está activa.</b><br>Contesta el cuestionario y armamos tu plan.<br><span class="waltSm">'+correo+' · <b data-a="salirW">Cerrar sesión</b></span>';
+  w.innerHTML=(esClinica()?'<b>Tu acceso de clínica está activo.</b>':'<b>Tu membresía está activa.</b>')+'<br>Contesta el cuestionario y armamos tu plan.<br><span class="waltSm">'+correo+' · <b data-a="salirW">Cerrar sesión</b></span>';
   if(re)re.innerHTML='<i></i>2 minutos · ya está pagado';
  }else{
   w.innerHTML='Entraste como '+correo+' · <b data-a="salirW">Cerrar sesión</b>';
@@ -2790,11 +2798,18 @@ function tieneAcceso(){
  return !MEMB.acceso_hasta||new Date(MEMB.acceso_hasta)>new Date();
 }
 async function leerMembresia(){
- MEMB=null;
+ MEMB=null;CLIN=null;
  if(!sbUser)return;
  const r=await dbSel("membresias","select=nivel,estado,acceso_hasta&perfil_id=eq."+sbUser.id+"&limit=1");
  MEMB=unaFila(r);
+ try{
+  const c=await dbFetch("/rpc/clinica_mi_acceso",{method:"POST",body:"{}"});
+  CLIN=unaFila(c);
+ }catch(e){CLIN=null}
+ if(!tieneAcceso()&&CLIN&&(CLIN.estado==="activa"||CLIN.estado==="aviso"))
+  MEMB={nivel:"clinica",estado:"activa",acceso_hasta:null};
 }
+const esClinica=()=>!!(MEMB&&MEMB.nivel==="clinica");
 
 /* ---------------- el estado vive en el servidor ---------------- */
 async function bajarEstado(){
@@ -2883,6 +2898,12 @@ async function trasEntrar(){
 
 /* ---------------- el muro ---------------- */
 function revisarMuro(){
+ if(sbUser&&CLIN&&CLIN.estado==="inactiva"&&!tieneAcceso()&&!(S&&S.demo)){accAbrir("pausa");return true}
+ if(sbUser&&esClinica()&&CLIN&&CLIN.estado==="aviso"){
+  const hoy=new Date().toISOString().slice(0,10);
+  let visto="";try{visto=localStorage.getItem("tnp_aviso_visto")||""}catch(e){}
+  if(visto!==hoy){try{localStorage.setItem("tnp_aviso_visto",hoy)}catch(e){};accAbrir("aviso");return true}
+ }
  const hayPlan=!!(S&&S.quiz);
  const falta=!tieneAcceso();
  const aplica=sbUser?falta:(MURO_DURO&&falta);
@@ -2940,6 +2961,36 @@ function accRender(){
   h=`<div class="k">Tu contraseña</div><h1>Te mandamos una liga.</h1>
   <div class="d">Si ese correo tiene cuenta con nosotros, en un momento te llega para elegir una contraseña nueva.</div>
   <a class="accLink" data-ac="volverEntrar">Volver</a>`;
+ }else if(accModo==="tel"){
+  h=`<div class="k">Clientas de la clínica</div><h1>Entra con tu teléfono.</h1>
+  <div class="d">Escribe el número que tienes registrado en la clínica. Te mandamos un código por mensaje de texto.</div>
+  <div class="inRow"><div class="inp"><label>Teléfono</label>
+   <input id="aTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(214) 555-0123" value="${esc(telNum)}"></div></div>
+  ${accMsg?`<div class="accErr">${esc(accMsg)}</div>`:""}
+  <button class="onbBtn" data-ac="telPedir">Mandarme el código</button>
+  <a class="accLink" data-ac="volverEntrar">Entrar con correo</a>
+  <a class="accLink" data-ac="cerrar">Ahora no</a>`;
+ }else if(accModo==="telCodigo"){
+  h=`<div class="k">Revisa tus mensajes</div><h1>Escribe tu código.</h1>
+  <div class="d">Te lo mandamos al teléfono que termina en <b>${esc(telUlt)}</b>. Vence en 10 minutos.</div>
+  <div class="inRow"><div class="inp"><label>Código de 6 números</label>
+   <input id="aCod" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"></div></div>
+  ${accMsg?`<div class="accErr">${esc(accMsg)}</div>`:""}
+  <button class="onbBtn" data-ac="telVerificar">Entrar</button>
+  <a class="accLink" data-ac="telPedirOtra">Mandarme otro código</a>
+  <a class="accLink" data-ac="telOtro">Usar otro número</a>`;
+ }else if(accModo==="pausa"){
+  h=`<div class="k">Tu acceso está en pausa</div><h1>Te extrañamos en la clínica.</h1>
+  <div class="d">Tu acceso a la app va junto con tus citas. Agenda tu próxima cita y se vuelve a abrir solo, con todo tu avance guardado.</div>
+  <a class="onbBtn" style="display:block;text-align:center;text-decoration:none" href="tel:+1${CLIN_TEL}">Llamar a la clínica</a>
+  <a class="accLink" href="sms:+1${CLIN_TEL}">Mandar un mensaje de texto</a>
+  ${sbUser?`<a class="accLink" data-ac="salir">Cerrar sesión</a>`:`<a class="accLink" data-ac="cerrar">Volver</a>`}`;
+ }else if(accModo==="aviso"){
+  h=`<div class="k">Te extrañamos en tu cita</div><h1>Reagenda tu cita.</h1>
+  <div class="d">Tu acceso a la app sigue abierto por 72 horas. Agenda tu próxima cita para no perderlo.</div>
+  <a class="onbBtn" style="display:block;text-align:center;text-decoration:none" href="tel:+1${CLIN_TEL}">Llamar a la clínica</a>
+  <a class="accLink" href="sms:+1${CLIN_TEL}">Mandar un mensaje de texto</a>
+  <a class="accLink" data-ac="cerrar">Seguir a mi plan</a>`;
  }else if(accModo==="muro"){
   const venc=MEMB&&MEMB.acceso_hasta?new Date(MEMB.acceso_hasta):null;
   const vencida=!!(venc&&venc<=new Date());
@@ -2998,6 +3049,42 @@ async function accGuardarPw(){
  FORZAR_PW=false;accCerrar();toast("Listo, tu contraseña quedó guardada");
  await trasEntrar();
 }
+async function telLlamar(cuerpo){
+ const r=await fetch(CLIN_API,{method:"POST",headers:{"Content-Type":"application/json",apikey:SB_KEY},body:JSON.stringify(cuerpo)});
+ return await r.json().catch(()=>({estado:"error"}));
+}
+async function accTelPedir(otra){
+ if(!otra){telNum=(($("aTel")||{}).value||"").trim()}
+ const d=telNum.replace(/\D/g,"").slice(-10);
+ if(d.length!==10){accMsg="Escribe tu número de 10 dígitos.";accModo="tel";accRender();return}
+ const b=document.querySelector('[data-ac="telPedir"],[data-ac="telPedirOtra"]');if(b){b.textContent="Enviando…";b.style.pointerEvents="none"}
+ let x;try{x=await telLlamar({accion:"pedir",telefono:d})}catch(e){x={estado:"error"}}
+ if(x.estado==="enviado"){telUlt=x.ultimos||d.slice(-4);accAbrir("telCodigo");if(otra)toast("Te mandamos otro código");return}
+ const msj={
+  no_encontrada:"No encontramos ese número en la clínica. Revisa que sea el que diste en tu cita, o llámanos al (972) 785-7171.",
+  pronto:"La app para clientas de la clínica abre muy pronto. Te avisamos por mensaje cuando esté lista.",
+  espera:"Ya pediste varios códigos. Espera unos minutos y vuelve a intentar.",
+  telefono_mal:"Escribe tu número de 10 dígitos."
+ }[x.estado];
+ if(x.estado==="inactiva"){accAbrir("pausa");return}
+ accMsg=msj||"No se pudo enviar el código. Intenta otra vez en un momento.";accModo="tel";accRender();
+}
+async function accTelVerificar(){
+ const cod=(($("aCod")||{}).value||"").replace(/\D/g,"");
+ if(cod.length!==6){accMsg="El código tiene 6 números.";accRender();return}
+ const b=document.querySelector('[data-ac="telVerificar"]');if(b){b.disabled=true;b.textContent="Entrando…"}
+ let x;try{x=await telLlamar({accion:"verificar",telefono:telNum.replace(/\D/g,"").slice(-10),codigo:cod})}catch(e){x={estado:"error"}}
+ if(x.estado==="ok"&&x.sesion){
+  sesGuardar(sesDesde(x.sesion));sbUser=SES&&SES.user?SES.user:null;
+  if(S&&(S.name==="Tú"||!S.name)&&x.clinica&&x.clinica.nombre){S.name=String(x.clinica.nombre).split(" ")[0];save()}
+  accCerrar();toast("Bienvenida");
+  await trasEntrar();return;
+ }
+ accMsg=x.estado==="codigo_mal"?"Ese código no coincide. Revísalo y vuelve a escribirlo."
+   :x.estado==="vencido"?"Ese código ya venció. Pide uno nuevo."
+   :"No se pudo entrar. Intenta otra vez.";
+ accRender();
+}
 async function accRecuperar(){
  const m=(($("aMail")||{}).value||"").trim();
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){accMsg="Escribe tu correo arriba y vuelve a tocar.";accRender();return}
@@ -3018,7 +3105,7 @@ async function abrirPortal(){
 }
 async function salirCuenta(){
  try{await authFetch("/logout",{})}catch(e){}
- sesGuardar(null);sbUser=null;MEMB=null;accCerrar();
+ sesGuardar(null);sbUser=null;MEMB=null;CLIN=null;accCerrar();
  pintarWelcome();perfilOtraVez();toast("Sesión cerrada. Tus datos siguen en este celular.");
 }
 
@@ -3029,10 +3116,12 @@ function cuentaHTML(){
   <div class="acctRow"><small>Hoy tus datos solo viven en este aparato.</small><a data-a="abrirCuenta">Entrar</a></div></div>`;
  const hace=S&&S.syncT?Math.round((Date.now()-S.syncT)/60000):null;
  const est=sbEstado||(hace==null?"Todavía sin sincronizar":hace<1?"Sincronizado hace un momento":"Sincronizado hace "+hace+" min");
- const mb=tieneAcceso()
+ const mb=esClinica()
+   ? `<div class="acctRow"><small>Acceso de clínica activo${CLIN&&CLIN.proxima_cita?" · próxima cita "+new Date(CLIN.proxima_cita).toLocaleDateString("es-MX",{day:"numeric",month:"long"}):""}</small></div>`
+   : tieneAcceso()
    ? `<div class="acctRow"><small>Membresía activa${MEMB&&MEMB.acceso_hasta?" hasta el "+new Date(MEMB.acceso_hasta).toLocaleDateString("es-MX",{day:"numeric",month:"long"}):""}</small><a data-a="miSuscripcion">Mi suscripción</a></div>`
    : `<div class="acctRow"><small>Sin membresía activa</small><a data-a="verPlanes">Ver planes</a></div>`;
- return `<div class="acct on"><b>Tu cuenta está conectada</b><span>${esc(sbUser.email||"")}</span>
+ return `<div class="acct on"><b>Tu cuenta está conectada</b><span>${esc(correoVisible(sbUser))}</span>
   ${mb}<div class="acctRow"><small>${est}</small><a data-a="salirCuenta">Cerrar sesión</a></div></div>`;
 }
 
@@ -3081,11 +3170,18 @@ document.body.addEventListener("click",e=>{
  else if(t==="salir")salirCuenta();
  else if(t==="verPlanes")irAPlanes();
  else if(t==="recuperar")accRecuperar();
+ else if(t==="telPedir")accTelPedir(false);
+ else if(t==="telPedirOtra")accTelPedir(true);
+ else if(t==="telVerificar")accTelVerificar();
+ else if(t==="telOtro"){accAbrir("tel")}
+ else if(t==="clinica"){accAbrir("tel")}
 });
 document.addEventListener("keydown",e=>{
  if(e.key!=="Enter"||!e.target)return;
  if(e.target.id==="aPw"){e.preventDefault();accEntrar()}
  if(e.target.id==="aPw1"){e.preventDefault();accGuardarPw()}
+ if(e.target.id==="aTel"){e.preventDefault();accTelPedir(false)}
+ if(e.target.id==="aCod"){e.preventDefault();accTelVerificar()}
 });
 function badgesHTML(){
  const got=BADGES.filter(b=>{try{return b.on(S)}catch(e){return false}}).length;
