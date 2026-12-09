@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/tienda", "destination": "https://tienda.tunuevoplan.com", "permanent": false },
+    { "source": "/shop", "destination": "https://tienda.tunuevoplan.com", "permanent": false }
+  ]
+}
