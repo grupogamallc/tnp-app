@@ -401,9 +401,9 @@ img,video{max-width:100%;display:block}
   .cierre h2 em::after,.cierre h2.visto em::after{animation:none;transform:scaleX(1)}}
 /* Aqui vivian .opciones/.op: las tres tarjetas del cierre, pensadas para
    fondo OSCURO (texto blanco). Ese cierre ya no las usa, y la unica pagina que
-   quedo con la clase .op es el cuestionario de Stephy, que es CLARO. El color
+   quedo con la clase .op es el cuestionario interno, que es CLARO. El color
    blanco se le colaba y dejaba su texto invisible sobre papel. Se borran:
-   stephy.html define su propio .op completo. */
+   el cuestionario definia su propio .op completo. */
 
 /* ================= TIENDA ================= */
 .repisa{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));margin-top:36px}
