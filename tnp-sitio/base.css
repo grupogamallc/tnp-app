@@ -644,3 +644,19 @@ footer .fine{font-size:12px;color:var(--gris);max-width:54ch;line-height:1.6}
   .lineaHero .btn{left:50%;transform:translateX(-50%);bottom:18px;width:calc(100% - 32px);justify-content:center}
   .lineaHero::after{background:linear-gradient(180deg,transparent 58%,rgba(31,43,69,.45) 100%)}
 }
+
+/* logo animado del hero (reemplaza el video) */
+.logoAnim{position:relative;width:92%;height:92%;border-radius:50%;border:6px solid var(--papel);overflow:visible}
+.logoAnim .lt,.logoAnim .barra{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:lgEntra 1s var(--fac) forwards}
+.logoAnim .l1{animation-delay:.25s}.logoAnim .l2{animation-delay:.5s}.logoAnim .l3{animation-delay:.75s}
+.logoAnim .barra{transform-origin:50% 50%;animation:lgBarra .9s var(--fac) 1.15s forwards,lgLate 3.2s ease-in-out 2.4s infinite}
+.logoAnim .l2{animation:lgEntra 1s var(--fac) .5s forwards,lgN 6s ease-in-out 2.6s infinite}
+.logoAnim .lema{font-family:var(--logo);font-weight:700;font-size:22px;letter-spacing:.32em;fill:#9AA3B5;opacity:0;animation:lgFade 1s ease 1.6s forwards}
+@keyframes lgEntra{from{opacity:0;transform:translateY(26px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes lgBarra{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+@keyframes lgLate{0%,100%{transform:scaleX(1)}50%{transform:scaleX(1.35)}}
+@keyframes lgN{0%,100%{fill:#E94B3C}50%{fill:#F2705B}}
+@keyframes lgFade{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.logoAnim .lt,.logoAnim .barra,.logoAnim .lema{animation:none!important;opacity:1}}
+@media(min-width:900px){.clinicaIn.solo{grid-template-columns:1fr;max-width:760px;text-align:center}}
+.clinicaIn.solo .cifras{text-align:left}

@@ -1,6 +1,8 @@
 {
   "redirects": [
     { "source": "/tienda", "destination": "https://tienda.tunuevoplan.com", "permanent": false },
-    { "source": "/shop", "destination": "https://tienda.tunuevoplan.com", "permanent": false }
+    { "source": "/shop", "destination": "https://tienda.tunuevoplan.com", "permanent": false },
+    { "source": "/consulta-stephanie", "destination": "/consulta-inicial.html", "permanent": false },
+    { "source": "/consulta-stephanie.html", "destination": "/consulta-inicial.html", "permanent": false }
   ]
 }
