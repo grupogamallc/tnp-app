@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ofertas de Fiestas · Tu Nuevo Plan</title>
+<meta name="description" content="Regresa a tu consulta por $79 o aparta 5 Skinny Shots por $199 con Vita Total de regalo. Solo hasta el 23 y 24 de diciembre.">
+<meta property="og:title" content="Ofertas de Fiestas · Tu Nuevo Plan">
+<meta property="og:description" content="Regresa por $79 o aparta tu paquete de fiestas. Solo hasta antes de Navidad.">
+<meta property="og:image" content="https://tunuevoplan.com/img/fiestas-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#F5F2EB;--crema:#FDFBF7;--tinta:#1F2B45;--noche:#161E31;--coral:#F2705B;--coral-tx:#C43D22;
+  --salvia:#9DB89F;--pino:#2F5D50;--oro:#C9A96A;--oro-tx:#876A31;--gris:#736E63;--borde:#E5E0D2;
+  --serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--logo:'Space Grotesk',var(--sans)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--papel);color:var(--tinta);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+
+/* barra */
+.bar{background:var(--crema);border-bottom:1px solid var(--borde)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 17px var(--logo);letter-spacing:-.01em}
+.mark img{width:32px;height:32px;border-radius:9px}
+.tel{font-weight:700;font-size:14px;text-decoration:none;color:var(--coral-tx)}
+
+/* cinta de fecha */
+.cinta{background:var(--tinta);color:var(--crema);text-align:center;font-size:13.5px;font-weight:600;padding:10px 16px;letter-spacing:.01em}
+.cinta b{color:var(--coral)}
+
+/* portada */
+.hero{position:relative;background:var(--papel) url('/img/fiestas-hero.jpg') center right/cover no-repeat;min-height:min(78vh,620px);display:flex;align-items:center}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(245,242,235,.97) 0%,rgba(245,242,235,.9) 38%,rgba(245,242,235,.2) 70%,rgba(245,242,235,0) 100%)}
+.hero .wrap{position:relative;width:100%}
+@media(max-width:760px){.hero{background-position:70% center}.hero::before{background:linear-gradient(180deg,rgba(245,242,235,.94) 0%,rgba(245,242,235,.9) 70%,rgba(245,242,235,.55) 100%)}}
+.hBox{max-width:560px;padding:56px 0}
+.kick{font-weight:800;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--pino);display:flex;align-items:center;gap:10px}
+.kick svg{width:20px;height:20px}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(38px,7vw,70px);line-height:1.02;letter-spacing:-.035em;margin:14px 0 16px}
+h1 em{font-style:italic;font-weight:500;color:var(--coral-tx)}
+.lede{font-size:clamp(16px,2vw,19px);color:#4a4a44;max-width:44ch}
+.saltar{display:inline-flex;margin-top:26px;background:var(--tinta);color:var(--crema);padding:15px 26px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15.5px;box-shadow:0 14px 30px -16px rgba(31,43,69,.6)}
+
+/* cuenta regresiva */
+.reloj{display:flex;gap:10px;margin-top:22px}
+.reloj div{background:var(--crema);border:1px solid var(--borde);border-radius:14px;padding:8px 12px;min-width:64px;text-align:center}
+.reloj b{display:block;font:700 24px var(--serif);line-height:1.1}
+.reloj span{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+
+/* ofertas */
+.ofertas{padding:clamp(48px,8vw,88px) 0 24px}
+.tit{text-align:center;margin-bottom:34px}
+.tit h2{font-family:var(--serif);font-size:clamp(28px,4.6vw,44px);letter-spacing:-.03em;line-height:1.1}
+.tit p{color:var(--gris);margin-top:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--crema);border:1px solid var(--borde);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 60px -44px rgba(31,43,69,.45);position:relative}
+.card .top{padding:28px 28px 0;position:relative}
+.num{position:absolute;top:22px;right:24px;font:700 12px var(--sans);letter-spacing:.18em;color:var(--gris)}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.t1 .tag{background:#E4EDE6;color:var(--pino)}
+.t2 .tag{background:#FBE3DD;color:var(--coral-tx)}
+.card h3{font-family:var(--serif);font-size:clamp(26px,3.4vw,33px);letter-spacing:-.025em;line-height:1.1;margin:14px 0 8px}
+.precio{display:flex;align-items:baseline;gap:10px;margin:8px 0 4px}
+.precio b{font:700 54px var(--serif);letter-spacing:-.04em;line-height:1}
+.precio s{color:var(--gris);font-size:18px}
+.vence{font-size:13px;font-weight:700;color:var(--coral-tx)}
+.card ul{list-style:none;margin:18px 0 0;padding:0 28px}
+.card li{padding:9px 0 9px 30px;position:relative;border-top:1px dashed var(--borde);font-size:15px}
+.card li:first-child{border-top:none}
+.card li::before{content:"";position:absolute;left:0;top:13px;width:18px;height:18px;border-radius:50%;background:var(--pino) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat}
+.t2 li::before{background-color:var(--coral)}
+.acc{padding:24px 28px 28px;margin-top:auto;display:grid;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 20px;border-radius:16px;font-weight:800;font-size:16px;text-decoration:none;text-align:center}
+.b1{background:var(--tinta);color:var(--crema)}
+.b2{background:var(--coral);color:var(--tinta)}
+.bs{background:transparent;border:1.5px solid var(--tinta);color:var(--tinta);font-weight:700;font-size:15px}
+.paso{font-size:12.5px;color:var(--gris);text-align:center}
+.foto{height:190px;background:#EFE9DC center/cover no-repeat;border-bottom:1px solid var(--borde)}
+
+/* cómo funciona */
+.como{padding:40px 0 70px}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+@media(max-width:720px){.pasos{grid-template-columns:1fr}}
+.pasos div{background:transparent;border:1px solid var(--borde);border-radius:20px;padding:20px}
+.pasos b{font:700 30px var(--serif);color:var(--oro-tx)}
+.pasos h4{font-size:16px;margin:4px 0}
+.pasos p{font-size:14px;color:var(--gris)}
+
+/* contacto */
+.contacto{background:var(--tinta);color:var(--crema);border-radius:28px;padding:34px clamp(22px,4vw,44px);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;margin-bottom:60px;position:relative;overflow:hidden}
+.contacto h3{font-family:var(--serif);font-size:clamp(22px,3vw,30px);letter-spacing:-.02em}
+.contacto p{color:#C9CDD8;font-size:15px}
+.contacto .btn{background:var(--coral);color:var(--tinta);padding:15px 24px}
+.pino{position:absolute;right:-20px;bottom:-30px;width:180px;opacity:.12}
+
+footer{padding:0 0 40px;font-size:12px;color:var(--gris);text-align:center}
+footer p{max-width:70ch;margin:6px auto}
+
+/* nieve suave */
+.nieve{pointer-events:none;position:fixed;inset:0;overflow:hidden;z-index:5}
+.nieve i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.85;box-shadow:0 0 6px rgba(201,169,106,.5);animation:cae linear infinite}
+@keyframes cae{to{transform:translate3d(30px,110vh,0)}}
+@media (prefers-reduced-motion:reduce){.nieve{display:none}}
+</style>
+</head>
+<body>
+
+<div class="nieve" aria-hidden="true" id="nieve"></div>
+
+<div class="cinta">🎄 Ofertas de fiestas · Solo hasta el <b>23 y 24 de diciembre</b></div>
+
+<div class="bar"><div class="wrap">
+  <a class="mark" href="/"><img src="/img/marca/logo-tnp-2048.png" alt=""><span>Tu Nuevo Plan</span></a>
+  <a class="tel" href="tel:+19727857171">📞 (972) 785-7171</a>
+</div></div>
+
+<header class="hero">
+  <div class="wrap"><div class="hBox">
+    <div class="kick"><svg viewBox="0 0 24 24" fill="#2F5D50"><path d="M12 2l3 5h-2l3 5h-2l4 6H6l4-6H8l3-5H9z"/><rect x="11" y="18" width="2" height="4" fill="#876A31"/></svg>Navidad en Tu Nuevo Plan</div>
+    <h1>¿Ya conoces nuestras <em>ofertas navideñas?</em></h1>
+    <p class="lede">Este diciembre te lo ponemos fácil para regresar a cuidarte. Escoge la opción que va contigo y apártala antes de Navidad.</p>
+    <div class="reloj" id="reloj" aria-label="Tiempo restante">
+      <div><b id="rd">–</b><span>días</span></div>
+      <div><b id="rh">–</b><span>horas</span></div>
+      <div><b id="rm">–</b><span>min</span></div>
+    </div>
+    <a class="saltar" href="#ofertas">Ver las 2 ofertas ↓</a>
+  </div></div>
+</header>
+
+<section class="ofertas" id="ofertas"><div class="wrap">
+  <div class="tit">
+    <h2>Escoge tu regalo de fiestas</h2>
+    <p>Dos formas de empezar el año un paso adelante.</p>
+  </div>
+
+  <div class="grid">
+    <!-- Opción 1 -->
+    <article class="card t1">
+      <div class="foto" style="background-image:url('/img/plan-presencial.jpg')"></div>
+      <div class="top">
+        <span class="num">OPCIÓN 1</span>
+        <span class="tag">Regresa a tu plan</span>
+        <h3>Tu consulta de regreso</h3>
+        <div class="precio"><b>$79</b><s>$175</s></div>
+        <div class="vence">Agenda y paga antes del 24 de diciembre</div>
+      </div>
+      <ul>
+        <li>Consulta re-inicial con tu coach en la clínica</li>
+        <li>Revisamos dónde estás hoy y ajustamos tu plan</li>
+        <li>Ideal si dejaste de venir y quieres retomar</li>
+      </ul>
+      <div class="acc">
+        <a class="btn b1" href="https://api.leadconnectorhq.com/widget/booking/tC6oiIEdIeRwyFJtwYOh" target="_blank" rel="noopener">📅 1. Agenda tu consulta</a>
+        <a class="btn bs" href="#PAGO-79" target="_blank" rel="noopener">💳 2. Paga tus $79 y asegura el precio</a>
+        <p class="paso">Escoge tu día y hora, y luego aparta tu precio con el pago.</p>
+      </div>
+    </article>
+
+    <!-- Opción 2 -->
+    <article class="card t2">
+      <div class="foto" style="background-image:url('/img/prod-vitatotal.jpg');background-size:contain;background-color:#F3EEE4"></div>
+      <div class="top">
+        <span class="num">OPCIÓN 2</span>
+        <span class="tag">Paquete de fiestas</span>
+        <h3>5 Skinny Shots + Vita Total de regalo</h3>
+        <div class="precio"><b>$199</b><s>$270</s></div>
+        <div class="vence">Válido hasta el 23 de diciembre</div>
+      </div>
+      <ul>
+        <li>Paquete de 5 Skinny Shots</li>
+        <li><b>Vita Total de REGALO</b> 🎁</li>
+        <li>Tu acompañante para las fiestas</li>
+      </ul>
+      <div class="acc">
+        <a class="btn b2" href="https://square.link/u/6S8WZNXy" target="_blank" rel="noopener">🎁 Aparta tu paquete · $199</a>
+        <p class="paso">En cuanto pagues, te llamamos para agendar tu primera aplicación.</p>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="como"><div class="wrap">
+  <div class="tit" style="margin-bottom:0"><h2 style="font-size:clamp(24px,3.4vw,32px)">Así de fácil</h2></div>
+  <div class="pasos">
+    <div><b>1</b><h4>Escoge tu oferta</h4><p>La consulta de regreso o el paquete de fiestas.</p></div>
+    <div><b>2</b><h4>Aparta en línea</h4><p>Pago seguro con tarjeta, en un minuto.</p></div>
+    <div><b>3</b><h4>Te esperamos</h4><p>4101 McEwen Rd, Ste 320, Dallas, TX 75244.</p></div>
+  </div>
+</div></section>
+
+<div class="wrap">
+  <div class="contacto">
+    <svg class="pino" viewBox="0 0 24 24" fill="#FDFBF7"><path d="M12 2l3 5h-2l3 5h-2l4 6H6l4-6H8l3-5H9z"/></svg>
+    <div>
+      <h3>¿Dudas? Te ayudamos</h3>
+      <p>Llámanos o mándanos un texto y te apartamos tu oferta.</p>
+    </div>
+    <a class="btn" href="tel:+19727857171">📞 (972) 785-7171</a>
+  </div>
+</div>
+
+<footer><div class="wrap">
+  <p>Ofertas válidas hasta el 23 de diciembre (paquete de fiestas) y el 24 de diciembre (consulta de $79), o hasta agotar existencias. Una oferta por persona.</p>
+  <p>Estas afirmaciones no han sido evaluadas por la FDA. Estos productos no están destinados a diagnosticar, tratar, curar ni prevenir ninguna enfermedad. Los resultados varían. Acompañamiento nutricional; no sustituye la atención médica.</p>
+  <p>© Tu Nuevo Plan LLC · Dallas, TX</p>
+</div></footer>
+
+<script>
+(function(){
+  var fin=new Date('2026-12-24T23:59:00-06:00').getTime();
+  function t(){var d=Math.max(0,fin-Date.now());
+    document.getElementById('rd').textContent=Math.floor(d/864e5);
+    document.getElementById('rh').textContent=Math.floor(d%864e5/36e5);
+    document.getElementById('rm').textContent=Math.floor(d%36e5/6e4);}
+  t();setInterval(t,30000);
+  var n=document.getElementById('nieve');
+  for(var i=0;i<26;i++){var e=document.createElement('i');e.style.left=Math.random()*100+'%';
+    var s=3+Math.random()*5;e.style.width=e.style.height=s+'px';
+    e.style.animationDuration=(9+Math.random()*12)+'s';e.style.animationDelay=(-Math.random()*20)+'s';n.appendChild(e);}
+})();
+</script>
+</body>
+</html>
