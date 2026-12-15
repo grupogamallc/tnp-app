@@ -85,13 +85,28 @@ h1 em{font-style:italic;font-weight:500;color:var(--coral-tx)}
 .foto{height:clamp(220px,28vw,280px);background:#EFE9DC center/cover no-repeat;border-bottom:1px solid var(--borde)}
 
 /* cómo funciona */
-.como{padding:40px 0 70px}
-.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
-@media(max-width:720px){.pasos{grid-template-columns:1fr}}
-.pasos div{background:transparent;border:1px solid var(--borde);border-radius:20px;padding:20px}
-.pasos b{font:700 30px var(--serif);color:var(--oro-tx)}
-.pasos h4{font-size:16px;margin:4px 0}
-.pasos p{font-size:14px;color:var(--gris)}
+.como{padding:28px 0 10px}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.pasos div{display:flex;align-items:center;gap:8px;border:1px solid var(--borde);border-radius:999px;padding:9px 12px;background:var(--crema)}
+.pasos b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--tinta);color:var(--crema);display:grid;place-items:center;font:700 14px var(--sans)}
+.pasos span{font-size:13.5px;font-weight:700;line-height:1.2}
+@media(max-width:560px){.pasos{gap:6px}.pasos div{padding:7px 8px;gap:6px;border-radius:14px}.pasos b{width:22px;height:22px;font-size:12px}.pasos span{font-size:11.5px}}
+.prods{padding:34px 0 60px}
+.prods .caja{background:var(--crema);border:1px solid var(--borde);border-radius:24px;padding:clamp(20px,4vw,32px)}
+.prods h2{font:700 clamp(24px,3.4vw,32px)/1.15 var(--serif);margin-bottom:6px}
+.prods .sub{color:var(--gris);font-size:15px;margin-bottom:18px}
+.prods .sub b{color:var(--tinta)}
+.carr{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+.carr a{position:relative;flex:0 0 140px;scroll-snap-align:start;text-decoration:none;color:var(--tinta)}
+@media(max-width:560px){.carr a{flex-basis:118px}.carr img{width:118px!important;height:118px!important}}
+.desliza{font-size:12px;color:var(--gris);margin-top:4px}
+.carr img{width:140px;height:140px;object-fit:cover;border-radius:16px;background:#fff;border:1px solid var(--borde)}
+.carr span{display:block;font-size:13px;font-weight:700;margin-top:6px;line-height:1.25}
+.carr i{position:absolute;top:8px;left:8px;font-style:normal;display:inline-block;background:var(--coral);color:#fff;font-size:10px;font-weight:800;letter-spacing:.04em;border-radius:6px;padding:2px 6px;margin-bottom:3px}
+.entrega{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 18px}
+.entrega div{flex:1 1 200px;display:flex;gap:10px;align-items:center;border:1px dashed var(--borde);border-radius:14px;padding:10px 12px;font-size:14px}
+.entrega div em{font-style:normal;font-size:22px}
+.btn-tienda{display:block;text-align:center;background:var(--tinta);color:var(--crema);text-decoration:none;font-weight:800;font-size:16px;border-radius:14px;padding:15px}
 
 /* contacto */
 .contacto{background:var(--tinta);color:var(--crema);border-radius:28px;padding:34px clamp(22px,4vw,44px);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;margin-bottom:60px;position:relative;overflow:hidden}
@@ -187,13 +202,25 @@ footer p{max-width:70ch;margin:6px auto}
 </div></section>
 
 <section class="como"><div class="wrap">
-  <div class="tit" style="margin-bottom:0"><h2 style="font-size:clamp(24px,3.4vw,32px)">Así de fácil</h2></div>
+  <div class="tit" style="margin-bottom:0"><h2 style="font-size:clamp(22px,3vw,28px)">Así de fácil</h2></div>
   <div class="pasos">
-    <div><b>1</b><h4>Escoge tu oferta</h4><p>La consulta de regreso o el paquete de fiestas.</p></div>
-    <div><b>2</b><h4>Aparta en línea</h4><p>Pago seguro con tarjeta, en un minuto.</p></div>
-    <div><b>3</b><h4>Te esperamos</h4><p>4101 McEwen Rd, Ste 320, Dallas, TX 75244.</p></div>
+    <div><b>1</b><span>Escoge tu oferta</span></div>
+    <div><b>2</b><span>Paga en línea</span></div>
+    <div><b>3</b><span>Te esperamos</span></div>
   </div>
 </div></section>
+
+<section class="prods"><div class="wrap"><div class="caja">
+  <h2>¿Ya ordenaste tus productos?</h2>
+  <p class="sub">Tus favoritos de TNP y <b>productos nuevos</b> que acaban de llegar.</p>
+  <div class="carr"><a href="https://tienda.tunuevoplan.com" target="_blank" rel="noopener"><img src="/img/fiestas-prod/wafers.jpg" alt="Protein Wafers" loading="lazy"><i>NUEVO</i><span>Protein Wafers</span></a><a href="https://tienda.tunuevoplan.com" target="_blank" rel="noopener"><img src="/img/fiestas-prod/meal.jpg" alt="Meal Replacement" loading="lazy"><i>NUEVO</i><span>Meal Replacement</span></a><a href="https://tienda.tunuevoplan.com" target="_blank" rel="noopener"><img src="/img/fiestas-prod/chocolate.jpg" alt="Protein Hot Chocolate" loading="lazy"><i>NUEVO</i><span>Protein Hot Chocolate</span></a><a href="https://tienda.tunuevoplan.com" target="_blank" rel="noopener"><img src="/img/fiestas-prod/ignite.jpg" alt="Ignite" loading="lazy"><span>Ignite</span></a><a href="https://tienda.tunuevoplan.com" target="_blank" rel="noopener"><img src="/img/fiestas-prod/interrupt.jpg" alt="Interrupt" loading="lazy"><span>Interrupt</span></a><a href="https://tienda.tunuevoplan.com" target="_blank" rel="noopener"><img src="/img/fiestas-prod/perfecto.jpg" alt="Perfect O" loading="lazy"><span>Perfect O</span></a><a href="https://tienda.tunuevoplan.com" target="_blank" rel="noopener"><img src="/img/fiestas-prod/hydra.jpg" alt="Hydra" loading="lazy"><span>Hydra</span></a><a href="https://tienda.tunuevoplan.com" target="_blank" rel="noopener"><img src="/img/fiestas-prod/vitatotal.jpg" alt="Vita Total" loading="lazy"><span>Vita Total</span></a></div>
+  <p class="desliza">Desliza para ver más →</p>
+  <div class="entrega">
+    <div><em>🚚</em><span><b>Te llegan a casa</b><br>Envío gratis en compras de $100+</span></div>
+    <div><em>🏥</em><span><b>O recógelos en la clínica</b><br>4101 McEwen Rd, Ste 320</span></div>
+  </div>
+  <a class="btn-tienda" href="https://tienda.tunuevoplan.com" target="_blank" rel="noopener">Ordena en nuestra tienda →</a>
+</div></div></section>
 
 <div class="wrap">
   <div class="contacto">
