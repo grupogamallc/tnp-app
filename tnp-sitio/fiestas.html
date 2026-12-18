@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ofertas de Fiestas · Tu Nuevo Plan</title>
-<meta name="description" content="Regresa a tu consulta por $79 o aparta 5 Skinny Shots por $199 con Vita Total de regalo. Solo hasta el 23 y 24 de diciembre.">
+<meta name="description" content="Regresa a tu consulta por $79 o aparta 5 Skinny Shots por $199 con Vita Total de regalo. Consulta de regreso por $79 hasta el 31 de diciembre; paquete de 5 Skinny Shots hasta el 23.">
 <meta property="og:title" content="Ofertas de Fiestas · Tu Nuevo Plan">
 <meta property="og:description" content="Regresa por $79 o aparta tu paquete de fiestas. Solo hasta antes de Navidad.">
 <meta property="og:image" content="https://tunuevoplan.com/img/fiestas-hero.jpg">
@@ -129,7 +129,7 @@ footer p{max-width:70ch;margin:6px auto}
 
 <div class="nieve" aria-hidden="true" id="nieve"></div>
 
-<div class="cinta">🎄 Ofertas de fiestas · Solo hasta el <b>23 y 24 de diciembre</b></div>
+<div class="cinta">🎄 Ofertas de fiestas · Consulta de $79 hasta el <b>31 de diciembre</b></div>
 
 <div class="bar"><div class="wrap">
   <a class="mark" href="/"><img src="/img/marca/logo-tnp-2048.png" alt=""><span>Tu Nuevo Plan</span></a>
@@ -165,7 +165,7 @@ footer p{max-width:70ch;margin:6px auto}
         <span class="tag">Regresa a tu plan</span>
         <h3>Tu consulta de regreso</h3>
         <div class="precio"><b>$79</b><s>$175</s></div>
-        <div class="vence">Paga y agenda antes del 24 de diciembre</div>
+        <div class="vence">Paga y agenda antes del 31 de diciembre</div>
       </div>
       <ul>
         <li>Consulta re-inicial con tu coach en la clínica</li>
@@ -173,7 +173,7 @@ footer p{max-width:70ch;margin:6px auto}
         <li>Ideal si dejaste de venir y quieres retomar</li>
       </ul>
       <div class="acc">
-        <a class="btn b1" href="https://fewcpqjcjusvntwrxfdv.supabase.co/functions/v1/fiestas-pago?p=79" target="_blank" rel="noopener">💳 Paga $79 y agenda tu cita</a>
+        <a class="btn b1" data-hasta="2027-01-01T00:00:00-06:00" href="https://fewcpqjcjusvntwrxfdv.supabase.co/functions/v1/fiestas-pago?p=79" target="_blank" rel="noopener">💳 Paga $79 y agenda tu cita</a>
         <p class="paso">Primero apartas tu precio con el pago y enseguida escoges tu día y hora.</p>
       </div>
     </article>
@@ -194,7 +194,7 @@ footer p{max-width:70ch;margin:6px auto}
         <li>Tu acompañante para lucir y sentirte con energía estas fiestas</li>
       </ul>
       <div class="acc">
-        <a class="btn b2" href="https://fewcpqjcjusvntwrxfdv.supabase.co/functions/v1/fiestas-pago?p=199" target="_blank" rel="noopener">🎁 Aparta tu paquete · $199</a>
+        <a class="btn b2" data-hasta="2026-12-23T18:30:00-06:00" href="https://fewcpqjcjusvntwrxfdv.supabase.co/functions/v1/fiestas-pago?p=199" target="_blank" rel="noopener">🎁 Aparta tu paquete · $199</a>
         <p class="paso">En cuanto pagues, te llamamos para agendar tu primera aplicación.</p>
       </div>
     </article>
@@ -234,14 +234,14 @@ footer p{max-width:70ch;margin:6px auto}
 </div>
 
 <footer><div class="wrap">
-  <p>Ofertas válidas hasta el 23 de diciembre (paquete de fiestas) y el 24 de diciembre (consulta de $79), o hasta agotar existencias. Una oferta por persona.</p>
+  <p>Ofertas válidas hasta el 23 de diciembre a las 6:30 pm (paquete de fiestas) y el 31 de diciembre a medianoche (consulta de $79), o hasta agotar existencias. Una oferta por persona.</p>
   <p>Estas afirmaciones no han sido evaluadas por la FDA. Estos productos no están destinados a diagnosticar, tratar, curar ni prevenir ninguna enfermedad. Los resultados varían. Acompañamiento nutricional; no sustituye la atención médica.</p>
   <p>© Tu Nuevo Plan LLC · Dallas, TX</p>
 </div></footer>
 
 <script>
 (function(){
-  var fin=new Date('2026-12-24T23:59:00-06:00').getTime();
+  var fin=new Date('2027-01-01T00:00:00-06:00').getTime();
   function t(){var d=Math.max(0,fin-Date.now());
     document.getElementById('rd').textContent=Math.floor(d/864e5);
     document.getElementById('rh').textContent=Math.floor(d%864e5/36e5);
@@ -252,6 +252,12 @@ footer p{max-width:70ch;margin:6px auto}
     var s=3+Math.random()*5;e.style.width=e.style.height=s+'px';
     e.style.animationDuration=(9+Math.random()*12)+'s';e.style.animationDelay=(-Math.random()*20)+'s';n.appendChild(e);}
 })();
+</script>
+<script>
+(function(){document.querySelectorAll('a.btn[data-hasta]').forEach(function(a){
+  if(Date.now()>=new Date(a.getAttribute('data-hasta')).getTime()){
+    var acc=a.parentNode;acc.innerHTML='<p class="paso" style="font-weight:700">Esta oferta ya terminó. Llámanos al <a href="tel:+19727857171">(972) 785-7171</a> y con gusto te ayudamos.</p>';
+  }});})();
 </script>
 </body>
 </html>
