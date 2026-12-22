@@ -1331,6 +1331,13 @@ i.gift::after{bottom:-7px;left:-7px;font-size:8px;animation-delay:1.1s}
 .ciShip{background:color-mix(in srgb,var(--salvia) 22%,var(--crema));border-radius:14px;padding:11px 13px;margin-top:12px;font-size:12.5px}
 .ciShip .bar{display:block;height:6px;border-radius:6px;background:var(--borde);margin-top:7px;overflow:hidden}.ciShip .bar i{display:block;height:100%;background:var(--salvia)}
 .ciTot{display:flex;justify-content:space-between;align-items:center;margin:14px 2px}.ciTot b{font-size:22px}
+.pdfCard{background:var(--crema);border:1px solid var(--borde);border-radius:22px;padding:14px;margin-top:16px;cursor:pointer;box-shadow:0 12px 24px -16px rgba(31,43,69,.5)}
+.pdfPrev{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:11/8.5;background:#fff;border:1px solid var(--borde)}
+.pdfPrev img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pdfBadge{position:absolute;top:10px;right:10px;background:var(--coral);color:var(--tinta);font-size:11px;font-weight:800;padding:5px 10px;border-radius:8px}
+.pdfTx{margin-top:12px}.pdfTx small{font-size:11px;font-weight:700;color:#4E7F56;text-transform:uppercase;letter-spacing:.06em}
+.pdfTx b{display:block;font-size:18px;margin-top:2px}.pdfTx span{font-size:12.5px;color:var(--gris)}
+.pRow .ic svg{width:20px;height:20px}
 /* pausa */
 #pausa{position:fixed;inset:0;z-index:80;background:var(--papel);display:none;align-items:center;justify-content:center;padding:28px}
 #pausa.on{display:flex}
@@ -1414,10 +1421,11 @@ let S=(()=>{try{return JSON.parse(localStorage.getItem("tnpClin"))}catch(e){retu
   {d:-14,peso:185.1,grasa:38.0,musc:28.6,visc:11},
   {d:-7,peso:183.6,grasa:37.5,musc:28.9,visc:11}
  ],
- racha:7, meta:10, menuDia:0, compras:{}, apartados:{}, preguntas:[
+ racha:4, meta:6, menuDia:0, compras:{}, apartados:{}, preguntas:[
   {q:"¿Puedo cambiar la cena del jueves por pescado?",a:"¡Claro! Cualquier proteína magra de la lista funciona igual. — Pamela",t:"hace 2 días"}
  ]
 };
+S.meta=6;if(S.racha>=S.meta)S.racha=4;
 function save(){try{localStorage.setItem("tnpClin",JSON.stringify(S))}catch(e){}}
 
 const METR={
@@ -1518,10 +1526,10 @@ function renderHoy(){const m=MENU[(HOY.getDay()+6)%7];const L=last();
   <div class="hr" data-a="nav" data-p="tu">${avHTML()}</div></div>
  ${citaHTML()}
  ${rachaHTML()}
- <div class="hCard hMenu">
-  <div class="mx"><h3>Tu menú<br>de hoy</h3><div class="ms">${REC[m[1]].n}<br>y 3 comidas más.</div>
-   <button class="mb" data-a="nav" data-p="menu">VER MI MENÚ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div>
-  <div class="mi"><img src="https://app.tunuevoplan.com/plato-${m[1]}.jpg" alt=""></div></div>
+ <div class="hCard hMenu" data-a="verPDF">
+  <div class="mx"><h3>Tu<br>menú</h3><div class="ms">Tu plan de la semana,<br>hecho por tu coach.</div>
+   <button class="mb" data-a="verPDF">VER MI MENÚ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div>
+  <div class="mi"><img src="menu-ejemplo.jpg" alt="" style="object-position:left top"></div></div>
  <div class="hTiles">
   <button class="hTile" data-a="nav" data-p="menu"><i>${I2.fork}</i><b>Mi<br>menú</b></button>
   <button class="hTile" data-a="nav" data-p="progreso"><i>${I2.chart}</i><b>Mi<br>progreso</b></button>
@@ -1534,20 +1542,18 @@ function renderHoy(){const m=MENU[(HOY.getDay()+6)%7];const L=last();
  <div class="ptL">
   <button class="pt sbx" data-a="nav" data-p="recetas" data-q="cafe"><span class="ptP"><i class="sp" style="${spr(3)}"></i><i class="sp" style="${spr(13)}"></i><i class="sp" style="${spr(18)}"></i></span><span class="ptT"><b>¿Qué pido en Starbucks?</b><small>20 bebidas con su pedido exacto</small></span><span class="ptGo">Ver <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
   <button class="pt rcx" data-a="nav" data-p="recetas"><span class="ptP"><img src="https://app.tunuevoplan.com/plato-tacosPo.jpg" alt=""><img src="https://app.tunuevoplan.com/plato-omelette.jpg" alt=""><img src="https://app.tunuevoplan.com/plato-caldoTla.jpg" alt=""></span><span class="ptT"><b>Recetario TNP</b><small>${Object.keys(REC).length} recetas fáciles de casa</small></span><span class="ptGo">Ver <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
-  <button class="pt lsx" data-a="lista"><span class="ptI">${I2.list}</span><span class="ptT"><b>Lista del súper</b><small>${Object.values(S.compras).filter(Boolean).length} de ${[...new Set(MENU.flat().flatMap(k=>REC[k].ing))].length} listos esta semana</small><span class="ptBar"><i style="width:${Math.round(Object.values(S.compras).filter(Boolean).length/[...new Set(MENU.flat().flatMap(k=>REC[k].ing))].length*100)}%"></i></span></span><span class="ptGo">Abrir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
  </div>
  <p class="note" style="margin-bottom:10px">Tu plan es acompañamiento nutricional y no sustituye la atención médica.</p>`}
 
-function renderMenu(){const d=S.menuDia;const m=MENU[d];
- $("v-menu").innerHTML=`
- <div class="hHead"><div class="brandRow"><svg width="36" height="36" viewBox="0 0 512 512"><rect x="54" y="54" width="404" height="404" rx="118" fill="var(--tinta)"/><g transform="translate(95.87,300.00)"><path d="M39.216 0V-99.76H4.128V-120.4H97.008V-99.76H61.92V0Z" fill="var(--papel)"/><path d="M112.488 0V-120.4H155.66L179.568 -15.48H182.664V-120.4H205.024V0H161.852L137.944 -104.92H134.848V0Z" fill="var(--coral)"/><path d="M227.728 0V-120.4H277.264Q288.616 -120.4 297.302 -115.842Q305.988 -111.284 310.89 -103.028Q315.792 -94.772 315.792 -83.42V-81.012Q315.792 -69.832 310.718 -61.49Q305.644 -53.148 296.958 -48.59Q288.272 -44.032 277.264 -44.032H250.432V0ZM250.432 -64.672H275.028Q283.112 -64.672 288.1 -69.144Q293.088 -73.616 293.088 -81.356V-83.076Q293.088 -90.816 288.1 -95.288Q283.112 -99.76 275.028 -99.76H250.432Z" fill="var(--papel)"/></g><rect x="209" y="322" width="94" height="15" rx="7.5" fill="var(--tinta)"/></svg><span>Tu Nuevo Plan</span></div><div><h2>Mi menú</h2><p>Hecho para ti por tu coach · semana actual</p></div></div>
- <div class="daysW">${DIAS.map((x,i)=>`<button class="${i===d?'on':''}" data-a="dia" data-p="${i}"><b>${addD(i-((HOY.getDay()+6)%7)).getDate()}</b><span>${x}</span></button>`).join("")}</div>
- <div class="secT"><h3>${DIAS[d]==="Mié"?"Miércoles":({Lun:"Lunes",Mar:"Martes",Jue:"Jueves",Vie:"Viernes",Sáb:"Sábado",Dom:"Domingo"})[DIAS[d]]}</h3><a data-a="lista">Lista del súper</a></div>
- <div class="meals">${m.map((k,i)=>{const r=REC[k];return `<div class="meal ${i===1?'next':''}" data-a="rec" data-p="${k}"><div class="th"><img src="https://app.tunuevoplan.com/plato-${k}.jpg" alt="" loading="lazy"><span class="mk">${i===3?ICON.moon:ICON.plate}</span></div>
-   <div class="tx"><b>${SLOT[i]}</b><span>${r.n} · <em>${r.p} g prot</em></span></div>${ICON.chev}</div>`}).join("")}</div>
+const MENU_PDF={url:"menu-ejemplo.pdf",img:"menu-ejemplo.jpg",semana:"21 de diciembre",envio:"21 dic"};
+function renderMenu(){
+ $("v-menu").innerHTML=`<div class="hHead"><div class="brandRow"><svg width="36" height="36" viewBox="0 0 512 512"><rect x="54" y="54" width="404" height="404" rx="118" fill="var(--tinta)"/><g transform="translate(95.87,300.00)"><path d="M39.216 0V-99.76H4.128V-120.4H97.008V-99.76H61.92V0Z" fill="var(--papel)"/><path d="M112.488 0V-120.4H155.66L179.568 -15.48H182.664V-120.4H205.024V0H161.852L137.944 -104.92H134.848V0Z" fill="var(--coral)"/><path d="M227.728 0V-120.4H277.264Q288.616 -120.4 297.302 -115.842Q305.988 -111.284 310.89 -103.028Q315.792 -94.772 315.792 -83.42V-81.012Q315.792 -69.832 310.718 -61.49Q305.644 -53.148 296.958 -48.59Q288.272 -44.032 277.264 -44.032H250.432V0ZM250.432 -64.672H275.028Q283.112 -64.672 288.1 -69.144Q293.088 -73.616 293.088 -81.356V-83.076Q293.088 -90.816 288.1 -95.288Q283.112 -99.76 275.028 -99.76H250.432Z" fill="var(--papel)"/></g><rect x="209" y="322" width="94" height="15" rx="7.5" fill="var(--tinta)"/></svg><span>Tu Nuevo Plan</span></div><div><h2>Mi menú</h2><p>Hecho para ti por tu coach</p></div></div>
+ <div class="pdfCard" data-a="verPDF"><div class="pdfPrev"><img src="${MENU_PDF.img}" alt=""><span class="pdfBadge">PDF</span></div>
+  <div class="pdfTx"><small>Semana del ${MENU_PDF.semana}</small><b>Tu menú de la semana</b><span>Te lo envió ${S.coach} el ${MENU_PDF.envio}</span></div>
+  <button class="cBtn p" style="width:100%;padding:14px;margin-top:12px" data-a="verPDF">Abrir mi menú completo</button></div>
  <div class="pRow" data-a="pregunta"><span class="ic">${I2.chat}</span><div><b>¿Quieres cambiar algo?</b><span>Pregúntale a tu coach</span></div>${ICON.chev}</div>
- <p class="note">Tu menú se actualiza solo cada vez que tu coach te arma uno nuevo en consulta. Ya no llega por correo: vive aquí.</p>`}
-
+ <div class="pRow" data-a="nav" data-p="recetas"><span class="ic">${I2.fork}</span><div><b>Recetario TNP</b><span>Ideas fáciles para tu semana</span></div>${ICON.chev}</div>
+ <p class="note">Cada vez que tu coach te arma un menú nuevo en tu consulta, aparece aquí. Ya no tienes que buscarlo en tu correo.</p>`}
 let recF="todas";
 function renderRecetas(){const tags={todas:"Todas",desayuno:"Desayunos",comida:"Comidas",cena:"Cenas",colacion:"Colaciones"};
  const cat={omelette:"desayuno",avenaCr:"desayuno",huevAgua:"desayuno",licuado:"desayuno",yogFresa:"colacion",jicama:"colacion",manzanaCr:"colacion",cafeCol:"colacion",ensPollo:"comida",tacosPo:"comida",tinga:"comida",fajitas:"comida",polloCal:"comida",albond:"comida",lentejas:"comida",sopaVer:"cena",caldoTla:"cena",camarones:"cena",salmonCam:"cena",tostAtun:"cena"};
@@ -1628,6 +1634,7 @@ document.body.addEventListener("click",e=>{
  const n=e.target.closest("#nav button");if(n){go(n.dataset.v);return}
  const el=e.target.closest("[data-a]");if(!el)return;const a=el.dataset.a,p=el.dataset.p;
  if(a==="cerrar"){closeSheet();return}
+ if(a==="verPDF"){e.stopPropagation();const w=window.open(MENU_PDF.url,"_blank");if(!w)location.href=MENU_PDF.url;return}
  if(a==="addCart"){e.stopPropagation();CART[p]=(CART[p]||0)+1;saveCart();renderTienda();toast("Agregado a tu carrito");return}
  if(a==="prod"){const x=PROD.find(q=>q.k===p);sheet(`<img src="https://app.tunuevoplan.com/${x.img}" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;background:#fff">
    <h3 style="margin-top:12px">${x.n}</h3><p class="sm">${x.s} · <b style="color:var(--tinta)">${money(x.pr)}</b></p><p style="font-size:13.5px;margin-bottom:8px">${x.d}</p>
