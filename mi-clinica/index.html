@@ -1399,6 +1399,7 @@ const HOY=new Date();
 const fmtD=d=>d.toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long"});
 const fmtC=d=>d.toLocaleDateString("es-MX",{day:"numeric",month:"short"});
 const addD=(n)=>{const d=new Date(HOY);d.setDate(d.getDate()+n);return d};
+if(/[?&]reset/.test(location.search)){try{localStorage.removeItem("tnpClin");localStorage.removeItem("tnpCart")}catch(e){}history.replaceState(null,"",location.pathname)}
 let S=(()=>{try{return JSON.parse(localStorage.getItem("tnpClin"))}catch(e){return null}})()||{
  nombre:"María", coach:"Pamela", confirmada:false, pausa:false,
  cita:{dias:((2-HOY.getDay()+7)%7)||7,hora:"10:30 a. m.",tipo:"Consulta de seguimiento"},
