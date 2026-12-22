@@ -1338,6 +1338,12 @@ i.gift::after{bottom:-7px;left:-7px;font-size:8px;animation-delay:1.1s}
 .pdfTx{margin-top:12px}.pdfTx small{font-size:11px;font-weight:700;color:#4E7F56;text-transform:uppercase;letter-spacing:.06em}
 .pdfTx b{display:block;font-size:18px;margin-top:2px}.pdfTx span{font-size:12.5px;color:var(--gris)}
 .pRow .ic svg{width:20px;height:20px}
+.pt.tipx{background:color-mix(in srgb,var(--coral) 20%,var(--crema))}
+.pt.tipx .ptI{background:var(--coral);color:var(--tinta)}
+.pt .tipK{font-size:10px!important;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#B4533E!important;margin:0 0 2px!important}
+.tipHero{background:linear-gradient(135deg,#F2705B,#F59A7F);border-radius:20px;padding:20px;color:var(--tinta)}
+.tipHero span{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.tipHero h3{font-size:24px;margin-top:6px;line-height:1.15}
 /* pausa */
 #pausa{position:fixed;inset:0;z-index:80;background:var(--papel);display:none;align-items:center;justify-content:center;padding:28px}
 #pausa.on{display:flex}
@@ -1507,6 +1513,21 @@ function avHTML(cls){return AVF?`<div class="hAv ${cls||''}" style="background-i
 function fotoCard(){const d=fmtC(addD(S.med[0].d));return `<div class="fCard"><div class="fPh">${FOTO?`<img src="${FOTO}" alt="">`:`<div class="fEmpty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>`}<span class="fTag">Inicio · ${d}</span></div>
  <div class="fPh next"><div class="fEmpty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><small>Tu próxima foto en tu consulta</small></div><span class="fTag">Hoy</span></div></div>
  <p class="note">Tu foto de inicio la toma tu coach en tu primera consulta. Solo tú la ves.</p>`}
+const TIPS=[
+ ["Pide el aderezo aparte","En restaurantes, pide el aderezo o la salsa a un lado. Moja el tenedor en vez de bañar la ensalada: disfrutas el sabor con mucho menos."],
+ ["Proteína primero","Empieza cada comida por la proteína. Te llena más y te ayuda a no picar entre comidas."],
+ ["Agua antes de comer","Tómate un vaso de agua antes de cada comida. Muchas veces lo que se siente como hambre es sed."],
+ ["Planea tu fin de semana","Elige desde el viernes qué día vas a disfrutar algo especial. Así lo gozas sin culpa y no se te va todo el fin."],
+ ["Prepara de más","Cuando cocines pollo o carne, haz doble porción. Mañana ya tienes la comida lista y no improvisas."],
+ ["Ojo con las bebidas","Refrescos, jugos y cafés con jarabe suman mucho sin que te des cuenta. Cámbialos por agua mineral o café con poca leche."],
+ ["Plato chico, mismo antojo","Sirve en plato chico. Se ve lleno, comes despacio y quedas satisfecha con menos."],
+ ["Camina después de comer","Diez minutos caminando después de la comida te ayudan a sentirte más ligera y con más energía."],
+ ["Ten snacks listos","Deja a la mano jícama, pepino o yogurt griego. Cuando llega el antojo, ya tienes algo bueno a la mano."],
+ ["Duerme bien","Dormir poco te da más hambre al día siguiente. Intenta acostarte a la misma hora toda la semana."],
+ ["Come sentada y sin prisa","Deja el celular y come sentada. Tu cuerpo nota mejor cuando ya está satisfecho."],
+ ["Tu cita es tu ancla","Llegar a cada consulta es lo que más te mantiene en el camino. Confírmala desde tu app en cuanto te llegue."]
+];
+function tipSemana(){const d=new Date(),o=new Date(d.getFullYear(),0,1),w=Math.floor(((d-o)/864e5+o.getDay())/7);return TIPS[w%TIPS.length]}
 function citaHTML(){const d=addD(S.cita.dias);
  return `<div class="cita"><div class="ey">Tu próxima consulta</div>
   <h3>${fmtD(d).replace(/^./,c=>c.toUpperCase())}</h3>
@@ -1542,6 +1563,7 @@ function renderHoy(){const m=MENU[(HOY.getDay()+6)%7];const L=last();
  <div class="ptL">
   <button class="pt sbx" data-a="nav" data-p="recetas" data-q="cafe"><span class="ptP"><i class="sp" style="${spr(3)}"></i><i class="sp" style="${spr(13)}"></i><i class="sp" style="${spr(18)}"></i></span><span class="ptT"><b>¿Qué pido en Starbucks?</b><small>20 bebidas con su pedido exacto</small></span><span class="ptGo">Ver <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
   <button class="pt rcx" data-a="nav" data-p="recetas"><span class="ptP"><img src="https://app.tunuevoplan.com/plato-tacosPo.jpg" alt=""><img src="https://app.tunuevoplan.com/plato-omelette.jpg" alt=""><img src="https://app.tunuevoplan.com/plato-caldoTla.jpg" alt=""></span><span class="ptT"><b>Recetario TNP</b><small>${Object.keys(REC).length} recetas fáciles de casa</small></span><span class="ptGo">Ver <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
+  <button class="pt tipx" data-a="tip"><span class="ptI">${I2.star||ICON.star}</span><span class="ptT"><small class="tipK">Tip de la semana</small><b>${tipSemana()[0]}</b><small>Toca para leerlo completo</small></span><span class="ptGo">Leer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
  </div>
  <p class="note" style="margin-bottom:10px">Tu plan es acompañamiento nutricional y no sustituye la atención médica.</p>`}
 
@@ -1634,6 +1656,7 @@ document.body.addEventListener("click",e=>{
  const n=e.target.closest("#nav button");if(n){go(n.dataset.v);return}
  const el=e.target.closest("[data-a]");if(!el)return;const a=el.dataset.a,p=el.dataset.p;
  if(a==="cerrar"){closeSheet();return}
+ if(a==="tip"){const t=tipSemana();sheet(`<div class="tipHero"><span>Tip de la semana</span><h3>${t[0]}</h3></div><p style="font-size:15px;line-height:1.55;margin-top:14px">${t[1]}</p><p class="note">Cada lunes te llega un tip nuevo.</p>`);return}
  if(a==="verPDF"){e.stopPropagation();const w=window.open(MENU_PDF.url,"_blank");if(!w)location.href=MENU_PDF.url;return}
  if(a==="addCart"){e.stopPropagation();CART[p]=(CART[p]||0)+1;saveCart();renderTienda();toast("Agregado a tu carrito");return}
  if(a==="prod"){const x=PROD.find(q=>q.k===p);sheet(`<img src="https://app.tunuevoplan.com/${x.img}" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;background:#fff">
