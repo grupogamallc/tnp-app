@@ -1485,12 +1485,12 @@ const MENU=[
 const SLOT=["Desayuno","Comida","Colación","Cena"];
 const SHOP="https://tienda.tunuevoplan.com";
 const PROD=[
- {k:"kit",n:"Kit TNP",img:"prod-skinnykit.jpg",s:"Los 4 frascos juntos",h:"kit-tnp",pr:129.99,v:"68561684463932",d:"La rutina TNP completa en una caja: Perfect O, Ignite, Interrupt y Vita Total, un frasco de cada uno.",b:["Perfect O · Omega 3","Ignite · Energía y metabolismo","Interrupt · Apoyo para carbohidratos","Vita Total · Multivitamínico"]},
- {k:"ignite",n:"Ignite",img:"prod-ignite.jpg",s:"Energía y metabolismo",h:"ignite",pr:39.99,v:"68463693594940",d:"Tu aliado diario de energía, como parte de tu plan TNP.",b:["Apoya tu energía natural","Apoya un metabolismo normal","60 cápsulas"]},
- {k:"interrupt",n:"Interrupt",img:"prod-interrupt.jpg",s:"Apoyo con carbohidratos",h:"interrupt",pr:39.99,v:"68463693791548",d:"Te ayuda a mantener el control en la mesa.",b:["Apoya el procesamiento normal de carbohidratos","60 cápsulas"]},
- {k:"perfecto",n:"Perfect O",img:"prod-perfecto.jpg",s:"Omega 3",h:"perfect-o",pr:39.99,v:"68463693988156",d:"Tu Omega 3 esencial.",b:["Apoya la salud del corazón","Apoya cerebro y articulaciones","60 cápsulas"]},
- {k:"vita",n:"Vita Total",img:"prod-vitatotal.jpg",s:"Multivitamínico",h:"vita-total",pr:19.99,v:"68463694119228",d:"Tu multivitamínico diario para cubrir huecos nutricionales mientras sigues tu plan.",b:["Apoya tu bienestar general","Apoya energía normal y sistema inmune","60 cápsulas"]},
- {k:"hydra",n:"Hydra",img:"prod-hydra.jpg",s:"Balance de líquidos",h:"hydra",pr:39.99,v:"68463694217532",d:"Diurético natural que apoya el balance saludable de líquidos de tu cuerpo.",b:["Ayuda con la retención ocasional de líquidos","Te ayuda a sentirte más ligera"]}
+ {k:"kit",n:"Kit TNP",img:"https://cdn.shopify.com/s/files/1/1009/6148/5116/files/tnp-kit_16a728cc-961d-46d1-8547-da80396f1a66.jpg?v=1797381737",s:"Los 4 frascos juntos",h:"kit-tnp",pr:129.99,v:"68561684463932",d:"La rutina TNP completa en una caja: Perfect O, Ignite, Interrupt y Vita Total, un frasco de cada uno.",b:["Perfect O · Omega 3","Ignite · Energía y metabolismo","Interrupt · Apoyo para carbohidratos","Vita Total · Multivitamínico"]},
+ {k:"ignite",n:"Ignite",img:"https://cdn.shopify.com/s/files/1/1009/6148/5116/files/tnp-ignite_521b2c7e-62bc-4edc-99b4-ad0d83530b00.jpg?v=1796951257",s:"Energía y metabolismo",h:"ignite",pr:39.99,v:"68463693594940",d:"Tu aliado diario de energía, como parte de tu plan TNP.",b:["Apoya tu energía natural","Apoya un metabolismo normal","60 cápsulas"]},
+ {k:"interrupt",n:"Interrupt",img:"https://cdn.shopify.com/s/files/1/1009/6148/5116/files/tnp-interrupt_23b9c098-28f2-4bc7-a738-68f324da8dcd.jpg?v=1796951326",s:"Apoyo con carbohidratos",h:"interrupt",pr:39.99,v:"68463693791548",d:"Te ayuda a mantener el control en la mesa.",b:["Apoya el procesamiento normal de carbohidratos","60 cápsulas"]},
+ {k:"perfecto",n:"Perfect O",img:"https://cdn.shopify.com/s/files/1/1009/6148/5116/files/tnp-perfect-o_c1656634-1bdb-4759-a128-129955af1a50.jpg?v=1796951369",s:"Omega 3",h:"perfect-o",pr:39.99,v:"68463693988156",d:"Tu Omega 3 esencial.",b:["Apoya la salud del corazón","Apoya cerebro y articulaciones","60 cápsulas"]},
+ {k:"vita",n:"Vita Total",img:"https://cdn.shopify.com/s/files/1/1009/6148/5116/files/tnp-vita-total_4da8ae16-e54a-4682-82a5-912671be7268.jpg?v=1796951430",s:"Multivitamínico",h:"vita-total",pr:19.99,v:"68463694119228",d:"Tu multivitamínico diario para cubrir huecos nutricionales mientras sigues tu plan.",b:["Apoya tu bienestar general","Apoya energía normal y sistema inmune","60 cápsulas"]},
+ {k:"hydra",n:"Hydra",img:"https://cdn.shopify.com/s/files/1/1009/6148/5116/files/tnp-hydra_61a82ecc-7bba-4131-9576-a3146fdc4c34.jpg?v=1796951468",s:"Balance de líquidos",h:"hydra",pr:39.99,v:"68463694217532",d:"Diurético natural que apoya el balance saludable de líquidos de tu cuerpo.",b:["Ayuda con la retención ocasional de líquidos","Te ayuda a sentirte más ligera"]}
 ];
 const money=n=>"$"+n.toFixed(2);
 let CART=(()=>{try{return JSON.parse(localStorage.getItem("tnpCart"))||{}}catch(e){return{}}})();
@@ -1642,7 +1642,7 @@ function renderTu(){const ap=Object.keys(S.apartados).filter(k=>S.apartados[k]);
  <button class="aCard coach" data-a="pregunta"><div class="aTx"><span class="aIc">${I2.chat}</span><b>Pregúntale a tu coach</b><small>${S.coach} te contesta el mismo día hábil</small></div>
   <div class="aVis"><span class="bub q">¿Puedo cambiar la cena?</span><span class="bub r">¡Claro que sí!</span></div></button>
  <button class="aCard shop" data-a="apartar"><div class="aTx"><span class="aIc">${I2.bag}</span><b>Tienda TNP</b><small>Envío a casa o recoge en la clínica</small></div>
-  <div class="aVis bottles"><img src="https://app.tunuevoplan.com/prod-ignite.jpg" alt=""><img src="https://app.tunuevoplan.com/prod-vitatotal.jpg" alt=""><img src="https://app.tunuevoplan.com/prod-interrupt.jpg" alt=""></div></button>
+  <div class="aVis bottles"><img src="https://cdn.shopify.com/s/files/1/1009/6148/5116/files/tnp-ignite_521b2c7e-62bc-4edc-99b4-ad0d83530b00.jpg?v=1796951257" alt=""><img src="https://cdn.shopify.com/s/files/1/1009/6148/5116/files/tnp-vita-total_4da8ae16-e54a-4682-82a5-912671be7268.jpg?v=1796951430" alt=""><img src="https://cdn.shopify.com/s/files/1/1009/6148/5116/files/tnp-interrupt_23b9c098-28f2-4bc7-a738-68f324da8dcd.jpg?v=1796951326" alt=""></div></button>
  <button class="aCard call" data-a="llamar"><div class="aTx"><span class="aIc">${I2.phone}</span><b>Llamar a la clínica</b><small class="num">(972) 785-7171</small></div>
   <div class="aVis ring"><i></i><i></i><span>${I2.phone}</span></div></button>
  </div>
@@ -1677,22 +1677,22 @@ function renderPausa(){$("pausa").classList.toggle("on",!!S.pausa);if(!S.pausa)r
   <button class="pzProto" data-a="reagendar">Prototipo: simular reactivación</button>
  </div>`}
 function prodGrid(){const B="https://app.tunuevoplan.com/";return `<div class="shipBar"><b>Envío gratis en pedidos de $100+</b><span>o recoge gratis en la clínica</span></div>
- <div class="pGrid">${PROD.map(x=>`<div class="pCard" data-a="prod" data-p="${x.k}"><img src="${B}${x.img}" alt="${x.n}"><b>${x.n}</b><span>${x.s}</span><div class="pr">${money(x.pr)}</div><button class="cBtn p buy" data-a="addCart" data-p="${x.k}">${CART[x.k]?`En tu carrito (${CART[x.k]})`:"Agregar"}</button></div>`).join("")}</div>
+ <div class="pGrid">${PROD.map(x=>`<div class="pCard" data-a="prod" data-p="${x.k}"><img src="${x.img}" alt="${x.n}"><b>${x.n}</b><span>${x.s}</span><div class="pr">${money(x.pr)}</div><button class="cBtn p buy" data-a="addCart" data-p="${x.k}">${CART[x.k]?`En tu carrito (${CART[x.k]})`:"Agregar"}</button></div>`).join("")}</div>
  <p class="fda">Estas afirmaciones no han sido evaluadas por la FDA. Estos productos no están destinados a diagnosticar, tratar, curar ni prevenir ninguna enfermedad.</p>`}
-function cartBar(){const n=cartN();$("cartBar").classList.toggle("on",n>0&&document.body.dataset.t==="tienda");$("cartBar").innerHTML=`<span class="cbN">${n}</span><b>Ver mi carrito</b><em>${money(cartT())}</em>`}
+function cartBar(){const n=cartN();$("cartBar").classList.toggle("on",n>0&&document.body.dataset.t==="tienda");$("cartBar").innerHTML=`<span class="cbN">${n}</span><b>Pagar</b><em>${money(cartT())} →</em>`}
 function renderTienda(){
  $("v-tienda").innerHTML=`<div class="hHead"><div class="brandRow"><svg width="36" height="36" viewBox="0 0 512 512"><rect x="54" y="54" width="404" height="404" rx="118" fill="var(--tinta)"/><g transform="translate(95.87,300.00)"><path d="M39.216 0V-99.76H4.128V-120.4H97.008V-99.76H61.92V0Z" fill="var(--papel)"/><path d="M112.488 0V-120.4H155.66L179.568 -15.48H182.664V-120.4H205.024V0H161.852L137.944 -104.92H134.848V0Z" fill="var(--coral)"/><path d="M227.728 0V-120.4H277.264Q288.616 -120.4 297.302 -115.842Q305.988 -111.284 310.89 -103.028Q315.792 -94.772 315.792 -83.42V-81.012Q315.792 -69.832 310.718 -61.49Q305.644 -53.148 296.958 -48.59Q288.272 -44.032 277.264 -44.032H250.432V0ZM250.432 -64.672H275.028Q283.112 -64.672 288.1 -69.144Q293.088 -73.616 293.088 -81.356V-83.076Q293.088 -90.816 288.1 -95.288Q283.112 -99.76 275.028 -99.76H250.432Z" fill="var(--papel)"/></g><rect x="209" y="322" width="94" height="15" rx="7.5" fill="var(--tinta)"/></svg><span>Tu Nuevo Plan</span></div><div><h2>Tienda</h2><p>Tus productos TNP, sin salir de tu app.</p></div></div>${prodGrid()}<div style="height:70px"></div>`;cartBar()}
-function abrirTienda(){const u="https://tienda.tunuevoplan.com";const app=window.navigator.standalone||matchMedia("(display-mode: standalone)").matches;if(app){location.href=u;return}const w=window.open(u,"_blank");if(!w)location.href=u}
+function abrirTienda(){go("tienda")}
 function renderAll(){renderTienda();renderHoy();renderMenu();renderRecetas();renderProgreso();renderTu();renderPausa()}
 
 document.body.addEventListener("click",e=>{
- const n=e.target.closest("#nav button");if(n){if(n.dataset.v==="tienda"){abrirTienda();return}go(n.dataset.v);return}
+ const n=e.target.closest("#nav button");if(n){go(n.dataset.v);return}
  const el=e.target.closest("[data-a]");if(!el)return;const a=el.dataset.a,p=el.dataset.p;
  if(a==="cerrar"){closeSheet();return}
  if(a==="tip"){const t=tipSemana();sheet(`<div class="tipHero"><span>Tip de la semana</span><h3>${t[0]}</h3></div><p style="font-size:15px;line-height:1.55;margin-top:14px">${t[1]}</p><p class="note">Cada lunes te llega un tip nuevo.</p>`);return}
  if(a==="verPDF"){e.stopPropagation();const w=window.open(MENU_PDF.url,"_blank");if(!w)location.href=MENU_PDF.url;return}
  if(a==="addCart"){e.stopPropagation();CART[p]=(CART[p]||0)+1;saveCart();renderTienda();toast("Agregado a tu carrito");return}
- if(a==="prod"){const x=PROD.find(q=>q.k===p);sheet(`<img src="https://app.tunuevoplan.com/${x.img}" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;background:#fff">
+ if(a==="prod"){const x=PROD.find(q=>q.k===p);sheet(`<img src="${x.img}" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;background:#fff">
    <h3 style="margin-top:12px">${x.n}</h3><p class="sm">${x.s} · <b style="color:var(--tinta)">${money(x.pr)}</b></p><p style="font-size:13.5px;margin-bottom:8px">${x.d}</p>
    <ul class="lst">${x.b.map(t=>`<li><i style="background:var(--salvia);border-color:var(--salvia)">${ICON.check}</i>${t}</li>`).join("")}</ul>
    <button class="cBtn p" style="width:100%;padding:14px;margin-top:14px" data-a="addCart2" data-p="${x.k}">Agregar al carrito · ${money(x.pr)}</button>
@@ -1701,12 +1701,12 @@ document.body.addEventListener("click",e=>{
  if(a==="verCart"||a==="qty"){if(a==="qty"){const [k,d]=p.split(":");CART[k]=Math.max(0,(CART[k]||0)+(+d));if(!CART[k])delete CART[k];saveCart();renderTienda()}
   const items=PROD.filter(x=>CART[x.k]);if(!items.length){closeSheet();return}const t=cartT(),falta=Math.max(0,100-t);
   sheet(`<h3>Tu carrito</h3><p class="sm">${cartN()} producto${cartN()>1?"s":""}</p>
-   ${items.map(x=>`<div class="ciRow"><img src="https://app.tunuevoplan.com/${x.img}"><div><b>${x.n}</b><span>${money(x.pr)}</span></div><div class="qty"><button data-a="qty" data-p="${x.k}:-1">−</button><em>${CART[x.k]}</em><button data-a="qty" data-p="${x.k}:1">+</button></div></div>`).join("")}
+   ${items.map(x=>`<div class="ciRow"><img src="${x.img}"><div><b>${x.n}</b><span>${money(x.pr)}</span></div><div class="qty"><button data-a="qty" data-p="${x.k}:-1">−</button><em>${CART[x.k]}</em><button data-a="qty" data-p="${x.k}:1">+</button></div></div>`).join("")}
    <div class="ciShip">${falta>0?`Te faltan <b>${money(falta)}</b> para envío gratis<span class="bar"><i style="width:${Math.min(100,t)}%"></i></span>`:`<b>¡Tienes envío gratis!</b>`}</div>
    <div class="ciTot"><span>Total</span><b>${money(t)}</b></div>
-   <button class="cBtn p" style="width:100%;padding:15px" data-a="pagar">Pagar de forma segura</button>
-   <p class="fda" style="text-align:center">El pago se hace en la tienda segura de TNP (Shopify). Al terminar, regresa a tu app.</p>`);return}
- if(a==="pagar"){const u="https://tienda.tunuevoplan.com/cart/"+PROD.filter(x=>CART[x.k]).map(x=>x.v+":"+CART[x.k]).join(",");window.open(u,"_blank")||(location.href=u);return}
+   <button class="cBtn p" style="width:100%;padding:15px" data-a="pagar">Pagar ${money(t)}</button>
+   <p class="fda" style="text-align:center">Te llevamos a la tienda TNP para pagar de forma segura, con tus productos ya en el carrito.</p>`);return}
+ if(a==="pagar"){const u="https://tienda.tunuevoplan.com/cart/"+PROD.filter(x=>CART[x.k]).map(x=>x.v+":"+CART[x.k]).join(",");const app=window.navigator.standalone||matchMedia("(display-mode: standalone)").matches;if(app){location.href=u;return}window.open(u,"_blank")||(location.href=u);return}
  if(a==="nav"){closeSheet();if(el.dataset.q==="cafe"){recF="cafe";renderRecetas()}go(p);return}
  if(a==="confirmar"){el.classList.add("go");const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);setTimeout(()=>{S.confirmada=true;save();renderHoy();toast("¡Listo! Tu cita quedó confirmada")},520);return}
  if(a==="cambiar"){sheet(`<h3>Cambiar mi cita</h3><p class="sm">Elige un horario y tu coach lo confirma.</p>
@@ -1742,7 +1742,7 @@ document.body.addEventListener("click",e=>{
  if(a==="enviarQ"){const v=($("qTx").value||"").trim();if(!v){toast("Escribe tu pregunta");return}
   S.preguntas.unshift({q:v,a:"",t:"ahora"});save();closeSheet();renderTu();toast("Enviada. Tu coach te contesta hoy");return}
  if(a==="apartar"){abrirTienda();return;sheet(`<h3>Apartar productos</h3><p class="sm">Te lo tenemos listo en tu próxima consulta. Pagas en la clínica.</p>
-   <div class="pGrid">${PROD.map(x=>`<div class="pCard ${S.apartados[x.k]?'on':''}"><img src="https://app.tunuevoplan.com/${x.img}" alt=""><b>${x.n}</b><span>${x.s}</span><button class="cBtn ${S.apartados[x.k]?'ok':'d'}" data-a="apart" data-p="${x.k}">${S.apartados[x.k]?'Apartado ✓':'Apartar'}</button></div>`).join("")}</div>
+   <div class="pGrid">${PROD.map(x=>`<div class="pCard ${S.apartados[x.k]?'on':''}"><img src="${x.img}" alt=""><b>${x.n}</b><span>${x.s}</span><button class="cBtn ${S.apartados[x.k]?'ok':'d'}" data-a="apart" data-p="${x.k}">${S.apartados[x.k]?'Apartado ✓':'Apartar'}</button></div>`).join("")}</div>
    <p class="fda">Estas afirmaciones no han sido evaluadas por la FDA. Estos productos no están destinados a diagnosticar, tratar, curar ni prevenir ninguna enfermedad.</p>`);return}
  if(a==="apart"){S.apartados[p]=!S.apartados[p];save();el.classList.toggle("ok",S.apartados[p]);el.classList.toggle("d",!S.apartados[p]);el.textContent=S.apartados[p]?"Apartado ✓":"Apartar";el.closest(".pCard").classList.toggle("on",S.apartados[p]);renderTu();renderTienda();toast(S.apartados[p]?"Apartado para tu consulta":"Quitado");return}
  if(a==="llamar"){location.href="tel:+19727857171";return}
