@@ -1271,6 +1271,41 @@ i.gift::after{bottom:-7px;left:-7px;font-size:8px;animation-delay:1.1s}
 @keyframes spark{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(90deg)}}
 .racha small b{color:#A8843F}
 @media (prefers-reduced-motion:reduce){i.gift,i.gift::before,i.gift::after{animation:none!important}}
+.pRow .ic svg{width:20px;height:20px}
+.aGrid{display:flex;flex-direction:column;gap:11px;margin-top:16px}
+.aCard{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:118px;border:none;border-radius:24px;padding:16px;text-align:left;font-family:var(--sans);cursor:pointer;overflow:hidden;box-shadow:0 14px 26px -16px rgba(31,43,69,.6);transition:transform .15s}
+.aCard:active{transform:scale(.97)}
+.aTx{flex:1;min-width:0;position:relative;z-index:1}
+.aIc{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;background:rgba(255,255,255,.22)}
+.aIc svg{width:20px;height:20px}
+.aCard b{display:block;font-size:17px;font-weight:800;line-height:1.15}
+.aCard small{display:block;font-size:12px;margin-top:3px;opacity:.85}
+.aCard small.num{font-size:18px;font-weight:800;opacity:1;letter-spacing:-.01em;margin-top:4px}
+.aVis{flex:none;width:128px;position:relative;z-index:1}
+.aCard.coach{background:linear-gradient(135deg,#2F7E8B,#4FA3AE);color:#fff}
+.aCard.coach .aIc{color:#fff}
+.bub{display:block;font-size:10.5px;font-weight:700;padding:7px 10px;border-radius:14px;margin:4px 0;max-width:128px;animation:bubIn .6s both}
+.bub.q{background:rgba(255,255,255,.95);color:var(--tinta);border-bottom-left-radius:4px}
+.bub.r{background:var(--tinta);color:#fff;margin-left:14px;border-bottom-right-radius:4px;animation-delay:.5s}
+@keyframes bubIn{from{opacity:0;transform:translateY(8px) scale(.9)}}
+.aCard.shop{background:linear-gradient(135deg,#1F2B45,#34436A);color:var(--papel)}
+.aCard.shop .aIc{color:var(--papel)}
+.bottles{display:flex;justify-content:flex-end;height:96px;align-items:flex-end}
+.bottles img{width:58px;height:84px;object-fit:cover;border-radius:14px;border:2px solid rgba(255,255,255,.85);margin-left:-26px;box-shadow:0 8px 14px -6px rgba(0,0,0,.5);background:#fff}
+.bottles img:nth-child(1){transform:rotate(-8deg) translateY(4px)}
+.bottles img:nth-child(2){transform:translateY(-8px);z-index:2}
+.bottles img:nth-child(3){transform:rotate(8deg) translateY(4px)}
+.aCard.shop:hover .bottles img:nth-child(2){transform:translateY(-14px)}
+.aCard.call{background:linear-gradient(135deg,#F2705B,#F59A7F);color:var(--tinta)}
+.aCard.call .aIc{background:rgba(31,43,69,.14)}
+.ring{height:96px;display:flex;align-items:center;justify-content:center}
+.ring span{width:58px;height:58px;border-radius:50%;background:var(--tinta);color:var(--papel);display:flex;align-items:center;justify-content:center;position:relative;z-index:2;animation:ringShake 2.4s ease-in-out infinite}
+.ring span svg{width:26px;height:26px}
+.ring i{position:absolute;width:58px;height:58px;border-radius:50%;border:2px solid var(--tinta);opacity:0;animation:ringPulse 2.4s ease-out infinite}
+.ring i+i{animation-delay:.8s}
+@keyframes ringPulse{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes ringShake{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(-14deg)}78%{transform:rotate(12deg)}82%{transform:rotate(-8deg)}86%{transform:rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){.bub,.ring span,.ring i{animation:none!important}}
 /* pausa */
 #pausa{position:fixed;inset:0;z-index:80;background:var(--papel);display:none;align-items:center;justify-content:center;padding:28px}
 #pausa.on{display:flex}
@@ -1504,9 +1539,14 @@ function renderProgreso(){const L=last();
 function renderTu(){const ap=Object.keys(S.apartados).filter(k=>S.apartados[k]);
  $("v-tu").innerHTML=`
  <div class="hHead"><div class="brandRow"><svg width="36" height="36" viewBox="0 0 512 512"><rect x="54" y="54" width="404" height="404" rx="118" fill="var(--tinta)"/><g transform="translate(95.87,300.00)"><path d="M39.216 0V-99.76H4.128V-120.4H97.008V-99.76H61.92V0Z" fill="var(--papel)"/><path d="M112.488 0V-120.4H155.66L179.568 -15.48H182.664V-120.4H205.024V0H161.852L137.944 -104.92H134.848V0Z" fill="var(--coral)"/><path d="M227.728 0V-120.4H277.264Q288.616 -120.4 297.302 -115.842Q305.988 -111.284 310.89 -103.028Q315.792 -94.772 315.792 -83.42V-81.012Q315.792 -69.832 310.718 -61.49Q305.644 -53.148 296.958 -48.59Q288.272 -44.032 277.264 -44.032H250.432V0ZM250.432 -64.672H275.028Q283.112 -64.672 288.1 -69.144Q293.088 -73.616 293.088 -81.356V-83.076Q293.088 -90.816 288.1 -95.288Q283.112 -99.76 275.028 -99.76H250.432Z" fill="var(--papel)"/></g><rect x="209" y="322" width="94" height="15" rx="7.5" fill="var(--tinta)"/></svg><span>Tu Nuevo Plan</span></div><div><h2>${S.nombre}</h2><p>Clienta activa · tu coach: ${S.coach}</p></div><div class="hr"><div class="hAv">${S.nombre[0]}</div></div></div>
- <div class="pRow" data-a="pregunta"><span class="ic">${I2.chat}</span><div><b>Pregúntale a tu coach</b><span>Te contesta el mismo día hábil</span></div>${ICON.chev}</div>
- <div class="pRow" data-a="apartar"><span class="ic">${I2.bag}</span><div><b>Tienda TNP</b><span>Compra tus productos en línea</span></div>${ICON.chev}</div>
- <div class="pRow" data-a="llamar"><span class="ic">${I2.cal}</span><div><b>Llamar a la clínica</b><span>(972) 785-7171</span></div>${ICON.chev}</div>
+ <div class="aGrid">
+ <button class="aCard coach" data-a="pregunta"><div class="aTx"><span class="aIc">${I2.chat}</span><b>Pregúntale a tu coach</b><small>${S.coach} te contesta el mismo día hábil</small></div>
+  <div class="aVis"><span class="bub q">¿Puedo cambiar la cena?</span><span class="bub r">¡Claro que sí!</span></div></button>
+ <button class="aCard shop" data-a="apartar"><div class="aTx"><span class="aIc">${I2.bag}</span><b>Tienda TNP</b><small>Envío a casa o recoge en la clínica</small></div>
+  <div class="aVis bottles"><img src="https://app.tunuevoplan.com/prod-ignite.jpg" alt=""><img src="https://app.tunuevoplan.com/prod-vitatotal.jpg" alt=""><img src="https://app.tunuevoplan.com/prod-interrupt.jpg" alt=""></div></button>
+ <button class="aCard call" data-a="llamar"><div class="aTx"><span class="aIc">${I2.phone}</span><b>Llamar a la clínica</b><small class="num">(972) 785-7171</small></div>
+  <div class="aVis ring"><i></i><i></i><span>${I2.phone}</span></div></button>
+ </div>
  ${S.preguntas.length?`<div class="secT"><h3>Tus preguntas</h3></div>${S.preguntas.map(q=>`<div class="qItem"><small>${q.t}</small><p>${q.q}</p>${q.a?`<div class="a"><b>Respuesta:</b> ${q.a}</div>`:`<div class="a" style="color:var(--gris)">Tu coach te contesta el mismo día hábil.</div>`}</div>`).join("")}`:""}
  <div class="secT"><h3>Para el prototipo</h3></div>
  <div class="pRow" data-a="verPausa"><span class="ic">${ICON.moon}</span><div><b>Ver cómo se ve si falta</b><span>Simula un no-show: la app se pone en pausa</span></div>${ICON.chev}</div>
