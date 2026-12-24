@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Mi Clínica · Coaches</title>
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<style>
+:root{--tinta:#1F2B45;--papel:#F5F2EB;--coral:#F2705B;--salvia:#9DB89F;--oro:#C9A96A;--gris:#6b7280;--borde:#e7e2d8;--ok:#3f8f5a}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--papel);color:var(--tinta);min-height:100vh}
+h1,h2,h3,b,button{font-family:"Plus Jakarta Sans",Inter,sans-serif}
+.top{background:var(--tinta);color:#fff;padding:16px 18px calc(14px);display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+.top h1{font-size:17px;font-weight:800}.top small{display:block;opacity:.7;font-size:12px;font-weight:500}
+.top .sp{flex:1}
+.who{display:flex;gap:6px}.who button{border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:7px 12px;font-weight:700;font-size:13px}
+.who button.on{background:var(--coral);border-color:var(--coral)}
+.wrap{max-width:720px;margin:0 auto;padding:14px 14px 90px}
+.dn{display:flex;align-items:center;gap:8px;margin:4px 0 12px}
+.dn button{width:40px;height:40px;border-radius:12px;border:1px solid var(--borde);background:#fff;font-size:18px;font-weight:800;color:var(--tinta)}
+.dn .d{flex:1;text-align:center;font-weight:800;font-size:16px}
+.dn .d small{display:block;font-weight:500;color:var(--gris);font-size:12px}
+.srch{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--borde);background:#fff;font-size:15px;margin-bottom:12px}
+.it{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px;margin-bottom:8px;cursor:pointer}
+.it .h{font-weight:800;font-size:14px;width:62px;flex:none}
+.it .n{flex:1;min-width:0}.it .n b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .n span{font-size:12px;color:var(--gris)}
+.chip{font-size:11px;font-weight:700;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.c-new{background:#eef0f5;color:var(--tinta)}.c-confirmed{background:#e6f2ea;color:var(--ok)}.c-showed{background:#e3eefc;color:#2456a6}.c-noshow{background:#fde9e5;color:#b3412e}
+.ib{font-size:11px;font-weight:800;color:var(--ok)}.ib.no{color:var(--coral)}
+.empty{text-align:center;color:var(--gris);padding:30px 10px}
+.bg{position:fixed;inset:0;background:rgba(20,26,40,.45);display:none;z-index:10}
+.sh{position:fixed;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom));display:none;z-index:11;max-width:720px;margin:0 auto;max-height:92vh;overflow:auto}
+.on-sh .bg,.on-sh .sh{display:block}
+.sh h2{font-size:19px;font-weight:800}.sh .sub{color:var(--gris);font-size:13px;margin:2px 0 14px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}
+.f input{width:100%;padding:13px;border-radius:12px;border:1.5px solid var(--borde);font-size:20px;font-weight:700;font-family:"Plus Jakarta Sans"}
+.f input:focus{outline:none;border-color:var(--coral)}
+.f small{color:var(--gris);font-size:11px}
+.btn{width:100%;padding:15px;border:0;border-radius:14px;background:var(--coral);color:#fff;font-size:16px;font-weight:800;margin-top:14px}
+.btn.s{background:#fff;color:var(--tinta);border:1.5px solid var(--borde);font-size:14px;padding:12px}
+.btn:disabled{opacity:.5}
+.prev{background:var(--papel);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:.25s;z-index:20;pointer-events:none}
+.toast.on{opacity:1}
+.login{max-width:360px;margin:12vh auto 0;padding:24px;text-align:center}
+.login h2{font-size:22px;margin:14px 0 6px}.login p{color:var(--gris);font-size:14px;margin-bottom:16px}
+.login input{width:100%;padding:14px;border-radius:14px;border:1.5px solid var(--borde);font-size:16px;margin-bottom:10px}
+.err{color:#b3412e;font-size:13px;min-height:18px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1;padding:10px;border-radius:12px;border:1.5px solid var(--borde);background:#fff;font-weight:700;color:var(--tinta)}
+.tabs button.on{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div class="bg" data-x="1"></div><div class="sh" id="sh"></div>
+<div class="toast" id="toast"></div>
+<script>
+const sb=supabase.createClient("https://fewcpqjcjusvntwrxfdv.supabase.co","sb_publishable_6Bn8FyGP2p5hmqUol03ibQ_p2AgIwsE");
+const $=id=>document.getElementById(id);
+const COACH={qChZZxAm1ULrpcBg2eDx:"Pamela",MQYHBhz6GVuC36IpXAb9:"Lupita"};
+const ST={new:"Sin confirmar",confirmed:"Confirmada",showed:"Llegó",noshow:"No llegó"};
+let yo=localStorage.getItem("mcCoach")||"";
+let dia=new Date();let filtro="todas";let citas=[];
+const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2400)};
+const chi=d=>new Date(d).toLocaleString("en-CA",{timeZone:"America/Chicago",hour12:false});
+const ymd=d=>new Date(d).toLocaleDateString("en-CA",{timeZone:"America/Chicago"});
+const hora=d=>new Date(d).toLocaleTimeString("es-MX",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit"});
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LOGO=`<img src="icon-192.png" width="64" height="64" alt="TNP" style="border-radius:16px">`;
+
+function verLogin(msg){$("root").innerHTML=`<div class="login">${LOGO}<h2>Mi Clínica · Coaches</h2><p>Escribe la contraseña del equipo (la misma de la app de menús).</p>
+ <input id="pw" type="password" placeholder="Contraseña" autocomplete="current-password"><div class="err" id="err">${msg||""}</div>
+ <button class="btn" id="ent">Entrar</button></div>`;
+ $("ent").onclick=entrar;$("pw").onkeydown=e=>{if(e.key==="Enter")entrar()}}
+async function entrar(){const pw=$("pw").value;if(!pw){$("err").textContent="Escribe la contraseña.";return}
+ const {error}=await sb.auth.signInWithPassword({email:"planes@skinnysekret.com",password:pw});
+ if(error){$("err").textContent="Contraseña incorrecta.";return}iniciar()}
+
+function marco(){$("root").innerHTML=`<div class="top"><div><h1>Mi Clínica · InBody</h1><small>Captura en la consulta</small></div><div class="sp"></div>
+ <div class="who"><button data-c="Pamela" class="${yo==="Pamela"?"on":""}">Pamela</button><button data-c="Lupita" class="${yo==="Lupita"?"on":""}">Lupita</button></div></div>
+ <div class="wrap"><div class="dn"><button id="ant">‹</button><div class="d" id="dTx"></div><button id="sig">›</button></div>
+ <div class="tabs"><button data-f="todas" class="on">Todas</button><button data-f="mias">Solo mías</button><button data-f="falta">Falta InBody</button></div>
+ <input class="srch" id="q" placeholder="Buscar clienta por nombre o teléfono…">
+ <div id="lst"></div></div>`;
+ document.querySelectorAll(".who button").forEach(b=>b.onclick=()=>{yo=b.dataset.c;localStorage.setItem("mcCoach",yo);document.querySelectorAll(".who button").forEach(x=>x.classList.toggle("on",x===b));pintar()});
+ document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{filtro=b.dataset.f;document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));pintar()});
+ $("ant").onclick=()=>{dia=new Date(dia.getTime()-864e5);cargar()};$("sig").onclick=()=>{dia=new Date(dia.getTime()+864e5);cargar()};
+ let tq;$("q").oninput=()=>{clearTimeout(tq);tq=setTimeout(buscar,300)}}
+
+async function cargar(){const f=ymd(dia);
+ $("dTx").innerHTML=`${new Date(dia).toLocaleDateString("es-MX",{timeZone:"America/Chicago",weekday:"long",day:"numeric",month:"long"}).replace(/^./,c=>c.toUpperCase())}<small>${f===ymd(new Date())?"Hoy":""}</small>`;
+ $("lst").innerHTML=`<div class="empty">Cargando…</div>`;
+ const a=new Date(f+"T00:00:00-06:00").toISOString(),b=new Date(f+"T23:59:59-06:00").toISOString();
+ const {data,error}=await sb.from("mc_hoy").select("*").gte("inicio",a).lte("inicio",b).order("inicio");
+ if(error){if(/JWT|auth/i.test(error.message)){verLogin("Tu sesión terminó, entra otra vez.");return}$("lst").innerHTML=`<div class="empty">No se pudo cargar: ${esc(error.message)}</div>`;return}
+ citas=data||[];pintar()}
+function pintar(){if($("q").value.trim())return;let l=citas;
+ if(filtro==="mias"&&yo)l=l.filter(c=>COACH[c.coach_id]===yo);
+ if(filtro==="falta")l=l.filter(c=>!c.inbody_hoy&&c.status!=="noshow");
+ $("lst").innerHTML=l.length?l.map(fila).join(""):`<div class="empty">No hay citas ${filtro!=="todas"?"con este filtro":"este día"}.</div>`;
+ document.querySelectorAll("#lst .it").forEach(el=>el.onclick=()=>abrir(el.dataset.id,el.dataset.n))}
+function fila(c){return `<div class="it" data-id="${c.contact_id}" data-n="${esc(c.nombre||"")}"><div class="h">${hora(c.inicio)}</div>
+ <div class="n"><b>${esc(c.nombre||"(sin nombre)")}</b><span>${esc(c.tipo||"Consulta")}${/PHONE|PHO\b/i.test(c.titulo||"")?" · teléfono":""} · ${COACH[c.coach_id]||"Sin coach"}</span></div>
+ <div style="text-align:right"><span class="chip c-${c.status}">${ST[c.status]||c.status||""}</span><div class="ib ${c.inbody_hoy?"":"no"}" style="margin-top:5px">${c.inbody_hoy?"InBody ✓":"Falta InBody"}</div></div></div>`}
+async function buscar(){const q=$("q").value.trim();if(!q){pintar();return}
+ const dig=q.replace(/\D/g,"");let r=sb.from("mc_clientas").select("contact_id,nombre,telefono").limit(25);
+ r=dig.length>=4?r.ilike("telefono","%"+dig+"%"):r.ilike("nombre","%"+q+"%");
+ const {data}=await r.order("nombre");
+ $("lst").innerHTML=(data||[]).length?data.map(c=>`<div class="it" data-id="${c.contact_id}" data-n="${esc(c.nombre||"")}"><div class="n"><b>${esc(c.nombre||"(sin nombre)")}</b><span>${c.telefono?"("+c.telefono.slice(0,3)+") "+c.telefono.slice(3,6)+"-"+c.telefono.slice(6):""}</span></div><span class="chip c-new">Capturar</span></div>`).join(""):`<div class="empty">No encontré a nadie con “${esc(q)}”.</div>`;
+ document.querySelectorAll("#lst .it").forEach(el=>el.onclick=()=>abrir(el.dataset.id,el.dataset.n))}
+
+async function abrir(id,nombre){document.body.classList.add("on-sh");$("sh").innerHTML=`<div class="empty">Cargando…</div>`;
+ const {data:h}=await sb.from("mc_inbody").select("*").eq("contact_id",id).order("fecha",{ascending:false}).order("created_at",{ascending:false}).limit(3);
+ const u=(h||[])[0];const f=ymd(dia);const hoy=(h||[]).find(x=>x.fecha===f);
+ $("sh").innerHTML=`<h2>${esc(nombre||"Clienta")}</h2><div class="sub">InBody del ${new Date(f+"T12:00:00").toLocaleDateString("es-MX",{day:"numeric",month:"long"})}${yo?" · "+yo:""}</div>
+ ${u?`<div class="prev"><b>Última medición (${new Date(u.fecha+"T12:00:00").toLocaleDateString("es-MX",{day:"numeric",month:"short"})}):</b> ${u.peso} lb · ${u.grasa}% grasa · ${u.musc}% músculo · visceral ${u.visc}</div>`:`<div class="prev">Es su primera medición en la app.</div>`}
+ ${hoy?`<div class="prev" style="background:#e6f2ea"><b>Ya tiene InBody este día.</b> Si lo guardas otra vez, se reemplaza.</div>`:""}
+ <div class="g">
+  <div class="f"><label>Peso (lb)</label><input id="i_peso" inputmode="decimal" placeholder="ej. 185.4" value="${hoy?hoy.peso:""}"></div>
+  <div class="f"><label>Grasa corporal (%)</label><input id="i_grasa" inputmode="decimal" placeholder="ej. 38.5" value="${hoy?hoy.grasa:""}"></div>
+  <div class="f"><label>Músculo (%)</label><input id="i_musc" inputmode="decimal" placeholder="ej. 28.1" value="${hoy?hoy.musc:""}"></div>
+  <div class="f"><label>Grasa visceral</label><input id="i_visc" inputmode="decimal" placeholder="ej. 12" value="${hoy?hoy.visc:""}"></div>
+ </div>
+ <button class="btn" id="gu">Guardar InBody</button>
+ <button class="btn s" id="cx">Cancelar</button>`;
+ $("cx").onclick=cerrar;$("gu").onclick=()=>guardar(id,f,hoy);setTimeout(()=>$("i_peso").focus(),150)}
+function cerrar(){document.body.classList.remove("on-sh")}
+document.querySelector(".bg").onclick=cerrar;
+async function guardar(id,f,hoy){const v=k=>parseFloat(String($("i_"+k).value).replace(",","."));
+ const d={peso:v("peso"),grasa:v("grasa"),musc:v("musc"),visc:v("visc")};
+ const rg={peso:[60,600,"peso"],grasa:[3,75,"% de grasa"],musc:[5,70,"% de músculo"],visc:[1,40,"grasa visceral"]};
+ for(const k in rg){if(isNaN(d[k])||d[k]<rg[k][0]||d[k]>rg[k][1]){toast("Revisa el "+rg[k][2]);$("i_"+k).focus();return}}
+ if(!yo){toast("Elige arriba si eres Pamela o Lupita");return}
+ $("gu").disabled=true;
+ if(hoy){await sb.from("mc_inbody").delete().eq("id",hoy.id)}
+ const {error}=await sb.from("mc_inbody").insert({contact_id:id,fecha:f,...d,coach:yo});
+ $("gu").disabled=false;
+ if(error){toast("No se guardó: "+error.message);return}
+ cerrar();toast("InBody guardado ✓ Ya aparece en su app");cargar()}
+
+async function iniciar(){marco();cargar()}
+sb.auth.getSession().then(({data:{session}})=>{if(session)iniciar();else verLogin()});
+</script>
+</body>
+</html>

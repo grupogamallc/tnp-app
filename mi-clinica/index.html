@@ -1443,6 +1443,13 @@ const HOY=new Date();
 const fmtD=d=>d.toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long"});
 const fmtC=d=>d.toLocaleDateString("es-MX",{day:"numeric",month:"short"});
 const addD=(n)=>{const d=new Date(HOY);d.setDate(d.getDate()+n);return d};
+const API="https://fewcpqjcjusvntwrxfdv.supabase.co/functions/v1/mc-app";
+const QS=new URLSearchParams(location.search);
+let TOK=(QS.get("t")||"").trim();
+if(TOK){try{localStorage.setItem("tnpTok",TOK)}catch(e){}history.replaceState(null,"",location.pathname)}
+else{try{TOK=localStorage.getItem("tnpTok")||""}catch(e){}}
+const DEMO=QS.has("demo")&&!TOK;
+const REAL=!!TOK;
 if(/[?&]reset/.test(location.search)){try{localStorage.removeItem("tnpClin");localStorage.removeItem("tnpCart")}catch(e){}history.replaceState(null,"",location.pathname)}
 let S=(()=>{try{return JSON.parse(localStorage.getItem("tnpClin"))}catch(e){return null}})()||{
  nombre:"María", coach:"Pamela", confirmada:false, pausa:false,
@@ -1462,8 +1469,21 @@ let S=(()=>{try{return JSON.parse(localStorage.getItem("tnpClin"))}catch(e){retu
   {q:"¿Puedo cambiar la cena del jueves por pescado?",a:"¡Claro! Cualquier proteína magra de la lista funciona igual. — Pamela",t:"hace 2 días"}
  ]
 };
-S.meta=6;if(S.racha>=S.meta)S.racha=4;
-function save(){try{localStorage.setItem("tnpClin",JSON.stringify(S))}catch(e){}}
+S.meta=6;if(!REAL&&S.racha>=S.meta)S.racha=4;
+function save(){if(REAL)return;try{localStorage.setItem("tnpClin",JSON.stringify(S))}catch(e){}}
+const CHI=d=>new Date(new Date(d).toLocaleString("en-US",{timeZone:"America/Chicago"}));
+const dayDiff=d=>{const a=CHI(d),b=CHI(new Date());a.setHours(0,0,0,0);b.setHours(0,0,0,0);return Math.round((a-b)/864e5)};
+function aplicarDatos(r){
+ S={nombre:r.nombre||"",coach:r.coach||"tu coach",pausa:!!r.pausada,racha:r.racha||0,meta:r.meta||6,
+  confirmada:!!(r.cita&&r.cita.confirmada),menuDia:0,compras:{},apartados:{},preguntas:[],foto:"",avatar:"",
+  cita:r.cita?{id:r.cita.event_id,dias:dayDiff(r.cita.inicio),
+   hora:new Date(r.cita.inicio).toLocaleTimeString("es-MX",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit"}),
+   tipo:(r.cita.tipo||"Consulta")+(/PHONE|PHO\b/i.test(r.cita.titulo||"")?" por teléfono":/VIDEO|ZOOM/i.test(r.cita.titulo||"")?" por videollamada":"")}:null,
+  med:(r.med||[]).map(x=>({d:dayDiff(x.fecha+"T12:00:00"),peso:+x.peso,grasa:+x.grasa,musc:+x.musc,visc:+x.visc}))};
+ if(r.menu&&r.menu.pdf_url){MENU_PDF.url=r.menu.pdf_url;const f=new Date(r.menu.created_at);
+  MENU_PDF.envio=f.toLocaleDateString("es-MX",{timeZone:"America/Chicago",day:"numeric",month:"short"});
+  MENU_PDF.semana=f.toLocaleDateString("es-MX",{timeZone:"America/Chicago",day:"numeric",month:"long"})}else{MENU_PDF.url=""}
+}
 
 const METR={
  peso:{n:"Peso",u:"lb",dec:1,low:true},
@@ -1525,7 +1545,10 @@ function bigChart(k){const m=METR[k];const v=S.med.map(x=>x[k]);const W=330,H=17
 
 const COL={peso:"#1F2B45",grasa:"#F2705B",musc:"#5E9166",visc:"#C9A96A"};
 let hiM=null;
-function combo(H=190){const ks=Object.keys(METR);const W=340,pl=34,pr=14,pt=14,pb=24;
+function sinDatos(){const n=S.med.length,L=last();
+ return `<div class="combo" style="padding:18px 16px;text-align:center"><b style="display:block;font-size:15px;margin-bottom:6px">${n?"Tu primera medición ya está aquí":"Tu progreso empieza en tu consulta"}</b>
+ <p class="note" style="margin:0">${n?`Peso ${L.peso.toFixed(1)} lb · Grasa ${L.grasa.toFixed(1)}% · Músculo ${L.musc.toFixed(1)}% · Visceral ${L.visc}. Tu gráfica aparece desde tu siguiente medición InBody.`:"Tu coach captura tu InBody en cada consulta y aquí vas a ver cómo cambias."}</p></div>`}
+function combo(H=190){if(S.med.length<2)return sinDatos();const ks=Object.keys(METR);const W=340,pl=34,pr=14,pt=14,pb=24;
  const ser=ks.map(k=>S.med.map(x=>(x[k]/S.med[0][k]-1)*100));
  const all=ser.flat();let lo=Math.min(0,...all),hi=Math.max(0,...all);const pd=(hi-lo)*.12;lo-=pd;hi+=pd;
  const n=S.med.length,X=i=>pl+(i/(n-1))*(W-pl-pr),Y=y=>pt+(1-(y-lo)/(hi-lo))*(H-pt-pb);
@@ -1539,9 +1562,9 @@ function combo(H=190){const ks=Object.keys(METR);const W=340,pl=34,pr=14,pt=14,p
   return `<button class="lgI ${hiM===k?'on':''}" data-a="hiM" data-p="${k}"><span class="sw" style="background:${COL[k]}"></span><span class="ln">${m.n}</span><b>${L[k].toFixed(m.dec)}${m.u==="%"?"%":(m.u?" "+m.u:"")}</b><em class="${good?'good':'bad'}">${d>0?'+':'−'}${Math.abs(d).toFixed(m.dec)}</em></button>`}).join("");
  return `<div class="combo"><svg width="100%" viewBox="0 0 ${W} ${H}">${grid}${lines}${lbl}</svg><div class="cap">Cambio desde tu primera consulta</div><div class="lgG">${leg}</div></div>`}
 function burst(x,y){const cs=["#F2705B","#C9A96A","#9DB89F","#FDFBF7"];for(let i=0;i<18;i++){const d=document.createElement("i");d.className="cf";const a=Math.PI*2*i/18,r=60+Math.random()*50;d.style.cssText=`left:${x}px;top:${y}px;background:${cs[i%4]};--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px`;document.body.appendChild(d);setTimeout(()=>d.remove(),900)}}
-const FOTO=S.foto||"foto-ejemplo.jpg",AVF=S.avatar||"avatar-ejemplo.jpg";
-function avHTML(cls){return AVF?`<div class="hAv ${cls||''}" style="background-image:url(${AVF});background-size:cover;background-position:center 20%"></div>`:`<div class="hAv ${cls||''}">${S.nombre[0]}</div>`}
-function fotoCard(){const d=fmtC(addD(S.med[0].d));return `<div class="fCard"><div class="fPh">${FOTO?`<img src="${FOTO}" alt="">`:`<div class="fEmpty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>`}<span class="fTag">Inicio · ${d}</span></div>
+let FOTO=S.foto||"foto-ejemplo.jpg",AVF=S.avatar||"avatar-ejemplo.jpg";
+function avHTML(cls){return AVF?`<div class="hAv ${cls||''}" style="background-image:url(${AVF});background-size:cover;background-position:center 20%"></div>`:`<div class="hAv ${cls||''}">${(S.nombre||"T")[0]}</div>`}
+function fotoCard(){if(REAL)return `<p class="note">Tu coach te toma tu foto de progreso en la clínica.</p>`;const d=fmtC(addD(S.med[0].d));return `<div class="fCard"><div class="fPh">${FOTO?`<img src="${FOTO}" alt="">`:`<div class="fEmpty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>`}<span class="fTag">Inicio · ${d}</span></div>
  <div class="fPh next"><div class="fEmpty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><small>Tu próxima foto en tu consulta</small></div><span class="fTag">Hoy</span></div></div>
  <p class="note">Tu foto de inicio la toma tu coach en tu primera consulta. Solo tú la ves.</p>`}
 const TIPS=[
@@ -1559,7 +1582,8 @@ const TIPS=[
  ["Tu cita es tu ancla","Llegar a cada consulta es lo que más te mantiene en el camino. Confírmala desde tu app en cuanto te llegue."]
 ];
 function tipSemana(){const d=new Date(),o=new Date(d.getFullYear(),0,1),w=Math.floor(((d-o)/864e5+o.getDay())/7);return TIPS[w%TIPS.length]}
-function citaHTML(){const d=addD(S.cita.dias);
+function citaHTML(){if(!S.cita)return `<div class="cita"><div class="ey">Tu próxima consulta</div><h3>No tienes consulta agendada</h3><p>Llámanos para apartar tu siguiente consulta.</p><div class="row"><a class="cBtn p" href="tel:+19727857171" style="text-decoration:none">Llamar (972) 785-7171</a></div></div>`;
+ const d=addD(S.cita.dias);
  return `<div class="cita"><div class="ey">Tu próxima consulta</div>
   <h3>${fmtD(d).replace(/^./,c=>c.toUpperCase())}</h3>
   <p>${S.cita.hora} · ${S.cita.tipo} · con ${S.coach}</p>
@@ -1604,7 +1628,7 @@ const MENU_PDF={url:"menu-ejemplo.pdf",img:"menu-ejemplo.jpg",semana:"21 de dici
 function renderMenu(){
  $("v-menu").innerHTML=`<div class="hHead"><div class="brandRow"><svg width="36" height="36" viewBox="0 0 512 512"><rect x="54" y="54" width="404" height="404" rx="118" fill="var(--tinta)"/><g transform="translate(95.87,300.00)"><path d="M39.216 0V-99.76H4.128V-120.4H97.008V-99.76H61.92V0Z" fill="var(--papel)"/><path d="M112.488 0V-120.4H155.66L179.568 -15.48H182.664V-120.4H205.024V0H161.852L137.944 -104.92H134.848V0Z" fill="var(--coral)"/><path d="M227.728 0V-120.4H277.264Q288.616 -120.4 297.302 -115.842Q305.988 -111.284 310.89 -103.028Q315.792 -94.772 315.792 -83.42V-81.012Q315.792 -69.832 310.718 -61.49Q305.644 -53.148 296.958 -48.59Q288.272 -44.032 277.264 -44.032H250.432V0ZM250.432 -64.672H275.028Q283.112 -64.672 288.1 -69.144Q293.088 -73.616 293.088 -81.356V-83.076Q293.088 -90.816 288.1 -95.288Q283.112 -99.76 275.028 -99.76H250.432Z" fill="var(--papel)"/></g><rect x="209" y="322" width="94" height="15" rx="7.5" fill="var(--tinta)"/></svg><span>Tu Nuevo Plan</span></div><div><h2>Mi menú</h2><p>Hecho para ti por tu coach</p></div></div>
  <div class="pdfCard" data-a="verPDF"><div class="pdfPrev"><img src="https://app.tunuevoplan.com/plato-ensPollo.jpg" alt=""><span class="pdfBadge">PDF</span></div>
-  <div class="pdfTx"><small>Semana del ${MENU_PDF.semana}</small><b>Tu menú de la semana</b><span>Te lo envió ${S.coach} el ${MENU_PDF.envio}</span></div>
+  <div class="pdfTx">${MENU_PDF.url?`<small>Semana del ${MENU_PDF.semana}</small><b>Tu menú de la semana</b><span>Te lo envió ${S.coach} el ${MENU_PDF.envio}</span>`:`<small>Tu menú</small><b>Tu coach te lo arma en tu consulta</b><span>En cuanto te lo mande, aparece aquí</span>`}</div>
   <button class="cBtn p" style="width:100%;padding:14px;margin-top:12px" data-a="verPDF">Abrir mi menú completo</button></div>
  <div class="pRow" data-a="nav" data-p="recetas"><span class="ic">${I2.fork}</span><div><b>Recetario TNP</b><span>Ideas fáciles para tu semana</span></div>${ICON.chev}</div>
  <p class="note">Cada vez que tu coach te arma un menú nuevo en tu consulta, aparece aquí. Ya no tienes que buscarlo en tu correo.</p>`}
@@ -1625,13 +1649,13 @@ function renderRecetas(){const tags={todas:"Todas",desayuno:"Desayunos",comida:"
 let metSel="peso";
 function renderProgreso(){const L=last();
  $("v-progreso").innerHTML=`
- <div class="hHead"><div class="brandRow"><svg width="36" height="36" viewBox="0 0 512 512"><rect x="54" y="54" width="404" height="404" rx="118" fill="var(--tinta)"/><g transform="translate(95.87,300.00)"><path d="M39.216 0V-99.76H4.128V-120.4H97.008V-99.76H61.92V0Z" fill="var(--papel)"/><path d="M112.488 0V-120.4H155.66L179.568 -15.48H182.664V-120.4H205.024V0H161.852L137.944 -104.92H134.848V0Z" fill="var(--coral)"/><path d="M227.728 0V-120.4H277.264Q288.616 -120.4 297.302 -115.842Q305.988 -111.284 310.89 -103.028Q315.792 -94.772 315.792 -83.42V-81.012Q315.792 -69.832 310.718 -61.49Q305.644 -53.148 296.958 -48.59Q288.272 -44.032 277.264 -44.032H250.432V0ZM250.432 -64.672H275.028Q283.112 -64.672 288.1 -69.144Q293.088 -73.616 293.088 -81.356V-83.076Q293.088 -90.816 288.1 -95.288Q283.112 -99.76 275.028 -99.76H250.432Z" fill="var(--papel)"/></g><rect x="209" y="322" width="94" height="15" rx="7.5" fill="var(--tinta)"/></svg><span>Tu Nuevo Plan</span></div><div><h2>Mi progreso</h2><p>Tu InBody de cada consulta · última: ${fmtC(addD(L.d))}</p></div></div>
+ <div class="hHead"><div class="brandRow"><svg width="36" height="36" viewBox="0 0 512 512"><rect x="54" y="54" width="404" height="404" rx="118" fill="var(--tinta)"/><g transform="translate(95.87,300.00)"><path d="M39.216 0V-99.76H4.128V-120.4H97.008V-99.76H61.92V0Z" fill="var(--papel)"/><path d="M112.488 0V-120.4H155.66L179.568 -15.48H182.664V-120.4H205.024V0H161.852L137.944 -104.92H134.848V0Z" fill="var(--coral)"/><path d="M227.728 0V-120.4H277.264Q288.616 -120.4 297.302 -115.842Q305.988 -111.284 310.89 -103.028Q315.792 -94.772 315.792 -83.42V-81.012Q315.792 -69.832 310.718 -61.49Q305.644 -53.148 296.958 -48.59Q288.272 -44.032 277.264 -44.032H250.432V0ZM250.432 -64.672H275.028Q283.112 -64.672 288.1 -69.144Q293.088 -73.616 293.088 -81.356V-83.076Q293.088 -90.816 288.1 -95.288Q283.112 -99.76 275.028 -99.76H250.432Z" fill="var(--papel)"/></g><rect x="209" y="322" width="94" height="15" rx="7.5" fill="var(--tinta)"/></svg><span>Tu Nuevo Plan</span></div><div><h2>Mi progreso</h2><p>Tu InBody de cada consulta${L?` · última: ${fmtC(addD(L.d))}`:''}</p></div></div>
  ${combo(220)}
  ${rachaHTML()}
- <div class="secT"><h3>Tu foto de inicio</h3></div>${fotoCard()}
+ ${REAL?"":`<div class="secT"><h3>Tu foto de inicio</h3></div>${fotoCard()}`}
  <div class="secT"><h3>Historial</h3></div>
  <div class="hist"><div class="r h"><span>Fecha</span><span>Peso</span><span>Grasa</span><span>Músc.</span><span>Visc.</span></div>
- ${S.med.slice().reverse().map(x=>`<div class="r"><b>${fmtC(addD(x.d))}</b><span>${x.peso.toFixed(1)}</span><span>${x.grasa.toFixed(1)}%</span><span>${x.musc.toFixed(1)}%</span><span>${x.visc}</span></div>`).join("")}</div>
+ ${S.med.length?S.med.slice().reverse().map(x=>`<div class="r"><b>${fmtC(addD(x.d))}</b><span>${x.peso.toFixed(1)}</span><span>${x.grasa.toFixed(1)}%</span><span>${x.musc.toFixed(1)}%</span><span>${x.visc}</span></div>`).join(""):`<div class="r"><span style="grid-column:1/-1;color:var(--gris)">Todavía no hay mediciones</span></div>`}</div>
  <p class="note" style="margin-bottom:10px">Tu coach captura estos datos en cada consulta. Si faltas, tu gráfica se queda congelada hasta tu siguiente visita.</p>`}
 
 function renderTu(){const ap=Object.keys(S.apartados).filter(k=>S.apartados[k]);
@@ -1646,13 +1670,13 @@ function renderTu(){const ap=Object.keys(S.apartados).filter(k=>S.apartados[k]);
   <div class="aVis ring"><i></i><i></i><span>${I2.phone}</span></div></button>
  </div>
  ${S.preguntas.length?`<div class="secT"><h3>Tus preguntas</h3></div>${S.preguntas.map(q=>`<div class="qItem"><small>${q.t}</small><p>${q.q}</p>${q.a?`<div class="a"><b>Respuesta:</b> ${q.a}</div>`:`<div class="a" style="color:var(--gris)">Tu coach te contesta el mismo día hábil.</div>`}</div>`).join("")}`:""}
- <div class="secT"><h3>Para el prototipo</h3></div>
+ ${REAL?"":`<div class="secT"><h3>Para el prototipo</h3></div>
  <div class="pRow" data-a="verPausa"><span class="ic">${ICON.moon}</span><div><b>Ver cómo se ve si falta</b><span>Simula un no-show: la app se pone en pausa</span></div>${ICON.chev}</div>
- <div class="pRow" data-a="reset"><span class="ic">${ICON.star}</span><div><b>Reiniciar datos de ejemplo</b><span>Regresa todo como al inicio</span></div>${ICON.chev}</div>
+ <div class="pRow" data-a="reset"><span class="ic">${ICON.star}</span><div><b>Reiniciar datos de ejemplo</b><span>Regresa todo como al inicio</span></div>${ICON.chev}</div>`}
  <p class="note">TNP · 4101 McEwen Rd Ste 320, Dallas TX 75244</p>`}
 
 function renderPausa(){$("pausa").classList.toggle("on",!!S.pausa);if(!S.pausa)return;
- const L=last(),F=first(),dl=(F.peso-L.peso).toFixed(1),dots=Array.from({length:S.meta},(_,i)=>i<S.racha?`<i class="on">${i+1}</i>`:(i===S.meta-1?`<i class="gift">${I2.gift}</i>`:`<i>${i+1}</i>`)).join("");
+ const L=last()||{peso:0},F=first()||{peso:0},dl=(F.peso-L.peso).toFixed(1),dots=Array.from({length:S.meta},(_,i)=>i<S.racha?`<i class="on">${i+1}</i>`:(i===S.meta-1?`<i class="gift">${I2.gift}</i>`:`<i>${i+1}</i>`)).join("");
  const B="https://app.tunuevoplan.com/";
  $("pzIn").innerHTML=`
  <div class="pzHero">
@@ -1660,11 +1684,11 @@ function renderPausa(){$("pausa").classList.toggle("on",!!S.pausa);if(!S.pausa)r
   <div class="pzTop"><div class="brandRow"><svg width="36" height="36" viewBox="0 0 512 512"><rect x="54" y="54" width="404" height="404" rx="118" fill="var(--tinta)"/><g transform="translate(95.87,300.00)"><path d="M39.216 0V-99.76H4.128V-120.4H97.008V-99.76H61.92V0Z" fill="var(--papel)"/><path d="M112.488 0V-120.4H155.66L179.568 -15.48H182.664V-120.4H205.024V0H161.852L137.944 -104.92H134.848V0Z" fill="var(--coral)"/><path d="M227.728 0V-120.4H277.264Q288.616 -120.4 297.302 -115.842Q305.988 -111.284 310.89 -103.028Q315.792 -94.772 315.792 -83.42V-81.012Q315.792 -69.832 310.718 -61.49Q305.644 -53.148 296.958 -48.59Q288.272 -44.032 277.264 -44.032H250.432V0ZM250.432 -64.672H275.028Q283.112 -64.672 288.1 -69.144Q293.088 -73.616 293.088 -81.356V-83.076Q293.088 -90.816 288.1 -95.288Q283.112 -99.76 275.028 -99.76H250.432Z" fill="var(--papel)"/></g><rect x="209" y="322" width="94" height="15" rx="7.5" fill="var(--tinta)"/></svg><span>Tu Nuevo Plan</span></div></div>
   <div class="pzTx"><span class="pzTag">${ICON.moon} Tu plan está en pausa</span>
    <h2>${S.nombre}, te estamos<br>esperando</h2>
-   <p>No llegaste a tu consulta del ${fmtC(addD(-1))}. Todo lo que has logrado sigue aquí, guardado para ti.</p></div>
+   <p>${REAL?"No llegaste a tu última consulta.":`No llegaste a tu consulta del ${fmtC(addD(-1))}.`} Todo lo que has logrado sigue aquí, guardado para ti.</p></div>
  </div>
  <div class="pzBody">
   <div class="pzStats">
-   <div class="pzS c1"><b>−${dl}<small>lb</small></b><span>desde tu inicio</span></div>
+   <div class="pzS c1"><b>${S.med.length>1?"−"+dl:"—"}<small>lb</small></b><span>desde tu inicio</span></div>
    <div class="pzS c2"><b>${S.racha}</b><span>consultas seguidas</span></div>
    <div class="pzS c3"><b>${S.med.length}</b><span>mediciones InBody</span></div>
   </div>
@@ -1673,7 +1697,7 @@ function renderPausa(){$("pausa").classList.toggle("on",!!S.pausa);if(!S.pausa)r
   <div class="pzRacha"><div class="dots">${dots}</div><p>Estás a <b>${S.meta-S.racha} consultas</b> de tu regalo de la clínica. ¡No la pierdas!</p></div>
   <a class="pzCall" href="tel:+19727857171"><span class="ic">${I2.phone}</span><span><b>Llamar y reactivar mi plan</b><small>(972) 785-7171</small></span></a>
   <p class="pzNote">Tu coach te ayuda a encontrar un nuevo horario y en ese momento se reactiva tu menú.</p>
-  <button class="pzProto" data-a="reagendar">Prototipo: simular reactivación</button>
+  ${REAL?"":`<button class="pzProto" data-a="reagendar">Prototipo: simular reactivación</button>`}
  </div>`}
 function prodGrid(){const B="https://app.tunuevoplan.com/";return `<div class="shipBar"><b>Envío gratis en pedidos de $100+</b><span>o recoge gratis en la clínica</span></div>
  <div class="pGrid">${PROD.map(x=>`<div class="pCard" data-a="prod" data-p="${x.k}"><img src="${x.img}" alt="${x.n}"><b>${x.n}</b><span>${x.s}</span><div class="pr">${money(x.pr)}</div><button class="cBtn p buy" data-a="addCart" data-p="${x.k}">${CART[x.k]?`En tu carrito (${CART[x.k]})`:"Agregar"}</button></div>`).join("")}</div>
@@ -1689,7 +1713,7 @@ document.body.addEventListener("click",e=>{
  const el=e.target.closest("[data-a]");if(!el)return;const a=el.dataset.a,p=el.dataset.p;
  if(a==="cerrar"){closeSheet();return}
  if(a==="tip"){const t=tipSemana();sheet(`<div class="tipHero"><span>Tip de la semana</span><h3>${t[0]}</h3></div><p style="font-size:15px;line-height:1.55;margin-top:14px">${t[1]}</p><p class="note">Cada lunes te llega un tip nuevo.</p>`);return}
- if(a==="verPDF"){e.stopPropagation();const w=window.open(MENU_PDF.url,"_blank");if(!w)location.href=MENU_PDF.url;return}
+ if(a==="verPDF"){e.stopPropagation();if(!MENU_PDF.url){toast("Tu coach te manda tu menú en tu consulta");return}const w=window.open(MENU_PDF.url,"_blank");if(!w)location.href=MENU_PDF.url;return}
  if(a==="addCart"){e.stopPropagation();CART[p]=(CART[p]||0)+1;saveCart();renderTienda();toast("Agregado a tu carrito");return}
  if(a==="prod"){const x=PROD.find(q=>q.k===p);sheet(`<img src="${x.img}" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;background:#fff">
    <h3 style="margin-top:12px">${x.n}</h3><p class="sm">${x.s} · <b style="color:var(--tinta)">${money(x.pr)}</b></p><p style="font-size:13.5px;margin-bottom:8px">${x.d}</p>
@@ -1707,6 +1731,10 @@ document.body.addEventListener("click",e=>{
    <p class="fda" style="text-align:center">Te llevamos a la tienda TNP para pagar de forma segura, con tus productos ya en el carrito.</p>`);return}
  if(a==="pagar"){const u="https://tienda.tunuevoplan.com/cart/"+PROD.filter(x=>CART[x.k]).map(x=>x.v+":"+CART[x.k]).join(",");const app=window.navigator.standalone||matchMedia("(display-mode: standalone)").matches;if(app){location.href=u;return}window.open(u,"_blank")||(location.href=u);return}
  if(a==="nav"){closeSheet();if(el.dataset.q==="cafe"){recF="cafe";renderRecetas()}go(p);return}
+ if(a==="confirmar"&&REAL){el.classList.add("go");const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);
+  fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({t:TOK,accion:"confirmar",event_id:S.cita&&S.cita.id})}).then(x=>x.json()).then(j=>{
+   if(j&&j.ok){S.confirmada=true;renderHoy();toast("¡Listo! Tu cita quedó confirmada")}else{el.classList.remove("go");toast("No se pudo confirmar. Llámanos al (972) 785-7171")}
+  }).catch(()=>{el.classList.remove("go");toast("Sin conexión. Intenta de nuevo")});return}
  if(a==="confirmar"){el.classList.add("go");const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);setTimeout(()=>{S.confirmada=true;save();renderHoy();toast("¡Listo! Tu cita quedó confirmada")},520);return}
  if(a==="cambiar"){sheet(`<h3>Cambiar mi cita</h3><p class="sm">Elige un horario y tu coach lo confirma.</p>
    ${[1,2,3].map(i=>[1,2,3].includes(0)?0:i).map(i=>`<button class="cBtn o" style="width:100%;margin-top:8px" data-a="nuevaHora" data-p="${S.cita.dias+i}">${fmtD(addD(S.cita.dias+i))} · 10:30 a. m.</button>`).join("")}`);return}
@@ -1738,6 +1766,10 @@ document.body.addEventListener("click",e=>{
  if(a==="pregunta"){sheet(`<h3>Pregúntale a tu coach</h3><p class="sm">Le llega a ${S.coach} y al equipo. Te contestan el mismo día hábil.</p>
    <div class="qBox"><textarea id="qTx" placeholder="Escribe tu pregunta…"></textarea></div>
    <button class="cBtn p" style="width:100%;margin-top:10px;padding:13px" data-a="enviarQ">Enviar pregunta</button>`);return}
+ if(a==="enviarQ"&&REAL){const v=($("qTx").value||"").trim();if(!v){toast("Escribe tu pregunta");return}
+  fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({t:TOK,accion:"pregunta",texto:v})}).then(x=>x.json()).then(j=>{
+   if(j&&j.ok){S.preguntas.unshift({q:v,a:"",t:"ahora"});closeSheet();renderTu();toast("Enviada. Tu coach te contesta hoy")}else toast("No se pudo enviar. Intenta de nuevo")
+  }).catch(()=>toast("Sin conexión. Intenta de nuevo"));return}
  if(a==="enviarQ"){const v=($("qTx").value||"").trim();if(!v){toast("Escribe tu pregunta");return}
   S.preguntas.unshift({q:v,a:"",t:"ahora"});save();closeSheet();renderTu();toast("Enviada. Tu coach te contesta hoy");return}
  if(a==="apartar"){abrirTienda();return;sheet(`<h3>Apartar productos</h3><p class="sm">Te lo tenemos listo en tu próxima consulta. Pagas en la clínica.</p>
@@ -1749,7 +1781,16 @@ document.body.addEventListener("click",e=>{
  if(a==="reagendar"){S.pausa=false;S.confirmada=true;S.cita.dias=2;save();renderAll();go("hoy");toast("Reagendada. Tu plan está activo otra vez");return}
  if(a==="reset"){localStorage.removeItem("tnpClin");location.reload();return}
 });
-document.body.dataset.t="hoy";renderAll();
+document.body.dataset.t="hoy";
+function sinAcceso(msg){$("app").innerHTML=`<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;gap:14px">
+ <svg width="64" height="64" viewBox="0 0 512 512"><rect x="54" y="54" width="404" height="404" rx="118" fill="#1F2B45"/><text x="256" y="300" text-anchor="middle" font-family="Plus Jakarta Sans,Inter,sans-serif" font-weight="800" font-size="150" fill="#F5F2EB">T<tspan fill="#F2705B">N</tspan>P</text></svg>
+ <h2 style="margin:0;font-size:22px">Mi Clínica TNP</h2><p style="margin:0;color:#6b7280;max-width:320px">${msg}</p>
+ <a href="tel:+19727857171" style="background:#1F2B45;color:#fff;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:700">Llamar (972) 785-7171</a></div>`}
+if(REAL){fetch(API+"?t="+encodeURIComponent(TOK)).then(x=>x.json()).then(r=>{
+  if(!r||!r.ok){if(r&&r.code==="no_encontrada"){try{localStorage.removeItem("tnpTok")}catch(e){}}sinAcceso("No encontramos tu acceso. Abre el enlace que te mandamos por mensaje o llámanos.");return}
+  aplicarDatos(r);FOTO="";AVF="";renderAll()}).catch(()=>sinAcceso("No hay conexión. Revisa tu internet e intenta de nuevo."))}
+else if(DEMO){renderAll()}
+else{sinAcceso("Abre tu app desde el enlace personal que te mandamos por mensaje de texto.")}
 </script>
 </body>
 </html>
