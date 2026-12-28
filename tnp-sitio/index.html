@@ -18,6 +18,7 @@
 /* Consulta presencial — bloque holístico */
 .presc{padding-top:6px}
 .presCab{margin-bottom:22px}
+#programas .planes{max-width:860px;margin-inline:auto}@media(min-width:760px){#programas .planes{grid-template-columns:repeat(2,1fr)}}
 .presCard{display:grid;grid-template-columns:1fr;gap:0;background:var(--sup);border:1px solid var(--borde);border-radius:28px;overflow:hidden;box-shadow:0 24px 60px -36px rgba(var(--sombra),.5)}
 @media(min-width:900px){.presCard{grid-template-columns:1.02fr 1fr}}
 .presFoto{position:relative;min-height:280px}
@@ -225,7 +226,7 @@
   <div class="cab centro rev">
     <p class="kick">Elige el tuyo</p>
     <h2 class="d2">Elige el que va<br>con tu meta.</h2>
-    <p class="lede" style="text-align:center">Seis programas, cada uno con sus propios menús, porciones y enfoque.</p>
+    <p class="lede" style="text-align:center">Dos programas, cada uno con su propio menú, porciones y enfoque.</p>
   </div>
 
   <div class="planes">
@@ -245,45 +246,7 @@
         </ul>
         <div class="precio"><b>$39.99</b><small class="uni">pago único</small></div>
         <p class="aldia">No es suscripción · los 10 días completos</p>
-        <button class="btn fantasma prox" type="button" disabled>Próximamente</button>
-      </div>
-    </article>
-
-    <!-- 2 · PLAN LIGERO (antes Skinny Plan) -->
-    <article class="plan rev r1">
-      <span class="cinta"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>El que más eligen</span>
-      <div class="foto"><img src="/img/plan-ligero.jpg" alt="Plan Ligero" loading="lazy"></div>
-      <div class="cuerpo">
-        <p class="et">Si quieres bajar de peso</p>
-        <h3>Plan Ligero</h3>
-        <p class="tg">Bajar de peso con comida latina de verdad, por porciones. Sin contar calorías y sin pesar nada.</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Tus cinco comidas con porciones medidas</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Comida latina, sin contar calorías</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Menús nuevos cada mes</li>
-        </ul>
-        <div class="precio"><b>$89.99</b><small>/mes</small></div>
-        <p class="aldia">$3.00 al día</p>
-        <button class="btn fantasma prox" type="button" disabled>Próximamente</button>
-      </div>
-    </article>
-
-    <!-- 3 · BODY RECOMP (sin cambio de nombre) -->
-    <article class="plan rev r2">
-      <span class="cinta"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>Lo más completo</span>
-      <div class="foto"><img src="/img/plan-recomp.jpg" alt="Body Recomp" loading="lazy"></div>
-      <div class="cuerpo">
-        <p class="et">Grasa, músculo y forma</p>
-        <h3>Body Recomp</h3>
-        <p class="tg">El único donde una nutrióloga de TNP revisa tu caso y aprueba tu plan antes de que te llegue. Comida y entrenamiento en el mismo lugar.</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Una nutrióloga revisa y aprueba tu plan</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Comida y entrenamiento en el mismo lugar</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Bajar grasa, marcarte y construir músculo</li>
-        </ul>
-        <div class="precio"><b>$89.99</b><small>/mes</small></div>
-        <p class="aldia">$3.00 al día</p>
-        <button class="btn fantasma prox" type="button" disabled>Próximamente</button>
+        <button class="btn" type="button" data-prod="plan_desinflamar" data-nom="Desinflama 10 Días">Empezar ahora</button>
       </div>
     </article>
 
@@ -302,48 +265,12 @@
         </ul>
         <div class="precio"><b>$69.99</b><small>/mes</small></div>
         <p class="aldia">$2.33 al día</p>
-        <button class="btn fantasma prox" type="button" disabled>Próximamente</button>
-      </div>
-    </article>
-
-    <!-- 5 · PLENA (antes Meno Smart) -->
-    <article class="plan rev r1">
-      <span class="cinta"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>Menopausia</span>
-      <div class="foto"><img src="/img/plan-plena.jpg" alt="Plena" loading="lazy"></div>
-      <div class="cuerpo">
-        <p class="et">Perimenopausia o menopausia</p>
-        <h3>Plena</h3>
-        <p class="tg">No es para bajar de peso. Es cuidar tu músculo, mantener tu peso y sentirte mejor en esta etapa.</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Cuida tu músculo y mantén tu peso</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Para cuando tu cuerpo dejó de responder como antes</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span class="legalnota">Solo para mujeres. No promete nada hormonal.</span></li>
-        </ul>
-        <div class="precio"><b>$69.99</b><small>/mes</small></div>
-        <p class="aldia">$2.33 al día</p>
-        <button class="btn fantasma prox" type="button" disabled>Próximamente</button>
-      </div>
-    </article>
-
-    <!-- 6 · LIFESTYLE (nuevo · sin botón de compra) -->
-    <article class="plan rev r2">
-      <span class="cinta"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>Mantenimiento</span>
-      <div class="foto"><img src="/img/plan-lifestyle.jpg" alt="Lifestyle" loading="lazy"></div>
-      <div class="cuerpo">
-        <p class="et">Para después de tu meta</p>
-        <h3>Lifestyle</h3>
-        <p class="tg">Cuando ya llegaste a tu meta y lo que sigue es no regresar.</p>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Para mantener lo que ya lograste</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Hábitos y menús de mantenimiento</li>
-        </ul>
-        <div class="precio"><b>$39.99</b><small>/mes</small></div>
-        <div class="prox-nota">Se desbloquea cuando terminas tu programa.</div>
+        <button class="btn" type="button" data-prod="plan_glp1" data-nom="Amigo GLP-1">Empezar ahora</button>
       </div>
     </article>
 
   </div>
-  <p class="compara">Desinflama 10 Días es un pago único; los demás son mensuales y se renuevan cada mes. Puedes cancelar cuando quieras desde la app y el cobro se detiene al siguiente mes.</p>
+  <p class="compara">Desinflama 10 Días es un pago único. Amigo GLP-1 es mensual y se renueva cada mes. Puedes cancelar cuando quieras desde la app y el cobro se detiene al siguiente mes.</p>
 </div></section>
 
 <!-- ======================= CONSULTA INICIAL (presencial) ======================= -->
@@ -473,30 +400,6 @@
         <div class="cifra"><b data-cuenta="8">8</b><span>años de consulta</span></div>
         <div class="cifra"><b>Dallas</b><span>Texas</span></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= CIERRE ======================= -->
-<!-- Salida para quien no se decidio arriba. No repite las tarjetas de plan:
-     esa eleccion se hace en #programas. Lo que si hace es nombrar los tres
-     programas, para que el boton tenga a que agarrarse.
-     Los filetes de oro otra vez: detalle premium, dosis chica. -->
-<section class="cierre">
-  <span class="glow" style="width:620px;height:620px;top:-240px;left:50%;margin-left:-310px;background:radial-gradient(circle,rgba(242,112,91,.3),transparent 66%)"></span>
-  <div class="wrap ancho">
-
-    <!-- Eran tres fotos chicas encimadas que no se leian y dejaban un hueco
-         arriba. Lo que el boton necesita es la pregunta, no un collage: van
-         los tres nombres, que es justo entre lo que hay que elegir. -->
-    <div class="cierreTres rev" aria-hidden="true">
-      <span>Desinflama 10 Días</span><i></i><span>Plan Ligero</span><i></i><span>Body Recomp</span>
-    </div>
-
-    <h2 class="d2 rev r1" style="max-width:19ch;margin-inline:auto">¿No sabes cuál es <em>el tuyo</em>?</h2>
-    <p class="lede rev r2" style="color:rgba(245,242,235,.76);margin:20px auto 0;text-align:center">Contesta dos minutos y te decimos cuál es tu plan, con tus números: tus calorías, tu proteína y el programa que te toca.</p>
-    <div class="cierreAct rev r3">
-      <span class="btn claro" style="opacity:.55;cursor:default">Próximamente</span>
     </div>
   </div>
 </section>
