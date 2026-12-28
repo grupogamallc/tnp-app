@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="TNP">
 
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mi Clínica"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><link rel="icon" href="/icon-192.png"><link rel="manifest" href="/manifest.webmanifest"><title>TNP · Mi Clínica</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TNP Mi App"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"><link rel="icon" href="/icon-192.png?v=3"><link rel="manifest" href="/manifest.webmanifest"><title>TNP Mi App</title>
 <meta name="claude:search" content="Prototipo de app móvil para clientas activas de una clínica de nutrición: próxima consulta con botón para confirmar, racha de asistencia, menú semanal, recetario, guía de pedidos de café y gráficas de progreso de cada medición. Estilo cálido en papel, tinta y coral, como una app de bienestar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1446,7 +1446,7 @@ const addD=(n)=>{const d=new Date(HOY);d.setDate(d.getDate()+n);return d};
 const API="https://fewcpqjcjusvntwrxfdv.supabase.co/functions/v1/mc-app";
 const QS=new URLSearchParams(location.search);
 let TOK=(QS.get("t")||"").trim();
-if(TOK){try{localStorage.setItem("tnpTok",TOK)}catch(e){}history.replaceState(null,"",location.pathname)}
+if(TOK){try{localStorage.setItem("tnpTok",TOK)}catch(e){}}
 else{try{TOK=localStorage.getItem("tnpTok")||""}catch(e){}}
 const DEMO=QS.has("demo")&&!TOK;
 const REAL=!!TOK;
@@ -1784,7 +1784,7 @@ document.body.addEventListener("click",e=>{
 document.body.dataset.t="hoy";
 function sinAcceso(msg){$("app").innerHTML=`<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;gap:14px">
  <svg width="64" height="64" viewBox="0 0 512 512"><rect x="54" y="54" width="404" height="404" rx="118" fill="#1F2B45"/><text x="256" y="300" text-anchor="middle" font-family="Plus Jakarta Sans,Inter,sans-serif" font-weight="800" font-size="150" fill="#F5F2EB">T<tspan fill="#F2705B">N</tspan>P</text></svg>
- <h2 style="margin:0;font-size:22px">Mi Clínica TNP</h2><p style="margin:0;color:#6b7280;max-width:320px">${msg}</p>
+ <h2 style="margin:0;font-size:22px">TNP Mi App</h2><p style="margin:0;color:#6b7280;max-width:320px">${msg}</p>
  <a href="tel:+19727857171" style="background:#1F2B45;color:#fff;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:700">Llamar (972) 785-7171</a></div>`}
 if(REAL){fetch(API+"?t="+encodeURIComponent(TOK)).then(x=>x.json()).then(r=>{
   if(!r||!r.ok){if(r&&r.code==="no_encontrada"){try{localStorage.removeItem("tnpTok")}catch(e){}}sinAcceso("No encontramos tu acceso. Abre el enlace que te mandamos por mensaje o llámanos.");return}

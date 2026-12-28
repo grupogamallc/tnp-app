@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Mi Clínica · Coaches</title>
+<title>TNP Mi App · Coaches</title>
 <link rel="icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -73,7 +73,7 @@ const hora=d=>new Date(d).toLocaleTimeString("es-MX",{timeZone:"America/Chicago"
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LOGO=`<img src="icon-192.png" width="64" height="64" alt="TNP" style="border-radius:16px">`;
 
-function verLogin(msg){$("root").innerHTML=`<div class="login">${LOGO}<h2>Mi Clínica · Coaches</h2><p>Escribe la contraseña del equipo (la misma de la app de menús).</p>
+function verLogin(msg){$("root").innerHTML=`<div class="login">${LOGO}<h2>TNP Mi App · Coaches</h2><p>Escribe la contraseña del equipo (la misma de la app de menús).</p>
  <input id="pw" type="password" placeholder="Contraseña" autocomplete="current-password"><div class="err" id="err">${msg||""}</div>
  <button class="btn" id="ent">Entrar</button></div>`;
  $("ent").onclick=entrar;$("pw").onkeydown=e=>{if(e.key==="Enter")entrar()}}
@@ -81,7 +81,7 @@ async function entrar(){const pw=$("pw").value;if(!pw){$("err").textContent="Esc
  const {error}=await sb.auth.signInWithPassword({email:"planes@skinnysekret.com",password:pw});
  if(error){$("err").textContent="Contraseña incorrecta.";return}iniciar()}
 
-function marco(){$("root").innerHTML=`<div class="top"><div><h1>Mi Clínica · InBody</h1><small>Captura en la consulta</small></div><div class="sp"></div>
+function marco(){$("root").innerHTML=`<div class="top"><div><h1>TNP Mi App · InBody</h1><small>Captura en la consulta</small></div><div class="sp"></div>
  <div class="who"><button data-c="Pamela" class="${yo==="Pamela"?"on":""}">Pamela</button><button data-c="Lupita" class="${yo==="Lupita"?"on":""}">Lupita</button></div></div>
  <div class="wrap"><div class="dn"><button id="ant">‹</button><div class="d" id="dTx"></div><button id="sig">›</button></div>
  <div class="tabs"><button data-f="todas" class="on">Todas</button><button data-f="mias">Solo mías</button><button data-f="falta">Falta InBody</button></div>
