@@ -1514,16 +1514,16 @@ if(/[?&]reset/.test(location.search)){try{localStorage.removeItem("tnpClin");loc
 let S=(()=>{try{return JSON.parse(localStorage.getItem("tnpClin"))}catch(e){return null}})()||{
  nombre:"María", coach:"Pamela", confirmada:false, pausa:false,
  cita:{dias:((2-HOY.getDay()+7)%7)||7,hora:"10:30 a. m.",tipo:"Consulta de seguimiento"},
- /* consultas: peso lb · grasa % · músculo % · visceral */
+ /* consultas: peso lb · grasa lb · músculo lb · visceral · ECW/TBW · BMR · BMI */
  med:[
-  {d:-56,peso:198.4,grasa:41.2,musc:27.1,visc:14},
-  {d:-49,peso:195.9,grasa:40.6,musc:27.4,visc:14},
-  {d:-42,peso:193.0,grasa:40.1,musc:27.6,visc:13},
-  {d:-35,peso:191.6,grasa:39.7,musc:27.8,visc:13},
-  {d:-28,peso:189.2,grasa:39.0,musc:28.1,visc:12},
-  {d:-21,peso:187.5,grasa:38.6,musc:28.3,visc:12},
-  {d:-14,peso:185.1,grasa:38.0,musc:28.6,visc:11},
-  {d:-7,peso:183.6,grasa:37.5,musc:28.9,visc:11}
+  {d:-56,peso:198.4,grasa:81.7,musc:61.8,visc:14,ecw:0.38,bmr:1517,bmi:32.8},
+  {d:-49,peso:195.9,grasa:79.5,musc:61.7,visc:14,ecw:0.38,bmr:1513,bmi:32.4},
+  {d:-42,peso:193.0,grasa:77.4,musc:61.3,visc:13,ecw:0.38,bmr:1508,bmi:31.9},
+  {d:-35,peso:191.6,grasa:76.1,musc:61.3,visc:13,ecw:0.38,bmr:1506,bmi:31.7},
+  {d:-28,peso:189.2,grasa:73.8,musc:61.1,visc:12,ecw:0.38,bmr:1502,bmi:31.3},
+  {d:-21,peso:187.5,grasa:72.4,musc:61.0,visc:12,ecw:0.38,bmr:1500,bmi:31.0},
+  {d:-14,peso:185.1,grasa:70.3,musc:60.9,visc:11,ecw:0.38,bmr:1496,bmi:30.6},
+  {d:-7,peso:183.6,grasa:68.8,musc:61.0,visc:11,ecw:0.38,bmr:1493,bmi:30.4}
  ],
  racha:4, meta:6, menuDia:0, compras:{}, apartados:{}, preguntas:[
   {q:"¿Puedo cambiar la cena del jueves por pescado?",a:"¡Claro! Cualquier proteína magra de la lista funciona igual. — Pamela",t:"hace 2 días"}
@@ -1539,7 +1539,7 @@ function aplicarDatos(r){
   cita:r.cita?{id:r.cita.event_id,dias:dayDiff(r.cita.inicio),
    hora:new Date(r.cita.inicio).toLocaleTimeString("es-MX",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit"}),
    tipo:(r.cita.tipo||"Consulta")+(/PHONE|PHO\b/i.test(r.cita.titulo||"")?" por teléfono":/VIDEO|ZOOM/i.test(r.cita.titulo||"")?" por videollamada":"")}:null,
-  med:(r.med||[]).map(x=>({d:dayDiff(x.fecha+"T12:00:00"),peso:+x.peso,grasa:+x.grasa,musc:+x.musc,visc:+x.visc}))};
+  med:(r.med||[]).map(x=>({d:dayDiff(x.fecha+"T12:00:00"),peso:+x.peso,grasa:+x.grasa,musc:+x.musc,visc:+x.visc,ecw:x.ecw_tbw,bmr:x.bmr,bmi:x.bmi}))};
  if(r.hoy){DIA_HOY=r.hoy;diaSel=r.hoy}
  FOTOS=r.fotos||null;
  DIARIO={};(r.diario||[]).forEach(x=>{DIARIO[x.fecha]={peso:x.peso==null?"":String(x.peso),agua_oz:x.agua_oz||0,comidas:x.comidas||[false,false,false,false,false],snacks:x.snacks||[false,false,false],ejercicio:!!x.ejercicio,suplementos:!!x.suplementos,notas:x.notas||""}});
@@ -1550,8 +1550,8 @@ function aplicarDatos(r){
 
 const METR={
  peso:{n:"Peso",u:"lb",dec:1,low:true},
- grasa:{n:"Grasa corporal",u:"%",dec:1,low:true},
- musc:{n:"Músculo",u:"%",dec:1,low:false},
+ grasa:{n:"Grasa corporal",u:" lb",dec:1,low:true},
+ musc:{n:"Músculo",u:" lb",dec:1,low:false},
  visc:{n:"Grasa visceral",u:"",dec:0,low:true}
 };
 /* menú semanal que hoy se manda por correo: lo carga la coach / el generador */
@@ -1610,7 +1610,7 @@ const COL={peso:"#1F2B45",grasa:"#F2705B",musc:"#5E9166",visc:"#C9A96A"};
 let hiM=null;
 function sinDatos(){const n=S.med.length,L=last();
  return `<div class="combo" style="padding:18px 16px;text-align:center"><b style="display:block;font-size:15px;margin-bottom:6px">${n?"Tu primera medición ya está aquí":"Tu progreso empieza en tu consulta"}</b>
- <p class="note" style="margin:0">${n?`Peso ${L.peso.toFixed(1)} lb · Grasa ${L.grasa.toFixed(1)}% · Músculo ${L.musc.toFixed(1)}% · Visceral ${L.visc}. Tu gráfica aparece desde tu siguiente medición InBody.`:"Tu coach captura tu InBody en cada consulta y aquí vas a ver cómo cambias."}</p></div>`}
+ <p class="note" style="margin:0">${n?`Peso ${L.peso.toFixed(1)} lb · Grasa ${L.grasa.toFixed(1)} lb · Músculo ${L.musc.toFixed(1)} lb · Visceral ${L.visc}. Tu gráfica aparece desde tu siguiente medición InBody.`:"Tu coach captura tu InBody en cada consulta y aquí vas a ver cómo cambias."}</p></div>`}
 function combo(H=190){if(S.med.length<2)return sinDatos();const ks=Object.keys(METR);const W=340,pl=34,pr=14,pt=14,pb=24;
  const ser=ks.map(k=>S.med.map(x=>(x[k]/S.med[0][k]-1)*100));
  const all=ser.flat();let lo=Math.min(0,...all),hi=Math.max(0,...all);const pd=(hi-lo)*.12;lo-=pd;hi+=pd;
@@ -1627,6 +1627,9 @@ function combo(H=190){if(S.med.length<2)return sinDatos();const ks=Object.keys(M
 function burst(x,y){const cs=["#F2705B","#C9A96A","#9DB89F","#FDFBF7"];for(let i=0;i<18;i++){const d=document.createElement("i");d.className="cf";const a=Math.PI*2*i/18,r=60+Math.random()*50;d.style.cssText=`left:${x}px;top:${y}px;background:${cs[i%4]};--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px`;document.body.appendChild(d);setTimeout(()=>d.remove(),900)}}
 let FOTO=S.foto||"foto-ejemplo.jpg",AVF=S.avatar||"avatar-ejemplo.jpg";
 function avHTML(cls){return AVF?`<div class="hAv ${cls||''}" style="background-image:url(${AVF});background-size:cover;background-position:center 20%"></div>`:`<div class="hAv ${cls||''}">${(S.nombre||"T")[0]}</div>`}
+function otrosIB(){const L=S.med.length?S.med[S.med.length-1]:null;if(!L||(L.ecw==null&&L.bmr==null&&L.bmi==null))return "";
+ const t=(v,n,s)=>`<div style="flex:1;background:var(--crema);border:1px solid var(--borde);border-radius:16px;padding:12px 8px;text-align:center"><b style="display:block;font-size:20px;font-weight:800;color:var(--tinta)">${v??"—"}</b><span style="font-size:11px;font-weight:700;color:var(--gris)">${n}</span>${s?`<small style="display:block;font-size:10px;color:var(--gris)">${s}</small>`:""}</div>`;
+ return `<div class="secT"><h3>Más de tu InBody</h3></div><div style="display:flex;gap:8px;margin-bottom:6px">${t(L.bmr!=null?Math.round(L.bmr):null,"BMR","calorías en reposo")}${t(L.bmi!=null?(+L.bmi).toFixed(1):null,"BMI","")}${t(L.ecw!=null?(+L.ecw).toFixed(3):null,"ECW/TBW","balance de agua")}</div><p class="note">De tu última medición. Tu coach te explica cada dato en tu consulta.</p>`}
 let FOTOS=null;
 const fFecha=f=>new Date(f+"T12:00:00").toLocaleDateString("es-MX",{day:"numeric",month:"short",year:"numeric"});
 function fotoCard(){const F=FOTOS||(REAL?null:(FOTO?{inicial:{url:FOTO,fecha:null},ultima:null}:null));
@@ -1728,9 +1731,10 @@ function renderProgreso(){const L=last();
  ${combo(220)}
  ${rachaHTML()}
  <div class="secT"><h3>Mis fotos de progreso</h3></div>${fotoCard()}
+ ${otrosIB()}
  <div class="secT"><h3>Historial</h3></div>
- <div class="hist"><div class="r h"><span>Fecha</span><span>Peso</span><span>Grasa</span><span>Músc.</span><span>Visc.</span></div>
- ${S.med.length?S.med.slice().reverse().map(x=>`<div class="r"><b>${fmtC(addD(x.d))}</b><span>${x.peso.toFixed(1)}</span><span>${x.grasa.toFixed(1)}%</span><span>${x.musc.toFixed(1)}%</span><span>${x.visc}</span></div>`).join(""):`<div class="r"><span style="grid-column:1/-1;color:var(--gris)">Todavía no hay mediciones</span></div>`}</div>
+ <div class="hist"><div class="r h"><span>Fecha</span><span>Peso</span><span>Grasa lb</span><span>Músc. lb</span><span>Visc.</span></div>
+ ${S.med.length?S.med.slice().reverse().map(x=>`<div class="r"><b>${fmtC(addD(x.d))}</b><span>${x.peso.toFixed(1)}</span><span>${x.grasa.toFixed(1)}</span><span>${x.musc.toFixed(1)}</span><span>${x.visc}</span></div>`).join(""):`<div class="r"><span style="grid-column:1/-1;color:var(--gris)">Todavía no hay mediciones</span></div>`}</div>
  <p class="note" style="margin-bottom:10px">Tu coach captura estos datos en cada consulta. Si faltas, tu gráfica se queda congelada hasta tu siguiente visita.</p>`}
 
 function renderTu(){const ap=Object.keys(S.apartados).filter(k=>S.apartados[k]);

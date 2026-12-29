@@ -145,13 +145,16 @@ async function abrir(id,nombre){document.body.classList.add("on-sh");$("sh").inn
  const {data:h}=await sb.from("mc_inbody").select("*").eq("contact_id",id).order("fecha",{ascending:false}).order("created_at",{ascending:false}).limit(3);
  const u=(h||[])[0];const f=ymd(dia);const hoy=(h||[]).find(x=>x.fecha===f);
  $("sh").innerHTML=`<h2>${esc(nombre||"Clienta")}</h2><div class="sub">InBody del ${new Date(f+"T12:00:00").toLocaleDateString("es-MX",{day:"numeric",month:"long"})}${yo?" · "+yo:""}</div>
- ${u?`<div class="prev"><b>Última medición (${new Date(u.fecha+"T12:00:00").toLocaleDateString("es-MX",{day:"numeric",month:"short"})}):</b> ${u.peso} lb · ${u.grasa}% grasa · ${u.musc}% músculo · visceral ${u.visc}</div>`:`<div class="prev">Es su primera medición en la app.</div>`}
+ ${u?`<div class="prev"><b>Última medición (${new Date(u.fecha+"T12:00:00").toLocaleDateString("es-MX",{day:"numeric",month:"short"})}):</b> ${u.peso} lb · grasa ${u.grasa} lb · músculo ${u.musc} lb · visceral ${u.visc}${u.ecw_tbw!=null?" · ECW/TBW "+u.ecw_tbw:""}${u.bmr!=null?" · BMR "+u.bmr:""}${u.bmi!=null?" · BMI "+u.bmi:""}</div>`:`<div class="prev">Es su primera medición en la app.</div>`}
  ${hoy?`<div class="prev" style="background:#e6f2ea"><b>Ya tiene InBody este día.</b> Si lo guardas otra vez, se reemplaza.</div>`:""}
  <div class="g">
-  <div class="f"><label>Peso (lb)</label><input id="i_peso" inputmode="decimal" placeholder="ej. 185.4" value="${hoy?hoy.peso:""}"></div>
-  <div class="f"><label>Grasa corporal (%)</label><input id="i_grasa" inputmode="decimal" placeholder="ej. 38.5" value="${hoy?hoy.grasa:""}"></div>
-  <div class="f"><label>Músculo (%)</label><input id="i_musc" inputmode="decimal" placeholder="ej. 28.1" value="${hoy?hoy.musc:""}"></div>
-  <div class="f"><label>Grasa visceral</label><input id="i_visc" inputmode="decimal" placeholder="ej. 12" value="${hoy?hoy.visc:""}"></div>
+  <div class="f"><label>Peso (lb)</label><input id="i_peso" inputmode="decimal" placeholder="ej. 185.4" value="${hoy&&hoy.peso!=null?hoy.peso:""}"></div>
+  <div class="f"><label>Body Fat Mass (lb)</label><input id="i_grasa" inputmode="decimal" placeholder="ej. 72.3" value="${hoy&&hoy.grasa!=null?hoy.grasa:""}"></div>
+  <div class="f"><label>Lean Body Mass / Skeletal Muscle Mass (lb)</label><input id="i_musc" inputmode="decimal" placeholder="ej. 62.8" value="${hoy&&hoy.musc!=null?hoy.musc:""}"></div>
+  <div class="f"><label>Visceral Fat Level</label><input id="i_visc" inputmode="decimal" placeholder="ej. 12" value="${hoy&&hoy.visc!=null?hoy.visc:""}"></div>
+  <div class="f"><label>ECW/TBW Analysis</label><input id="i_ecw_tbw" inputmode="decimal" placeholder="ej. 0.385" value="${hoy&&hoy.ecw_tbw!=null?hoy.ecw_tbw:""}"></div>
+  <div class="f"><label>BMR (kcal)</label><input id="i_bmr" inputmode="decimal" placeholder="ej. 1450" value="${hoy&&hoy.bmr!=null?hoy.bmr:""}"></div>
+  <div class="f"><label>BMI</label><input id="i_bmi" inputmode="decimal" placeholder="ej. 31.2" value="${hoy&&hoy.bmi!=null?hoy.bmi:""}"></div>
  </div>
  <button class="btn" id="gu">Guardar InBody</button>
  <div class="fot"><h3>Fotos de progreso</h3><div id="fotL" class="sub">Cargando fotos…</div>
@@ -169,8 +172,8 @@ async function abrir(id,nombre){document.body.classList.add("on-sh");$("sh").inn
 function cerrar(){document.body.classList.remove("on-sh")}
 document.querySelector(".bg").onclick=cerrar;
 async function guardar(id,f,hoy){const v=k=>parseFloat(String($("i_"+k).value).replace(",","."));
- const d={peso:v("peso"),grasa:v("grasa"),musc:v("musc"),visc:v("visc")};
- const rg={peso:[60,600,"peso"],grasa:[3,75,"% de grasa"],musc:[5,70,"% de músculo"],visc:[1,40,"grasa visceral"]};
+ const d={peso:v("peso"),grasa:v("grasa"),musc:v("musc"),visc:v("visc"),ecw_tbw:v("ecw_tbw"),bmr:v("bmr"),bmi:v("bmi")};
+ const rg={peso:[60,600,"peso"],grasa:[5,400,"Body Fat Mass"],musc:[20,250,"Skeletal Muscle Mass"],visc:[1,40,"Visceral Fat Level"],ecw_tbw:[0.3,0.45,"ECW/TBW"],bmr:[700,4000,"BMR"],bmi:[10,80,"BMI"]};
  for(const k in rg){if(isNaN(d[k])||d[k]<rg[k][0]||d[k]>rg[k][1]){toast("Revisa el "+rg[k][2]);$("i_"+k).focus();return}}
  if(!yo){toast("Elige arriba si eres Pamela o Lupita");return}
  $("gu").disabled=true;
@@ -187,7 +190,7 @@ const fCorta=f=>new Date(f+"T12:00:00").toLocaleDateString("es-MX",{weekday:"sho
 async function progreso(id){const el=$("tPR");const hoy=ymd(new Date()),desde=dmas(hoy,-20);
  const [{data:dia},{data:med},{data:fs}]=await Promise.all([
   sb.from("mc_diario").select("*").eq("contact_id",id).gte("fecha",desde).order("fecha",{ascending:false}),
-  sb.from("mc_inbody").select("fecha,peso,grasa,musc,visc").eq("contact_id",id).order("fecha",{ascending:true}),
+  sb.from("mc_inbody").select("fecha,peso,grasa,musc,visc,ecw_tbw,bmr,bmi").eq("contact_id",id).order("fecha",{ascending:true}),
   sb.from("mc_fotos").select("path,fecha").eq("contact_id",id).order("created_at")]);
  if(!el)return;const D=dia||[],M=med||[],n=D.length;
  const by={};D.forEach(d=>by[d.fecha]=d);
@@ -208,8 +211,8 @@ async function progreso(id){const el=$("tPR");const hoy=ymd(new Date()),desde=dm
    <div class="rw"><span>Días sin registrar</span><b style="color:${rColor(n/21)}">${21-n} de 21</b></div></div>`}
  if(M.length){const a=M[0],z=M[M.length-1],df=(k,u)=>{const v=z[k]-a[k];return `${v>0?"+":""}${(+v).toFixed(1)}${u}`};
   html+=`<div class="pc"><h3>InBody <small>desde ${new Date(a.fecha+"T12:00:00").toLocaleDateString("es-MX",{day:"numeric",month:"short"})}</small></h3>
-  ${M.length>1?`<div class="pk" style="grid-template-columns:repeat(4,1fr)"><div><b style="font-size:16px">${df("peso"," lb")}</b><span>Peso</span></div><div><b style="font-size:16px">${df("grasa","%")}</b><span>Grasa</span></div><div><b style="font-size:16px">${df("musc","%")}</b><span>Músculo</span></div><div><b style="font-size:16px">${df("visc","")}</b><span>Visceral</span></div></div>`:""}
-  <table class="ibt"><tr><th>Fecha</th><th>Peso</th><th>Grasa</th><th>Músc.</th><th>Visc.</th></tr>${M.slice().reverse().slice(0,8).map(x=>`<tr><td>${new Date(x.fecha+"T12:00:00").toLocaleDateString("es-MX",{day:"numeric",month:"short"})}</td><td>${x.peso}</td><td>${x.grasa}%</td><td>${x.musc}%</td><td>${x.visc}</td></tr>`).join("")}</table></div>`}
+  ${M.length>1?`<div class="pk" style="grid-template-columns:repeat(4,1fr)"><div><b style="font-size:16px">${df("peso"," lb")}</b><span>Peso</span></div><div><b style="font-size:16px">${df("grasa"," lb")}</b><span>Grasa</span></div><div><b style="font-size:16px">${df("musc"," lb")}</b><span>Músculo</span></div><div><b style="font-size:16px">${df("visc","")}</b><span>Visceral</span></div></div>`:""}
+  <div style="overflow-x:auto"><table class="ibt"><tr><th>Fecha</th><th>Peso</th><th>Grasa lb</th><th>Músc. lb</th><th>Visc.</th><th>ECW/TBW</th><th>BMR</th><th>BMI</th></tr>${M.slice().reverse().slice(0,8).map(x=>`<tr><td>${new Date(x.fecha+"T12:00:00").toLocaleDateString("es-MX",{day:"numeric",month:"short"})}</td><td>${x.peso}</td><td>${x.grasa}</td><td>${x.musc}</td><td>${x.visc}</td><td>${x.ecw_tbw??"—"}</td><td>${x.bmr??"—"}</td><td>${x.bmi??"—"}</td></tr>`).join("")}</table></div></div>`}
  if(fs&&fs.length){const ini=fs[0],fin=fs.length>1?fs[fs.length-1]:null;
   const u=await Promise.all([ini,fin].filter(Boolean).map(x=>sb.storage.from("mc-fotos").createSignedUrl(x.path,3600).then(r=>r.data&&r.data.signedUrl)));
   html+=`<div class="pc"><h3>Fotos <small>${fs.length} en total</small></h3><div class="fotG" style="grid-template-columns:1fr 1fr"><div><img src="${u[0]||""}"><span>Antes · ${new Date(ini.fecha+"T12:00:00").toLocaleDateString("es-MX",{day:"numeric",month:"short"})}</span></div>${fin?`<div><img src="${u[1]||""}"><span>Ahora · ${new Date(fin.fecha+"T12:00:00").toLocaleDateString("es-MX",{day:"numeric",month:"short"})}</span></div>`:""}</div></div>`}
