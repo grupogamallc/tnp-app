@@ -44,6 +44,13 @@ h1,h2,h3,b,button{font-family:"Plus Jakarta Sans",Inter,sans-serif}
 .btn{width:100%;padding:15px;border:0;border-radius:14px;background:var(--coral);color:#fff;font-size:16px;font-weight:800;margin-top:14px}
 .btn.s{background:#fff;color:var(--tinta);border:1.5px solid var(--borde);font-size:14px;padding:12px}
 .btn:disabled{opacity:.5}
+.fot{margin-top:16px;border-top:1px solid var(--borde);padding-top:14px}
+.fot h3{margin:0 0 8px;font-size:15px}
+.fotG{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fotG div{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--papel)}
+.fotG img{width:100%;height:100%;object-fit:cover}
+.fotG span{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.6);color:#fff;font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:99px}
+.btn.f{background:var(--tinta)}
 .prev{background:var(--papel);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:.25s;z-index:20;pointer-events:none}
 .toast.on{opacity:1}
@@ -127,7 +134,10 @@ async function abrir(id,nombre){document.body.classList.add("on-sh");$("sh").inn
   <div class="f"><label>Grasa visceral</label><input id="i_visc" inputmode="decimal" placeholder="ej. 12" value="${hoy?hoy.visc:""}"></div>
  </div>
  <button class="btn" id="gu">Guardar InBody</button>
+ <div class="fot"><h3>Fotos de progreso</h3><div id="fotL" class="sub">Cargando fotos…</div>
+  <button class="btn f" id="fotB">📷 Tomar o subir foto de progreso</button><input type="file" id="fotIn" accept="image/*" style="display:none"></div>
  <button class="btn s" id="cx">Cancelar</button>`;
+ $("fotB").onclick=()=>{$("fotIn").value="";$("fotIn").click()};$("fotIn").onchange=()=>subirFoto(id,$("fotIn").files[0]);fotos(id);
  $("cx").onclick=cerrar;$("gu").onclick=()=>guardar(id,f,hoy);setTimeout(()=>$("i_peso").focus(),150)}
 function cerrar(){document.body.classList.remove("on-sh")}
 document.querySelector(".bg").onclick=cerrar;
@@ -142,6 +152,20 @@ async function guardar(id,f,hoy){const v=k=>parseFloat(String($("i_"+k).value).r
  $("gu").disabled=false;
  if(error){toast("No se guardó: "+error.message);return}
  cerrar();toast("InBody guardado ✓ Ya aparece en su app");cargar()}
+
+async function fotos(id){const {data}=await sb.from("mc_fotos").select("path,fecha,origen").eq("contact_id",id).order("created_at");
+ const el=$("fotL");if(!el)return;if(!data||!data.length){el.innerHTML="Todavía no tiene fotos. La primera que subas queda como su foto de inicio.";return}
+ const urls=await Promise.all(data.map(x=>sb.storage.from("mc-fotos").createSignedUrl(x.path,3600).then(r=>r.data&&r.data.signedUrl)));
+ el.className="";el.innerHTML=`<div class="fotG">${data.map((x,i)=>`<div><img src="${urls[i]||""}" alt=""><span>${i===0?"Inicio":new Date(x.fecha+"T12:00:00").toLocaleDateString("es-MX",{day:"numeric",month:"short"})}${x.origen==="clienta"?" · app":""}</span></div>`).join("")}</div>`}
+function achicar(file){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const M=1280,k=Math.min(1,M/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):no(),"image/jpeg",.85);URL.revokeObjectURL(im.src)};im.onerror=no;im.src=URL.createObjectURL(file)})}
+async function subirFoto(id,file){if(!file)return;if(!yo){toast("Elige arriba si eres Pamela o Lupita");return}
+ $("fotB").disabled=true;$("fotB").textContent="Subiendo…";
+ try{const b=await achicar(file);const path=id+"/"+Date.now()+"-coach.jpg";
+  const up=await sb.storage.from("mc-fotos").upload(path,b,{contentType:"image/jpeg"});if(up.error)throw up.error;
+  const ins=await sb.from("mc_fotos").insert({contact_id:id,path,origen:"coach",coach:yo});if(ins.error)throw ins.error;
+  toast("Foto guardada ✓ Ya aparece en su app");fotos(id)}
+ catch(e){toast("No se subió: "+(e.message||e))}
+ $("fotB").disabled=false;$("fotB").textContent="📷 Tomar o subir foto de progreso"}
 
 async function iniciar(){marco();cargar()}
 sb.auth.getSession().then(({data:{session}})=>{if(session)iniciar();else verLogin()});

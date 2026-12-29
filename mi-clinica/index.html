@@ -1541,6 +1541,7 @@ function aplicarDatos(r){
    tipo:(r.cita.tipo||"Consulta")+(/PHONE|PHO\b/i.test(r.cita.titulo||"")?" por teléfono":/VIDEO|ZOOM/i.test(r.cita.titulo||"")?" por videollamada":"")}:null,
   med:(r.med||[]).map(x=>({d:dayDiff(x.fecha+"T12:00:00"),peso:+x.peso,grasa:+x.grasa,musc:+x.musc,visc:+x.visc}))};
  if(r.hoy){DIA_HOY=r.hoy;diaSel=r.hoy}
+ FOTOS=r.fotos||null;
  DIARIO={};(r.diario||[]).forEach(x=>{DIARIO[x.fecha]={peso:x.peso==null?"":String(x.peso),agua_oz:x.agua_oz||0,comidas:x.comidas||[false,false,false,false,false],snacks:x.snacks||[false,false,false],ejercicio:!!x.ejercicio,suplementos:!!x.suplementos,notas:x.notas||""}});
  if(r.menu&&r.menu.pdf_url){MENU_PDF.url=r.menu.pdf_url;const f=new Date(r.menu.created_at);
   MENU_PDF.envio=f.toLocaleDateString("es-MX",{timeZone:"America/Chicago",day:"numeric",month:"short"});
@@ -1626,9 +1627,23 @@ function combo(H=190){if(S.med.length<2)return sinDatos();const ks=Object.keys(M
 function burst(x,y){const cs=["#F2705B","#C9A96A","#9DB89F","#FDFBF7"];for(let i=0;i<18;i++){const d=document.createElement("i");d.className="cf";const a=Math.PI*2*i/18,r=60+Math.random()*50;d.style.cssText=`left:${x}px;top:${y}px;background:${cs[i%4]};--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px`;document.body.appendChild(d);setTimeout(()=>d.remove(),900)}}
 let FOTO=S.foto||"foto-ejemplo.jpg",AVF=S.avatar||"avatar-ejemplo.jpg";
 function avHTML(cls){return AVF?`<div class="hAv ${cls||''}" style="background-image:url(${AVF});background-size:cover;background-position:center 20%"></div>`:`<div class="hAv ${cls||''}">${(S.nombre||"T")[0]}</div>`}
-function fotoCard(){if(REAL)return `<p class="note">Tu coach te toma tu foto de progreso en la clínica.</p>`;const d=fmtC(addD(S.med[0].d));return `<div class="fCard"><div class="fPh">${FOTO?`<img src="${FOTO}" alt="">`:`<div class="fEmpty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>`}<span class="fTag">Inicio · ${d}</span></div>
- <div class="fPh next"><div class="fEmpty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><small>Tu próxima foto en tu consulta</small></div><span class="fTag">Hoy</span></div></div>
- <p class="note">Tu foto de inicio la toma tu coach en tu primera consulta. Solo tú la ves.</p>`}
+let FOTOS=null;
+const fFecha=f=>new Date(f+"T12:00:00").toLocaleDateString("es-MX",{day:"numeric",month:"short",year:"numeric"});
+function fotoCard(){const F=FOTOS||(REAL?null:(FOTO?{inicial:{url:FOTO,fecha:null},ultima:null}:null));
+ const ini=F&&F.inicial,ult=F&&F.ultima;
+ const ph=(x,tag)=>x&&x.url?`<div class="fPh" data-a="fotoVer" data-p="${x.url}"><img src="${x.url}" alt=""><span class="fTag">${tag}${x.fecha?" · "+fFecha(x.fecha):""}</span></div>`:"";
+ const vacio=(txt,tag)=>`<div class="fPh next" data-a="fotoSubir"><div class="fEmpty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><small>${txt}</small></div><span class="fTag">${tag}</span></div>`;
+ return `<div class="fCard">${ini?ph(ini,"Antes"):vacio("Toca para subir tu foto de inicio","Antes")}${ult?ph(ult,"Ahora"):vacio(ini?"Toca para subir tu foto de hoy":"Tu siguiente foto","Ahora")}</div>
+ <button class="cBtn p" style="width:100%;padding:13px;margin-top:10px" data-a="fotoSubir">📷 Subir mi foto de progreso</button>
+ <input type="file" id="fotoIn" accept="image/*" style="display:none">
+ <p class="note">Tu coach también te la puede tomar en tu consulta. Tus fotos son privadas: solo las ves tú y tu coach.</p>`}
+function fotoResize(file){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const M=1280,k=Math.min(1,M/Math.max(im.width,im.height));
+ const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.85))};im.onerror=no;im.src=r.result};r.onerror=no;r.readAsDataURL(file)})}
+async function fotoEnviar(file){if(!file)return;toast("Subiendo tu foto…");let data;try{data=await fotoResize(file)}catch(e){toast("No se pudo leer la foto");return}
+ if(!REAL){const hoy=new Date().toLocaleDateString("en-CA");FOTOS=FOTOS||{};if(!FOTOS.inicial)FOTOS.inicial={url:data,fecha:hoy};else FOTOS.ultima={url:data,fecha:hoy};renderProgreso();toast("¡Foto guardada!");return}
+ fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({t:TOK,accion:"foto",img:data})}).then(x=>x.json()).then(j=>{
+  if(j&&j.ok){const hoy=DIA_HOY;FOTOS=FOTOS||{};if(!FOTOS.inicial)FOTOS.inicial={url:data,fecha:hoy};else FOTOS.ultima={url:data,fecha:hoy};renderProgreso();toast("¡Foto guardada! Tu coach ya la puede ver")}
+  else toast("No se pudo subir. Intenta de nuevo")}).catch(()=>toast("Sin conexión. Intenta de nuevo"))}
 const TIPS=[
  ["Pide el aderezo aparte","En restaurantes, pide el aderezo o la salsa a un lado. Moja el tenedor en vez de bañar la ensalada: disfrutas el sabor con mucho menos."],
  ["Proteína primero","Empieza cada comida por la proteína. Te llena más y te ayuda a no picar entre comidas."],
@@ -1712,7 +1727,7 @@ function renderProgreso(){const L=last();
  <div class="hHead"><div class="brandRow"><svg width="36" height="36" viewBox="0 0 512 512"><rect x="54" y="54" width="404" height="404" rx="118" fill="var(--tinta)"/><g transform="translate(95.87,300.00)"><path d="M39.216 0V-99.76H4.128V-120.4H97.008V-99.76H61.92V0Z" fill="var(--papel)"/><path d="M112.488 0V-120.4H155.66L179.568 -15.48H182.664V-120.4H205.024V0H161.852L137.944 -104.92H134.848V0Z" fill="var(--coral)"/><path d="M227.728 0V-120.4H277.264Q288.616 -120.4 297.302 -115.842Q305.988 -111.284 310.89 -103.028Q315.792 -94.772 315.792 -83.42V-81.012Q315.792 -69.832 310.718 -61.49Q305.644 -53.148 296.958 -48.59Q288.272 -44.032 277.264 -44.032H250.432V0ZM250.432 -64.672H275.028Q283.112 -64.672 288.1 -69.144Q293.088 -73.616 293.088 -81.356V-83.076Q293.088 -90.816 288.1 -95.288Q283.112 -99.76 275.028 -99.76H250.432Z" fill="var(--papel)"/></g><rect x="209" y="322" width="94" height="15" rx="7.5" fill="var(--tinta)"/></svg><span>Tu Nuevo Plan</span></div><div><h2>Mi progreso</h2><p>Tu InBody de cada consulta${L?` · última: ${fmtC(addD(L.d))}`:''}</p></div></div>
  ${combo(220)}
  ${rachaHTML()}
- ${REAL?"":`<div class="secT"><h3>Tu foto de inicio</h3></div>${fotoCard()}`}
+ <div class="secT"><h3>Mis fotos de progreso</h3></div>${fotoCard()}
  <div class="secT"><h3>Historial</h3></div>
  <div class="hist"><div class="r h"><span>Fecha</span><span>Peso</span><span>Grasa</span><span>Músc.</span><span>Visc.</span></div>
  ${S.med.length?S.med.slice().reverse().map(x=>`<div class="r"><b>${fmtC(addD(x.d))}</b><span>${x.peso.toFixed(1)}</span><span>${x.grasa.toFixed(1)}%</span><span>${x.musc.toFixed(1)}%</span><span>${x.visc}</span></div>`).join(""):`<div class="r"><span style="grid-column:1/-1;color:var(--gris)">Todavía no hay mediciones</span></div>`}</div>
@@ -1854,6 +1869,8 @@ document.body.addEventListener("click",e=>{
  if(a==="cerrar"){closeSheet();return}
  if(a==="tip"){const t=tipSemana();sheet(`<div class="tipHero"><span>Tip de la semana</span><h3>${t[0]}</h3></div><p style="font-size:15px;line-height:1.55;margin-top:14px">${t[1]}</p><p class="note">Cada lunes te llega un tip nuevo.</p>`);return}
  if(a==="verPDF"){e.stopPropagation();if(!MENU_PDF.url){toast("Tu coach te manda tu menú en tu consulta");return}verMenu();return}
+ if(a==="fotoSubir"){const i=$("fotoIn");if(i){i.value="";i.onchange=()=>fotoEnviar(i.files[0]);i.click()}return}
+ if(a==="fotoVer"){sheet(`<img src="${p}" style="width:100%;border-radius:16px">`);return}
  if(a==="pdfZoom"){const b=$("pvBody");const z=Math.max(1,Math.min(3,(+getComputedStyle(b).getPropertyValue("--z")||1)+(+p)*0.5));b.style.setProperty("--z",z);return}
  if(a==="pdfCerrar"){$("pdfV").classList.remove("on");document.body.style.overflow="";if(history.state&&history.state.pdf)history.back();return}
  if(a==="addCart"){e.stopPropagation();CART[p]=(CART[p]||0)+1;saveCart();renderTienda();toast("Agregado a tu carrito");return}
