@@ -51,6 +51,26 @@ h1,h2,h3,b,button{font-family:"Plus Jakarta Sans",Inter,sans-serif}
 .fotG img{width:100%;height:100%;object-fit:cover}
 .fotG span{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.6);color:#fff;font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:99px}
 .btn.f{background:var(--tinta)}
+.tb{display:flex;gap:6px;background:var(--papel);padding:4px;border-radius:14px;margin-bottom:14px}
+.tb button{flex:1;border:0;background:transparent;border-radius:11px;padding:10px;font-weight:800;font-size:14px;color:var(--gris)}
+.tb button.on{background:#fff;color:var(--tinta);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.pk div{background:var(--papel);border-radius:14px;padding:10px;text-align:center}
+.pk b{display:block;font-size:22px;font-weight:800}.pk span{font-size:11px;color:var(--gris);font-weight:600}
+.pc{border:1px solid var(--borde);border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.pc h3{font-size:14px;font-weight:800;margin-bottom:8px;display:flex;justify-content:space-between}
+.pc h3 small{font-size:11px;color:var(--gris);font-weight:600}
+.rw{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid var(--borde);font-size:13px;font-weight:600}
+.rw:first-of-type{border-top:0}.rw b{font-weight:800}
+.bars{display:flex;gap:2px;align-items:flex-end;height:54px}
+.bars i{flex:1;border-radius:3px 3px 1px 1px;min-height:3px;background:#e4dfd3}
+.bl{display:flex;justify-content:space-between;font-size:10.5px;color:var(--gris);font-weight:700;margin-top:4px}
+.dd{padding:9px 0;border-top:1px solid var(--borde)}.dd:first-of-type{border-top:0}
+.dd .t{display:flex;align-items:center;gap:8px}
+.dd .sc{width:34px;height:34px;border-radius:10px;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.dd .t b{font-size:13px}.dd .t span{font-size:11.5px;color:var(--gris);display:block}
+.dd .no{margin:6px 0 0 42px;background:#fff8e8;border-radius:10px;padding:7px 10px;font-size:12.5px}
+.ibt{width:100%;border-collapse:collapse;font-size:12.5px}.ibt th{font-size:11px;color:var(--gris);text-align:left;padding:4px 2px}.ibt td{padding:6px 2px;border-top:1px solid var(--borde);font-weight:600}
 .prev{background:var(--papel);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;transition:.25s;z-index:20;pointer-events:none}
 .toast.on{opacity:1}
@@ -88,7 +108,7 @@ async function entrar(){const pw=$("pw").value;if(!pw){$("err").textContent="Esc
  const {error}=await sb.auth.signInWithPassword({email:"planes@skinnysekret.com",password:pw});
  if(error){$("err").textContent="Contraseña incorrecta.";return}iniciar()}
 
-function marco(){$("root").innerHTML=`<div class="top"><div><h1>TNP Mi App · InBody</h1><small>Captura en la consulta</small></div><div class="sp"></div>
+function marco(){$("root").innerHTML=`<div class="top"><div><h1>TNP Mi App · Panel de coaches</h1><small>Progreso, InBody y fotos de cada paciente</small></div><div class="sp"></div>
  <div class="who"><button data-c="Pamela" class="${yo==="Pamela"?"on":""}">Pamela</button><button data-c="Lupita" class="${yo==="Lupita"?"on":""}">Lupita</button></div></div>
  <div class="wrap"><div class="dn"><button id="ant">‹</button><div class="d" id="dTx"></div><button id="sig">›</button></div>
  <div class="tabs"><button data-f="todas" class="on">Todas</button><button data-f="mias">Solo mías</button><button data-f="falta">Falta InBody</button></div>
@@ -138,7 +158,14 @@ async function abrir(id,nombre){document.body.classList.add("on-sh");$("sh").inn
   <button class="btn f" id="fotB">📷 Tomar o subir foto de progreso</button><input type="file" id="fotIn" accept="image/*" style="display:none"></div>
  <button class="btn s" id="cx">Cancelar</button>`;
  $("fotB").onclick=()=>{$("fotIn").value="";$("fotIn").click()};$("fotIn").onchange=()=>subirFoto(id,$("fotIn").files[0]);fotos(id);
- $("cx").onclick=cerrar;$("gu").onclick=()=>guardar(id,f,hoy);setTimeout(()=>$("i_peso").focus(),150)}
+ const sh=$("sh"),sub=sh.querySelector(".sub"),cx=$("cx");const ib=document.createElement("div");ib.id="tIB";
+ [...sh.children].filter(n=>n!==sh.querySelector("h2")&&n!==sub&&n!==cx).forEach(n=>ib.appendChild(n));
+ const tb=document.createElement("div");tb.className="tb";tb.innerHTML='<button data-t="pr" class="on">📊 Progreso</button><button data-t="ib">⚖️ InBody y fotos</button>';
+ const pr=document.createElement("div");pr.id="tPR";pr.innerHTML='<div class="empty">Cargando progreso…</div>';ib.style.display="none";
+ sub.after(tb);tb.after(pr);pr.after(ib);
+ tb.querySelectorAll("button").forEach(b=>b.onclick=()=>{tb.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));pr.style.display=b.dataset.t==="pr"?"":"none";ib.style.display=b.dataset.t==="ib"?"":"none";if(b.dataset.t==="ib")setTimeout(()=>$("i_peso").focus(),100)});
+ progreso(id);
+ $("cx").onclick=cerrar;$("gu").onclick=()=>guardar(id,f,hoy)}
 function cerrar(){document.body.classList.remove("on-sh")}
 document.querySelector(".bg").onclick=cerrar;
 async function guardar(id,f,hoy){const v=k=>parseFloat(String($("i_"+k).value).replace(",","."));
@@ -152,6 +179,42 @@ async function guardar(id,f,hoy){const v=k=>parseFloat(String($("i_"+k).value).r
  $("gu").disabled=false;
  if(error){toast("No se guardó: "+error.message);return}
  cerrar();toast("InBody guardado ✓ Ya aparece en su app");cargar()}
+
+const sColor=v=>v>=85?"#4E7F56":v>=60?"#2F7E8B":v>=30?"#9A7531":"#C13C22";
+const rColor=p=>p>=.8?"#3f8f5a":p>=.5?"#9A7531":"#C13C22";
+const dmas=(f,n)=>{const d=new Date(f+"T12:00:00");d.setDate(d.getDate()+n);return d.toLocaleDateString("en-CA")};
+const fCorta=f=>new Date(f+"T12:00:00").toLocaleDateString("es-MX",{weekday:"short",day:"numeric",month:"short"}).replace(/^./,c=>c.toUpperCase());
+async function progreso(id){const el=$("tPR");const hoy=ymd(new Date()),desde=dmas(hoy,-20);
+ const [{data:dia},{data:med},{data:fs}]=await Promise.all([
+  sb.from("mc_diario").select("*").eq("contact_id",id).gte("fecha",desde).order("fecha",{ascending:false}),
+  sb.from("mc_inbody").select("fecha,peso,grasa,musc,visc").eq("contact_id",id).order("fecha",{ascending:true}),
+  sb.from("mc_fotos").select("path,fecha").eq("contact_id",id).order("created_at")]);
+ if(!el)return;const D=dia||[],M=med||[],n=D.length;
+ const by={};D.forEach(d=>by[d.fecha]=d);
+ const prom=n?Math.round(D.reduce((t,d)=>t+d.score,0)/n):0;
+ const cnt=a=>(a||[]).filter(Boolean).length;
+ const av=k=>n?D.reduce((t,d)=>t+cnt(d[k]),0)/n:0,dias=k=>D.filter(d=>d[k]).length;
+ const agua=n?Math.round(D.reduce((t,d)=>t+(d.agua_oz||0),0)/n):0;
+ let html=`<div class="pk"><div><b style="color:${sColor(prom)}">${n?prom:"—"}</b><span>Promedio 21 días</span></div><div><b>${n}<small style="font-size:13px;color:var(--gris)">/21</small></b><span>Días registrados</span></div><div><b>${M.length}</b><span>Mediciones InBody</span></div></div>`;
+ if(!n)html+=`<div class="prev">Todavía no tiene registros diarios en su app en los últimos 21 días.</div>`;
+ else{const sem=[...Array(21)].map((_,i)=>dmas(hoy,i-20));
+  html+=`<div class="pc"><h3>Puntaje diario <small>últimos 21 días</small></h3><div class="bars">${sem.map(f=>{const d=by[f];return `<i title="${f}" style="height:${d?Math.max(6,d.score):3}%;${d?`background:${sColor(d.score)}`:""}"></i>`}).join("")}</div><div class="bl"><span>Hace 21 días</span><span>Hoy</span></div></div>
+  <div class="pc"><h3>Dónde necesita ayuda <small>verde bien · coral trabajar</small></h3>
+   <div class="rw"><span>Comidas por día</span><b style="color:${rColor(av("comidas")/5)}">${av("comidas").toFixed(1)} de 5</b></div>
+   <div class="rw"><span>Snacks por día</span><b style="color:${rColor(av("snacks")/3)}">${av("snacks").toFixed(1)} de 3</b></div>
+   <div class="rw"><span>Agua por día</span><b style="color:${rColor(agua/64)}">${agua} oz de 64</b></div>
+   <div class="rw"><span>Días con ejercicio</span><b style="color:${rColor(dias("ejercicio")/n)}">${dias("ejercicio")} de ${n}</b></div>
+   <div class="rw"><span>Días con suplementos</span><b style="color:${rColor(dias("suplementos")/n)}">${dias("suplementos")} de ${n}</b></div>
+   <div class="rw"><span>Días sin registrar</span><b style="color:${rColor(n/21)}">${21-n} de 21</b></div></div>`}
+ if(M.length){const a=M[0],z=M[M.length-1],df=(k,u)=>{const v=z[k]-a[k];return `${v>0?"+":""}${(+v).toFixed(1)}${u}`};
+  html+=`<div class="pc"><h3>InBody <small>desde ${new Date(a.fecha+"T12:00:00").toLocaleDateString("es-MX",{day:"numeric",month:"short"})}</small></h3>
+  ${M.length>1?`<div class="pk" style="grid-template-columns:repeat(4,1fr)"><div><b style="font-size:16px">${df("peso"," lb")}</b><span>Peso</span></div><div><b style="font-size:16px">${df("grasa","%")}</b><span>Grasa</span></div><div><b style="font-size:16px">${df("musc","%")}</b><span>Músculo</span></div><div><b style="font-size:16px">${df("visc","")}</b><span>Visceral</span></div></div>`:""}
+  <table class="ibt"><tr><th>Fecha</th><th>Peso</th><th>Grasa</th><th>Músc.</th><th>Visc.</th></tr>${M.slice().reverse().slice(0,8).map(x=>`<tr><td>${new Date(x.fecha+"T12:00:00").toLocaleDateString("es-MX",{day:"numeric",month:"short"})}</td><td>${x.peso}</td><td>${x.grasa}%</td><td>${x.musc}%</td><td>${x.visc}</td></tr>`).join("")}</table></div>`}
+ if(fs&&fs.length){const ini=fs[0],fin=fs.length>1?fs[fs.length-1]:null;
+  const u=await Promise.all([ini,fin].filter(Boolean).map(x=>sb.storage.from("mc-fotos").createSignedUrl(x.path,3600).then(r=>r.data&&r.data.signedUrl)));
+  html+=`<div class="pc"><h3>Fotos <small>${fs.length} en total</small></h3><div class="fotG" style="grid-template-columns:1fr 1fr"><div><img src="${u[0]||""}"><span>Antes · ${new Date(ini.fecha+"T12:00:00").toLocaleDateString("es-MX",{day:"numeric",month:"short"})}</span></div>${fin?`<div><img src="${u[1]||""}"><span>Ahora · ${new Date(fin.fecha+"T12:00:00").toLocaleDateString("es-MX",{day:"numeric",month:"short"})}</span></div>`:""}</div></div>`}
+ if(n)html+=`<div class="pc"><h3>Día por día <small>con sus notas</small></h3>${D.map(d=>`<div class="dd"><div class="t"><div class="sc" style="background:${sColor(d.score)}">${d.score}</div><div><b>${fCorta(d.fecha)}</b><span>${cnt(d.comidas)}/5 comidas · ${cnt(d.snacks)}/3 snacks · ${d.agua_oz||0} oz${d.ejercicio?" · ejercicio ✓":""}${d.suplementos?" · suplementos ✓":""}${d.peso?" · "+d.peso+" lb":""}</span></div></div>${d.notas?`<div class="no">“${esc(d.notas)}”</div>`:""}</div>`).join("")}</div>`;
+ el.innerHTML=html}
 
 async function fotos(id){const {data}=await sb.from("mc_fotos").select("path,fecha,origen").eq("contact_id",id).order("created_at");
  const el=$("fotL");if(!el)return;if(!data||!data.length){el.innerHTML="Todavía no tiene fotos. La primera que subas queda como su foto de inicio.";return}
