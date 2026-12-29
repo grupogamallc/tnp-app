@@ -1400,7 +1400,7 @@ body[data-t=diario]{--tc:#C9A96A}
 .dyRing span small{font-size:10px;font-weight:700;opacity:.75;margin-top:3px;letter-spacing:.06em}
 .dyScore h4{margin:0 0 4px;font-size:16px;font-weight:800}
 .dyScore p{margin:0;font-size:12px;opacity:.85;line-height:1.4}
-.dyWeek{display:flex;gap:5px;align-items:flex-end;height:38px;margin-top:9px}
+.dyWeek{display:flex;gap:2px;align-items:flex-end;height:38px;margin-top:9px}
 .dyWeek i{flex:1;border-radius:4px 4px 2px 2px;background:rgba(255,255,255,.25);position:relative;min-height:4px}
 .dyWeek i.hoy{background:#C9A96A}
 .dyWeek em{display:flex;gap:5px;margin-top:3px}.dyWeek+em{display:flex;gap:5px;font-style:normal;margin-top:3px}
@@ -1457,7 +1457,7 @@ body[data-t=diario]{--tc:#C9A96A}
 <div class="nav" id="nav">
   <button class="on" data-v="hoy"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 11.2 12 4l8.4 7.2"/><path d="M5.8 10.2V19a1 1 0 0 0 1 1h10.4a1 1 0 0 0 1-1v-8.8"/></svg>Inicio<i></i></button>
   <button data-v="menu"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4.5" width="16" height="15.5" rx="3"/><path d="M4 9.5h16M9 3v3.5M15 3v3.5"/><path d="M8.5 14h7"/></svg>Menú<i></i></button>
-  <button data-v="diario"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3v2.5M15 3v2.5"/><path d="m8.5 12 2 2 4-4"/><path d="M8.5 17.2h7"/></svg>Mi día<i></i></button>
+  <button data-v="diario"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3v2.5M15 3v2.5"/><path d="m8.5 12 2 2 4-4"/><path d="M8.5 17.2h7"/></svg>Mi registro<i></i></button>
   <button data-v="progreso"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V12M10 19V7M15 19v-9M20 19V4"/></svg>Progreso<i></i></button>
   <button data-v="tienda"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7.5" width="10" height="13" rx="3"/><path d="M9.5 7.5V5.8A2.5 2.5 0 0 1 12 3.3a2.5 2.5 0 0 1 2.5 2.5v1.7"/></svg>Tienda<i></i></button>
   <button data-v="tu"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.6"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>Tú<i></i></button>
@@ -1781,20 +1781,34 @@ function diaScore(d){const n=a=>(a||[]).filter(Boolean).length;let s=n(d.comidas
 const diaColor=s=>s>=85?"#5E9166":s>=60?"#2F7E8B":s>=30?"#C9A96A":"#F2705B";
 const diaMsg=s=>s>=85?"¡Día excelente!":s>=60?"Vas muy bien":s>=30?"Sigue así, tú puedes":s>0?"Buen comienzo":"Empieza tu día";
 const diaFmt=f=>{const t=new Date(f+"T12:00:00").toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"short"});return t.charAt(0).toUpperCase()+t.slice(1)};
-function diaProm(){let t=0,c=0;for(let i=0;i<7;i++){const f=diaAdd(DIA_HOY,-i);if(DIARIO[f]){t+=diaScore(DIARIO[f]);c++}}return c?Math.round(t/c):0}
-function diaHomeHTML(){const s=diaScore(diaGet(DIA_HOY));return `<button class="pt dyx" data-a="nav" data-p="diario"><span class="ptP">${s}</span><span class="ptT"><small class="tipK">Mi día</small><b>${s?`Llevas ${s} de 100 puntos hoy`:"Registra tu día"}</b><small>Peso, agua, comidas, snacks y más</small></span><span class="ptGo">Ver <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>`}
+function diaProm(){let t=0,c=0;for(let i=0;i<21;i++){const f=diaAdd(DIA_HOY,-i);if(DIARIO[f]){t+=diaScore(DIARIO[f]);c++}}return c?Math.round(t/c):0}
+function diaHomeHTML(){const s=diaScore(diaGet(DIA_HOY));return `<button class="pt dyx" data-a="nav" data-p="diario"><span class="ptP">${s}</span><span class="ptT"><small class="tipK">Mi registro</small><b>${s?`Llevas ${s} de 100 puntos hoy`:"Registra tu día"}</b><small>Peso, agua, comidas, snacks y más</small></span><span class="ptGo">Ver <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>`}
+function diaResumen(){const ds=[...Array(21)].map((_,i)=>diaAdd(DIA_HOY,-i)).filter(f=>DIARIO[f]).map(f=>DIARIO[f]);const n=ds.length;
+ if(!n)return "";const av=k=>ds.reduce((t,d)=>t+(d[k]||[]).filter(Boolean).length,0)/n;const cnt=k=>ds.filter(d=>d[k]).length;
+ const agua=Math.round(ds.reduce((t,d)=>t+(+d.agua_oz||0),0)/n);
+ const pesos=[...Array(21)].map((_,i)=>diaAdd(DIA_HOY,i-20)).filter(f=>DIARIO[f]&&+DIARIO[f].peso>50).map(f=>+DIARIO[f].peso);
+ const dP=pesos.length>1?(pesos[pesos.length-1]-pesos[0]):null;
+ const fila=(lbl,val,pct)=>{const c=pct>=.8?"#4E7F56":pct>=.5?"#9A7531":"#C13C22";return `<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--borde)"><span style="flex:1;font-size:13px;font-weight:700;color:var(--tinta)">${lbl}</span><span style="font-size:13px;font-weight:800;color:${c}">${val}</span></div>`};
+ return `<div class="dyCard"><h5>Resumen de 21 días <small>${n} de 21 días registrados</small></h5>
+ ${fila("Comidas por día",av("comidas").toFixed(1)+" de 5",av("comidas")/5)}
+ ${fila("Snacks por día",av("snacks").toFixed(1)+" de 3",av("snacks")/3)}
+ ${fila("Agua por día",agua+" oz",agua/AGUA_META)}
+ ${fila("Días con ejercicio",cnt("ejercicio")+" de "+n,cnt("ejercicio")/n)}
+ ${fila("Días con suplementos",cnt("suplementos")+" de "+n,cnt("suplementos")/n)}
+ ${dP!==null?fila("Cambio de peso",(dP>0?"+":"")+dP.toFixed(1)+" lb",dP<=0?1:.3):""}
+ <p style="font-size:11.5px;color:var(--gris);margin:8px 0 0">En verde vas muy bien; en coral es donde más te podemos ayudar.</p></div>`}
 function renderDiario(){const d=diaGet(diaSel),s=diaScore(d),C=2*Math.PI*40,col=diaColor(s);
  const esHoy=diaSel===DIA_HOY,min=diaAdd(DIA_HOY,-7);
- const sem=[...Array(7)].map((_,i)=>diaAdd(DIA_HOY,i-6));
+ const sem=[...Array(21)].map((_,i)=>diaAdd(DIA_HOY,i-20));
  const chk=(k,i,lbl)=>{const on=k==="comidas"||k==="snacks"?d[k][i]:d[k];return `<button class="dyChk ${i===undefined?'row':''} ${on?'on':''}" data-a="dyChk" data-p="${k}${i===undefined?'':':'+i}"><span class="bx">${on?ICON.check:''}</span>${lbl}</button>`};
- const hist=Object.keys(DIARIO).sort().reverse().filter(f=>f!==diaSel).slice(0,14);
+ const hist=Object.keys(DIARIO).sort().reverse().filter(f=>f!==diaSel&&f>=diaAdd(DIA_HOY,-20)).slice(0,21);
  $("v-diario").innerHTML=`
- <div class="hHead"><div class="brandRow">${BRAND_SVG}<span>Tu Nuevo Plan</span></div><div><h2>Progreso diario</h2><p>Registra tu día y suma puntos</p></div></div>
+ <div class="hHead"><div class="brandRow">${BRAND_SVG}<span>Tu Nuevo Plan</span></div><div><h2>Mi registro diario</h2><p>Tu hoja de cada día: llénala y enséñasela a tu coach en tu consulta</p></div></div>
  <div class="dyDate"><button data-a="dyDia" data-p="-1" ${diaSel<=min?'disabled':''}>‹</button><b><small>${esHoy?'Hoy':'Día anterior'}</small>${diaFmt(diaSel)}</b><button data-a="dyDia" data-p="1" ${esHoy?'disabled':''}>›</button></div>
  <div class="dyScore"><div class="dyRing"><svg viewBox="0 0 100 100" width="92" height="92"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="10"/><circle cx="50" cy="50" r="40" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*s/100} ${C}" transform="rotate(-90 50 50)"/></svg><span id="dyN">${s}<small>DE 100</small></span></div>
-  <div style="flex:1;min-width:0"><h4 id="dyMsg">${diaMsg(s)}</h4><p>Tu promedio de los últimos 7 días: <b id="dyProm">${diaProm()}</b></p>
+  <div style="flex:1;min-width:0"><h4 id="dyMsg">${diaMsg(s)}</h4><p>Tu promedio de los últimos 21 días: <b id="dyProm">${diaProm()}</b></p>
   <div class="dyWeek">${sem.map(f=>{const v=DIARIO[f]?diaScore(DIARIO[f]):0;return `<i class="${f===diaSel?'hoy':''}" style="height:${Math.max(10,v)}%"></i>`}).join("")}</div>
-  <div class="dyWeekL">${sem.map(f=>`<span>${new Date(f+"T12:00:00").toLocaleDateString("es-MX",{weekday:"narrow"})}</span>`).join("")}</div></div></div>
+  <div class="dyWeekL"><span style="text-align:left">Hace 21 días</span><span style="text-align:right">Hoy</span></div></div></div>
  <div class="dyCard"><h5>Peso de hoy <small>+5 puntos</small></h5><div class="dyPeso"><input id="dyPeso" type="number" inputmode="decimal" step="0.1" placeholder="Ej. 182.5" value="${d.peso||''}"><span>lb</span></div></div>
  <div class="dyCard"><h5>Agua <small>Meta ${AGUA_META} oz · +20 puntos</small></h5><div class="dyAgua"><div class="n">${d.agua_oz||0}<small> oz</small></div><div class="bt"><button data-a="dyAgua" data-p="-8">−8</button><button data-a="dyAgua" data-p="8">+8</button><button data-a="dyAgua" data-p="16">+16</button></div></div><div class="dyBar"><i style="width:${Math.min(100,(d.agua_oz||0)/AGUA_META*100)}%"></i></div></div>
  <div class="dyCard"><h5>Comidas <small>${d.comidas.filter(Boolean).length} de 5 · +8 c/u</small></h5><div class="dyChecks c5">${[0,1,2,3,4].map(i=>chk("comidas",i,"Comida "+(i+1))).join("")}</div></div>
@@ -1802,7 +1816,8 @@ function renderDiario(){const d=diaGet(diaSel),s=diaScore(d),C=2*Math.PI*40,col=
  <div class="dyCard"><h5>Hábitos <small>+10 c/u</small></h5><div class="dyChecks c2">${chk("ejercicio",undefined,"Hice ejercicio")}${chk("suplementos",undefined,"Tomé mis suplementos")}</div></div>
  <div class="dyCard dyNotas"><h5>Notas del día</h5><textarea id="dyNotas" placeholder="¿Cómo te sentiste hoy? Antojos, energía, sueño…">${(d.notas||"").replace(/</g,"&lt;")}</textarea></div>
  <div class="dySave" id="dySave"></div>
- ${hist.length?`<div class="dyCard"><h5>Días anteriores</h5>${hist.map(f=>{const v=diaScore(DIARIO[f]);const x=DIARIO[f];return `<div class="dyHist" data-a="dyIr" data-p="${f}"><div class="sc" style="background:${diaColor(v)}">${v}</div><div><b>${diaFmt(f)}</b><span>${x.comidas.filter(Boolean).length}/5 comidas · ${x.snacks.filter(Boolean).length}/3 snacks · ${x.agua_oz||0} oz${+x.peso?` · ${x.peso} lb`:''}</span></div></div>`}).join("")}</div>`:''}
+ ${diaResumen()}
+ ${hist.length?`<div class="dyCard"><h5>Mis últimos 21 días</h5>${hist.map(f=>{const v=diaScore(DIARIO[f]);const x=DIARIO[f];return `<div class="dyHist" data-a="dyIr" data-p="${f}"><div class="sc" style="background:${diaColor(v)}">${v}</div><div><b>${diaFmt(f)}</b><span>${x.comidas.filter(Boolean).length}/5 comidas · ${x.snacks.filter(Boolean).length}/3 snacks · ${x.agua_oz||0} oz${+x.peso?` · ${x.peso} lb`:''}</span></div></div>`}).join("")}</div>`:''}
  <p class="note" style="margin-bottom:10px">Tu registro es personal y te ayuda a ver tu constancia. Lo que comes lo marca tu menú.</p>`;
  const pe=$("dyPeso"),no=$("dyNotas");
  pe.oninput=()=>{diaSet({peso:pe.value},false)};no.oninput=()=>{diaSet({notas:no.value},false)}}
