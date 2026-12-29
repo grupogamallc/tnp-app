@@ -1384,6 +1384,54 @@ i.gift::after{bottom:-7px;left:-7px;font-size:8px;animation-delay:1.1s}
 #pausa .frz{background:var(--crema);border:1px solid var(--borde);border-radius:18px;padding:14px;margin-bottom:18px;text-align:left;font-size:12.5px}
 #pausa .cBtn{width:100%;margin-top:8px;padding:14px}
 .demoBar{position:fixed;top:0;right:12px;z-index:90;background:var(--tinta);color:var(--papel);font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:5px 12px;border-radius:0 0 10px 10px}
+
+/* ===== Mi día (progreso diario) ===== */
+body[data-t=diario]{--tc:#C9A96A}
+.nav button[data-v=diario]{--c:#C9A96A}
+.nav button[data-v=diario].on{color:var(--tinta)!important}.nav button[data-v=diario].on svg{color:var(--tinta)}
+.dyDate{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 10px;background:var(--crema);border:1px solid var(--borde);border-radius:16px;padding:6px}
+.dyDate button{width:38px;height:38px;border-radius:12px;border:none;background:var(--papel);color:var(--tinta);font-size:20px;font-weight:700;cursor:pointer}
+.dyDate button:disabled{opacity:.3;cursor:default}
+.dyDate b{font-size:14px;font-weight:800;color:var(--tinta);text-align:center;flex:1}
+.dyDate b small{display:block;font-size:10.5px;font-weight:700;color:var(--gris);letter-spacing:.08em;text-transform:uppercase}
+.dyScore{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#1F2B45,#2c3d63);color:#fff;border-radius:22px;padding:16px;margin-bottom:12px}
+.dyRing{position:relative;width:92px;height:92px;flex:none}
+.dyRing span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:26px;font-weight:800;line-height:1}
+.dyRing span small{font-size:10px;font-weight:700;opacity:.75;margin-top:3px;letter-spacing:.06em}
+.dyScore h4{margin:0 0 4px;font-size:16px;font-weight:800}
+.dyScore p{margin:0;font-size:12px;opacity:.85;line-height:1.4}
+.dyWeek{display:flex;gap:5px;align-items:flex-end;height:38px;margin-top:9px}
+.dyWeek i{flex:1;border-radius:4px 4px 2px 2px;background:rgba(255,255,255,.25);position:relative;min-height:4px}
+.dyWeek i.hoy{background:#C9A96A}
+.dyWeek em{display:flex;gap:5px;margin-top:3px}.dyWeek+em{display:flex;gap:5px;font-style:normal;margin-top:3px}
+.dyWeekL{display:flex;gap:5px;margin-top:3px}.dyWeekL span{flex:1;text-align:center;font-size:9px;font-weight:700;opacity:.7;text-transform:uppercase}
+.dyCard{background:var(--crema);border:1px solid var(--borde);border-radius:18px;padding:14px;margin-bottom:10px}
+.dyCard h5{margin:0 0 10px;font-size:13px;font-weight:800;color:var(--tinta);display:flex;justify-content:space-between;align-items:center}
+.dyCard h5 small{font-size:11px;font-weight:700;color:var(--gris)}
+.dyPeso{display:flex;align-items:center;gap:8px}
+.dyPeso input{flex:1;font-family:inherit;font-size:22px;font-weight:800;color:var(--tinta);border:1.5px solid var(--borde);background:var(--papel);border-radius:14px;padding:10px 12px;width:100%}
+.dyPeso span{font-size:14px;font-weight:700;color:var(--gris)}
+.dyAgua{display:flex;align-items:center;gap:10px}
+.dyAgua .n{font-size:28px;font-weight:800;color:#2F7E8B;min-width:84px}
+.dyAgua .n small{font-size:12px;color:var(--gris);font-weight:700}
+.dyAgua .bt{display:flex;gap:6px;margin-left:auto}
+.dyAgua .bt button{border:1.5px solid color-mix(in srgb,#2F7E8B 40%,transparent);background:color-mix(in srgb,#2F7E8B 10%,var(--papel));color:#1f5d67;border-radius:12px;padding:9px 10px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.dyBar{height:8px;border-radius:99px;background:var(--borde);margin-top:10px;overflow:hidden}.dyBar i{display:block;height:100%;background:#2F7E8B;border-radius:99px;transition:width .3s}
+.dyChecks{display:grid;gap:7px}
+.dyChecks.c5{grid-template-columns:repeat(5,1fr)}.dyChecks.c3{grid-template-columns:repeat(3,1fr)}.dyChecks.c2{grid-template-columns:repeat(2,1fr)}
+.dyChk{display:flex;flex-direction:column;align-items:center;gap:5px;border:1.5px solid var(--borde);background:var(--papel);border-radius:14px;padding:10px 4px;font-family:inherit;font-size:11px;font-weight:700;color:var(--tinta);cursor:pointer}
+.dyChk .bx{width:24px;height:24px;border-radius:8px;border:2px solid var(--borde);display:flex;align-items:center;justify-content:center;color:#fff}
+.dyChk.on{border-color:#5E9166;background:color-mix(in srgb,#5E9166 12%,var(--papel))}
+.dyChk.on .bx{background:#5E9166;border-color:#5E9166}
+.dyChk.row{flex-direction:row;justify-content:flex-start;padding:12px;font-size:13px;gap:10px}
+.dyNotas textarea{width:100%;min-height:86px;font-family:inherit;font-size:14px;color:var(--tinta);border:1.5px solid var(--borde);background:var(--papel);border-radius:14px;padding:10px 12px;resize:vertical;box-sizing:border-box}
+.dySave{font-size:11.5px;font-weight:700;color:var(--gris);text-align:center;margin:4px 0 12px;min-height:16px}
+.dyHist{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--borde);cursor:pointer}
+.dyHist:first-of-type{border-top:none}
+.dyHist .sc{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff;flex:none}
+.dyHist b{font-size:13px;color:var(--tinta);display:block}
+.dyHist span{font-size:11.5px;color:var(--gris)}
+.pt.dyx .ptP{background:linear-gradient(135deg,#C9A96A,#e3cf9d);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:var(--tinta)}
 </style>
 <div class="demoBar">PROTOTIPO</div>
 <div id="app">
@@ -1391,6 +1439,7 @@ i.gift::after{bottom:-7px;left:-7px;font-size:8px;animation-delay:1.1s}
   <section class="view on" id="v-hoy"></section>
   <section class="view" id="v-menu"></section>
   <section class="view" id="v-recetas"></section>
+  <section class="view" id="v-diario"></section>
   <section class="view" id="v-progreso"></section>
   <section class="view" id="v-tienda"></section>
   <section class="view" id="v-tu"></section>
@@ -1398,7 +1447,7 @@ i.gift::after{bottom:-7px;left:-7px;font-size:8px;animation-delay:1.1s}
 <div class="nav" id="nav">
   <button class="on" data-v="hoy"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 11.2 12 4l8.4 7.2"/><path d="M5.8 10.2V19a1 1 0 0 0 1 1h10.4a1 1 0 0 0 1-1v-8.8"/></svg>Inicio<i></i></button>
   <button data-v="menu"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4.5" width="16" height="15.5" rx="3"/><path d="M4 9.5h16M9 3v3.5M15 3v3.5"/><path d="M8.5 14h7"/></svg>Menú<i></i></button>
-  <button data-v="recetas"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 0 16 0H4z"/><path d="M9 9V6M13 9V5"/></svg>Recetas<i></i></button>
+  <button data-v="diario"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 3v2.5M15 3v2.5"/><path d="m8.5 12 2 2 4-4"/><path d="M8.5 17.2h7"/></svg>Mi día<i></i></button>
   <button data-v="progreso"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V12M10 19V7M15 19v-9M20 19V4"/></svg>Progreso<i></i></button>
   <button data-v="tienda"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7.5" width="10" height="13" rx="3"/><path d="M9.5 7.5V5.8A2.5 2.5 0 0 1 12 3.3a2.5 2.5 0 0 1 2.5 2.5v1.7"/></svg>Tienda<i></i></button>
   <button data-v="tu"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.6"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>Tú<i></i></button>
@@ -1480,6 +1529,8 @@ function aplicarDatos(r){
    hora:new Date(r.cita.inicio).toLocaleTimeString("es-MX",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit"}),
    tipo:(r.cita.tipo||"Consulta")+(/PHONE|PHO\b/i.test(r.cita.titulo||"")?" por teléfono":/VIDEO|ZOOM/i.test(r.cita.titulo||"")?" por videollamada":"")}:null,
   med:(r.med||[]).map(x=>({d:dayDiff(x.fecha+"T12:00:00"),peso:+x.peso,grasa:+x.grasa,musc:+x.musc,visc:+x.visc}))};
+ if(r.hoy){DIA_HOY=r.hoy;diaSel=r.hoy}
+ DIARIO={};(r.diario||[]).forEach(x=>{DIARIO[x.fecha]={peso:x.peso==null?"":String(x.peso),agua_oz:x.agua_oz||0,comidas:x.comidas||[false,false,false,false,false],snacks:x.snacks||[false,false,false],ejercicio:!!x.ejercicio,suplementos:!!x.suplementos,notas:x.notas||""}});
  if(r.menu&&r.menu.pdf_url){MENU_PDF.url=r.menu.pdf_url;const f=new Date(r.menu.created_at);
   MENU_PDF.envio=f.toLocaleDateString("es-MX",{timeZone:"America/Chicago",day:"numeric",month:"short"});
   MENU_PDF.semana=f.toLocaleDateString("es-MX",{timeZone:"America/Chicago",day:"numeric",month:"long"})}else{MENU_PDF.url=""}
@@ -1618,8 +1669,7 @@ function renderHoy(){const m=MENU[(HOY.getDay()+6)%7];const L=last();
  ${combo(170)}
  <div class="hSec"><h3>Para ti</h3></div>
  <div class="ptL">
-  <button class="pt sbx" data-a="nav" data-p="recetas" data-q="cafe"><span class="ptP"><i class="sp" style="${spr(3)}"></i><i class="sp" style="${spr(13)}"></i><i class="sp" style="${spr(18)}"></i></span><span class="ptT"><b>¿Qué pido en Starbucks?</b><small>20 bebidas con su pedido exacto</small></span><span class="ptGo">Ver <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
-  <button class="pt rcx" data-a="nav" data-p="recetas"><span class="ptP"><img src="https://app.tunuevoplan.com/plato-tacosPo.jpg" alt=""><img src="https://app.tunuevoplan.com/plato-omelette.jpg" alt=""><img src="https://app.tunuevoplan.com/plato-caldoTla.jpg" alt=""></span><span class="ptT"><b>Recetario TNP</b><small>${Object.keys(REC).length} recetas fáciles de casa</small></span><span class="ptGo">Ver <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
+  ${diaHomeHTML()}
   <button class="pt tipx" data-a="tip"><span class="ptP"><img src="https://app.tunuevoplan.com/plato-salmonCam.jpg" alt=""><img src="https://app.tunuevoplan.com/plato-jicama.jpg" alt=""><img src="https://app.tunuevoplan.com/plato-yogFresa.jpg" alt=""></span><span class="ptT"><small class="tipK">Tip de la semana</small><b>${tipSemana()[0]}</b><small>Toca para leerlo completo</small></span><span class="ptGo">Leer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>
  </div>
  <p class="note" style="margin-bottom:10px">Tu plan es acompañamiento nutricional y no sustituye la atención médica.</p>`}
@@ -1630,7 +1680,6 @@ function renderMenu(){
  <div class="pdfCard" data-a="verPDF"><div class="pdfPrev"><img src="https://app.tunuevoplan.com/plato-ensPollo.jpg" alt=""><span class="pdfBadge">PDF</span></div>
   <div class="pdfTx">${MENU_PDF.url?`<small>Semana del ${MENU_PDF.semana}</small><b>Tu menú de la semana</b><span>Te lo envió ${S.coach} el ${MENU_PDF.envio}</span>`:`<small>Tu menú</small><b>Tu coach te lo arma en tu consulta</b><span>En cuanto te lo mande, aparece aquí</span>`}</div>
   <button class="cBtn p" style="width:100%;padding:14px;margin-top:12px" data-a="verPDF">Abrir mi menú completo</button></div>
- <div class="pRow" data-a="nav" data-p="recetas"><span class="ic">${I2.fork}</span><div><b>Recetario TNP</b><span>Ideas fáciles para tu semana</span></div>${ICON.chev}</div>
  <p class="note">Cada vez que tu coach te arma un menú nuevo en tu consulta, aparece aquí. Ya no tienes que buscarlo en tu correo.</p>`}
 let recF="todas";
 function renderRecetas(){const tags={todas:"Todas",desayuno:"Desayunos",comida:"Comidas",cena:"Cenas",colacion:"Colaciones"};
@@ -1706,7 +1755,56 @@ function cartBar(){const n=cartN();$("cartBar").classList.toggle("on",n>0&&docum
 function renderTienda(){
  $("v-tienda").innerHTML=`<div class="hHead"><div class="brandRow"><svg width="36" height="36" viewBox="0 0 512 512"><rect x="54" y="54" width="404" height="404" rx="118" fill="var(--tinta)"/><g transform="translate(95.87,300.00)"><path d="M39.216 0V-99.76H4.128V-120.4H97.008V-99.76H61.92V0Z" fill="var(--papel)"/><path d="M112.488 0V-120.4H155.66L179.568 -15.48H182.664V-120.4H205.024V0H161.852L137.944 -104.92H134.848V0Z" fill="var(--coral)"/><path d="M227.728 0V-120.4H277.264Q288.616 -120.4 297.302 -115.842Q305.988 -111.284 310.89 -103.028Q315.792 -94.772 315.792 -83.42V-81.012Q315.792 -69.832 310.718 -61.49Q305.644 -53.148 296.958 -48.59Q288.272 -44.032 277.264 -44.032H250.432V0ZM250.432 -64.672H275.028Q283.112 -64.672 288.1 -69.144Q293.088 -73.616 293.088 -81.356V-83.076Q293.088 -90.816 288.1 -95.288Q283.112 -99.76 275.028 -99.76H250.432Z" fill="var(--papel)"/></g><rect x="209" y="322" width="94" height="15" rx="7.5" fill="var(--tinta)"/></svg><span>Tu Nuevo Plan</span></div><div><h2>Tienda</h2><p>Tus productos TNP, sin salir de tu app.</p></div></div>${prodGrid()}<div style="height:70px"></div>`;cartBar()}
 function abrirTienda(){go("tienda")}
-function renderAll(){renderTienda();renderHoy();renderMenu();renderRecetas();renderProgreso();renderTu();renderPausa()}
+/* ===== MI DÍA: progreso diario ===== */
+const BRAND_SVG=`<svg width="36" height="36" viewBox="0 0 512 512"><rect x="54" y="54" width="404" height="404" rx="118" fill="var(--tinta)"/><g transform="translate(95.87,300.00)"><path d="M39.216 0V-99.76H4.128V-120.4H97.008V-99.76H61.92V0Z" fill="var(--papel)"/><path d="M112.488 0V-120.4H155.66L179.568 -15.48H182.664V-120.4H205.024V0H161.852L137.944 -104.92H134.848V0Z" fill="var(--coral)"/><path d="M227.728 0V-120.4H277.264Q288.616 -120.4 297.302 -115.842Q305.988 -111.284 310.89 -103.028Q315.792 -94.772 315.792 -83.42V-81.012Q315.792 -69.832 310.718 -61.49Q305.644 -53.148 296.958 -48.59Q288.272 -44.032 277.264 -44.032H250.432V0ZM250.432 -64.672H275.028Q283.112 -64.672 288.1 -69.144Q293.088 -73.616 293.088 -81.356V-83.076Q293.088 -90.816 288.1 -95.288Q283.112 -99.76 275.028 -99.76H250.432Z" fill="var(--papel)"/></g><rect x="209" y="322" width="94" height="15" rx="7.5" fill="var(--tinta)"/></svg>`;
+const AGUA_META=64;
+const ymdCT=d=>d.toLocaleDateString("en-CA",{timeZone:"America/Chicago"});
+let DIA_HOY=ymdCT(new Date());
+let DIARIO={};
+try{if(!REAL){DIARIO=JSON.parse(localStorage.getItem("tnpDiario")||"{}")}}catch(e){}
+let diaSel=DIA_HOY,diaT=null;
+const diaAdd=(f,n)=>{const d=new Date(f+"T12:00:00");d.setDate(d.getDate()+n);return d.toLocaleDateString("en-CA")};
+const diaVacio=()=>({peso:"",agua_oz:0,comidas:[false,false,false,false,false],snacks:[false,false,false],ejercicio:false,suplementos:false,notas:""});
+const diaGet=f=>DIARIO[f]||diaVacio();
+function diaScore(d){const n=a=>(a||[]).filter(Boolean).length;let s=n(d.comidas)*8+n(d.snacks)*5+Math.round(Math.min(1,(+d.agua_oz||0)/AGUA_META)*20)+(d.ejercicio?10:0)+(d.suplementos?10:0)+(+d.peso>50?5:0);return Math.min(100,s)}
+const diaColor=s=>s>=85?"#5E9166":s>=60?"#2F7E8B":s>=30?"#C9A96A":"#F2705B";
+const diaMsg=s=>s>=85?"¡Día excelente!":s>=60?"Vas muy bien":s>=30?"Sigue así, tú puedes":s>0?"Buen comienzo":"Empieza tu día";
+const diaFmt=f=>{const t=new Date(f+"T12:00:00").toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"short"});return t.charAt(0).toUpperCase()+t.slice(1)};
+function diaProm(){let t=0,c=0;for(let i=0;i<7;i++){const f=diaAdd(DIA_HOY,-i);if(DIARIO[f]){t+=diaScore(DIARIO[f]);c++}}return c?Math.round(t/c):0}
+function diaHomeHTML(){const s=diaScore(diaGet(DIA_HOY));return `<button class="pt dyx" data-a="nav" data-p="diario"><span class="ptP">${s}</span><span class="ptT"><small class="tipK">Mi día</small><b>${s?`Llevas ${s} de 100 puntos hoy`:"Registra tu día"}</b><small>Peso, agua, comidas, snacks y más</small></span><span class="ptGo">Ver <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></button>`}
+function renderDiario(){const d=diaGet(diaSel),s=diaScore(d),C=2*Math.PI*40,col=diaColor(s);
+ const esHoy=diaSel===DIA_HOY,min=diaAdd(DIA_HOY,-7);
+ const sem=[...Array(7)].map((_,i)=>diaAdd(DIA_HOY,i-6));
+ const chk=(k,i,lbl)=>{const on=k==="comidas"||k==="snacks"?d[k][i]:d[k];return `<button class="dyChk ${i===undefined?'row':''} ${on?'on':''}" data-a="dyChk" data-p="${k}${i===undefined?'':':'+i}"><span class="bx">${on?ICON.check:''}</span>${lbl}</button>`};
+ const hist=Object.keys(DIARIO).sort().reverse().filter(f=>f!==diaSel).slice(0,14);
+ $("v-diario").innerHTML=`
+ <div class="hHead"><div class="brandRow">${BRAND_SVG}<span>Tu Nuevo Plan</span></div><div><h2>Progreso diario</h2><p>Registra tu día y suma puntos</p></div></div>
+ <div class="dyDate"><button data-a="dyDia" data-p="-1" ${diaSel<=min?'disabled':''}>‹</button><b><small>${esHoy?'Hoy':'Día anterior'}</small>${diaFmt(diaSel)}</b><button data-a="dyDia" data-p="1" ${esHoy?'disabled':''}>›</button></div>
+ <div class="dyScore"><div class="dyRing"><svg viewBox="0 0 100 100" width="92" height="92"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="10"/><circle cx="50" cy="50" r="40" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*s/100} ${C}" transform="rotate(-90 50 50)"/></svg><span id="dyN">${s}<small>DE 100</small></span></div>
+  <div style="flex:1;min-width:0"><h4 id="dyMsg">${diaMsg(s)}</h4><p>Tu promedio de los últimos 7 días: <b id="dyProm">${diaProm()}</b></p>
+  <div class="dyWeek">${sem.map(f=>{const v=DIARIO[f]?diaScore(DIARIO[f]):0;return `<i class="${f===diaSel?'hoy':''}" style="height:${Math.max(10,v)}%"></i>`}).join("")}</div>
+  <div class="dyWeekL">${sem.map(f=>`<span>${new Date(f+"T12:00:00").toLocaleDateString("es-MX",{weekday:"narrow"})}</span>`).join("")}</div></div></div>
+ <div class="dyCard"><h5>Peso de hoy <small>+5 puntos</small></h5><div class="dyPeso"><input id="dyPeso" type="number" inputmode="decimal" step="0.1" placeholder="Ej. 182.5" value="${d.peso||''}"><span>lb</span></div></div>
+ <div class="dyCard"><h5>Agua <small>Meta ${AGUA_META} oz · +20 puntos</small></h5><div class="dyAgua"><div class="n">${d.agua_oz||0}<small> oz</small></div><div class="bt"><button data-a="dyAgua" data-p="-8">−8</button><button data-a="dyAgua" data-p="8">+8</button><button data-a="dyAgua" data-p="16">+16</button></div></div><div class="dyBar"><i style="width:${Math.min(100,(d.agua_oz||0)/AGUA_META*100)}%"></i></div></div>
+ <div class="dyCard"><h5>Comidas <small>${d.comidas.filter(Boolean).length} de 5 · +8 c/u</small></h5><div class="dyChecks c5">${[0,1,2,3,4].map(i=>chk("comidas",i,"Comida "+(i+1))).join("")}</div></div>
+ <div class="dyCard"><h5>Snacks <small>${d.snacks.filter(Boolean).length} de 3 · +5 c/u</small></h5><div class="dyChecks c3">${[0,1,2].map(i=>chk("snacks",i,"Snack "+(i+1))).join("")}</div></div>
+ <div class="dyCard"><h5>Hábitos <small>+10 c/u</small></h5><div class="dyChecks c2">${chk("ejercicio",undefined,"Hice ejercicio")}${chk("suplementos",undefined,"Tomé mis suplementos")}</div></div>
+ <div class="dyCard dyNotas"><h5>Notas del día</h5><textarea id="dyNotas" placeholder="¿Cómo te sentiste hoy? Antojos, energía, sueño…">${(d.notas||"").replace(/</g,"&lt;")}</textarea></div>
+ <div class="dySave" id="dySave"></div>
+ ${hist.length?`<div class="dyCard"><h5>Días anteriores</h5>${hist.map(f=>{const v=diaScore(DIARIO[f]);const x=DIARIO[f];return `<div class="dyHist" data-a="dyIr" data-p="${f}"><div class="sc" style="background:${diaColor(v)}">${v}</div><div><b>${diaFmt(f)}</b><span>${x.comidas.filter(Boolean).length}/5 comidas · ${x.snacks.filter(Boolean).length}/3 snacks · ${x.agua_oz||0} oz${+x.peso?` · ${x.peso} lb`:''}</span></div></div>`}).join("")}</div>`:''}
+ <p class="note" style="margin-bottom:10px">Tu registro es personal y te ayuda a ver tu constancia. Lo que comes lo marca tu menú.</p>`;
+ const pe=$("dyPeso"),no=$("dyNotas");
+ pe.oninput=()=>{diaSet({peso:pe.value},false)};no.oninput=()=>{diaSet({notas:no.value},false)}}
+function diaSet(cambio,repintar=true){const d={...diaGet(diaSel),...cambio};DIARIO[diaSel]=d;
+ if(repintar){const y=window.scrollY;renderDiario();window.scrollTo(0,y)}else{const s=diaScore(d);const n=$("dyN");if(n)n.innerHTML=s+"<small>DE 100</small>";const m=$("dyMsg");if(m)m.textContent=diaMsg(s)}
+ const sv=$("dySave");if(sv)sv.textContent="Guardando…";clearTimeout(diaT);diaT=setTimeout(()=>diaGuardar(diaSel),700)}
+function diaGuardar(f){const d=DIARIO[f];if(!d)return;const ok=()=>{const sv=$("dySave");if(sv)sv.textContent="Guardado ✓";const p=$("dyProm");if(p)p.textContent=diaProm();renderHoy()};
+ if(!REAL){try{localStorage.setItem("tnpDiario",JSON.stringify(DIARIO))}catch(e){}ok();return}
+ fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({t:TOK,accion:"diario",fecha:f,peso:d.peso,agua_oz:d.agua_oz,comidas:d.comidas,snacks:d.snacks,ejercicio:d.ejercicio,suplementos:d.suplementos,notas:d.notas})})
+  .then(x=>x.json()).then(j=>{if(j&&j.ok)ok();else{const sv=$("dySave");if(sv)sv.textContent="No se pudo guardar. Intenta de nuevo"}})
+  .catch(()=>{const sv=$("dySave");if(sv)sv.textContent="Sin conexión. Se guarda cuando vuelvas a intentar"})}
+
+function renderAll(){renderTienda();renderHoy();renderMenu();renderRecetas();renderDiario();renderProgreso();renderTu();renderPausa()}
 
 document.body.addEventListener("click",e=>{
  const n=e.target.closest("#nav button");if(n){go(n.dataset.v);return}
@@ -1743,6 +1841,10 @@ document.body.addEventListener("click",e=>{
  if(a==="rec"){const r=REC[p];sheet(`<img src="https://app.tunuevoplan.com/plato-${p}.jpg" style="width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;margin-bottom:12px"><h3>${r.n}</h3><p class="sm">${r.p} g de proteína · ${r.min} min</p>
    <b style="font-size:13px">Ingredientes</b><ul class="lst">${r.ing.map(x=>`<li>${x}</li>`).join("")}</ul>
    <b style="font-size:13px;display:block;margin-top:12px">Cómo se hace</b><ul class="lst">${r.st.map((x,i)=>`<li><span style="font-weight:800;color:var(--coral)">${i+1}</span>${x}</li>`).join("")}</ul>`);return}
+ if(a==="dyChk"){const [k,i]=p.split(":");const d=diaGet(diaSel);if(i!==undefined){const arr=[...d[k]];arr[+i]=!arr[+i];diaSet({[k]:arr})}else diaSet({[k]:!d[k]});return}
+ if(a==="dyAgua"){const d=diaGet(diaSel);diaSet({agua_oz:Math.max(0,Math.min(400,(+d.agua_oz||0)+(+p)))});return}
+ if(a==="dyDia"){const n=diaAdd(diaSel,+p);if(n>DIA_HOY||n<diaAdd(DIA_HOY,-7))return;diaSel=n;renderDiario();return}
+ if(a==="dyIr"){if(p<diaAdd(DIA_HOY,-7)){toast("Solo puedes editar los últimos 7 días");}else{diaSel=p;renderDiario();window.scrollTo(0,0)}return}
  if(a==="recTab"||a==="recF"){recF=p;renderRecetas();return}
  if(a==="sbux"){const x=SBUX[+p];const pc=x.p*4,cc=x.c*4,fc=x.f*9,t=pc+cc+fc||1,C=2*Math.PI*40;let o=0;
   const arcs=[[pc,"#5E9166"],[cc,"#C9A96A"],[fc,"#F2705B"]].map(([v,c])=>{const l=v/t*C,r=`<circle cx="50" cy="50" r="40" fill="none" stroke="${c}" stroke-width="14" stroke-dasharray="${l} ${C}" stroke-dashoffset="${-o}" transform="rotate(-90 50 50)"/>`;o+=l;return r}).join("");
