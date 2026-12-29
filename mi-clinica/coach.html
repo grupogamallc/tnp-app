@@ -56,7 +56,7 @@ h1,h2,h3,b,button{font-family:"Plus Jakarta Sans",Inter,sans-serif}
 .tb button.on{background:#fff;color:var(--tinta);box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .pk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
 .pk div{background:var(--papel);border-radius:14px;padding:10px;text-align:center}
-.pk b{display:block;font-size:22px;font-weight:800}.pk span{font-size:11px;color:var(--gris);font-weight:600}
+.pk b{display:block;font-size:19px;font-weight:800}.pk span{font-size:11px;color:var(--gris);font-weight:600}
 .pc{border:1px solid var(--borde);border-radius:16px;padding:12px 14px;margin-bottom:12px}
 .pc h3{font-size:14px;font-weight:800;margin-bottom:8px;display:flex;justify-content:space-between}
 .pc h3 small{font-size:11px;color:var(--gris);font-weight:600}
@@ -198,17 +198,38 @@ async function progreso(id){const el=$("tPR");const hoy=ymd(new Date()),desde=dm
  const cnt=a=>(a||[]).filter(Boolean).length;
  const av=k=>n?D.reduce((t,d)=>t+cnt(d[k]),0)/n:0,dias=k=>D.filter(d=>d[k]).length;
  const agua=n?Math.round(D.reduce((t,d)=>t+(d.agua_oz||0),0)/n):0;
- let html=`<div class="pk"><div><b style="color:${sColor(prom)}">${n?prom:"—"}</b><span>Promedio 21 días</span></div><div><b>${n}<small style="font-size:13px;color:var(--gris)">/21</small></b><span>Días registrados</span></div><div><b>${M.length}</b><span>Mediciones InBody</span></div></div>`;
+ const tile=(v,lbl,sub,c)=>`<div><b style="color:${c||"var(--tinta)"}">${v}</b><span>${lbl}</span>${sub?`<small style="display:block;font-size:10.5px;color:var(--gris);margin-top:2px">${sub}</small>`:""}</div>`;
+ const pE=n?dias("ejercicio")/n:0,pS=n?dias("suplementos")/n:0,cA=av("comidas"),sA=av("snacks");
+ const pes=D.filter(d=>+d.peso>50).map(d=>+d.peso);const dPeso=pes.length>1?pes[0]-pes[pes.length-1]:null;
+ const fueraPlan=D.filter(d=>cnt(d.comidas)<4).length;
+ let html=`<div class="pk" style="grid-template-columns:repeat(4,1fr)">
+  ${tile(n?prom:"—","Promedio","de 100 pts",n?sColor(prom):"")}
+  ${tile(n+"/21","Días registrados",(21-n)+" sin registrar",rColor(n/21))}
+  ${tile(n?agua+" oz":"—","Agua al día","meta 64 oz",n?rColor(agua/64):"")}
+  ${tile(n?cA.toFixed(1)+"/5":"—","Comidas al día",n?fueraPlan+" días incompletos":"",n?rColor(cA/5):"")}
+  ${tile(n?sA.toFixed(1)+"/3":"—","Snacks al día","",n?rColor(sA/3):"")}
+  ${tile(n?dias("ejercicio")+"/"+n:"—","Caminó / ejercicio",n?Math.round(pE*100)+"% de los días":"",n?rColor(pE):"")}
+  ${tile(n?dias("suplementos")+"/"+n:"—","Suplementos",n?Math.round(pS*100)+"% de los días":"",n?rColor(pS):"")}
+  ${tile(dPeso!=null?(dPeso>0?"+":"")+dPeso.toFixed(1)+" lb":"—","Peso en su registro",M.length+" InBody",dPeso==null?"":dPeso<=0?"#3f8f5a":"#C13C22")}
+ </div>`;
+ /* oportunidades para la consulta */
+ const op=[];const notas=D.map(d=>d.notas||"").join(" ").toLowerCase();
+ if(n){
+  if(agua<48)op.push(["💧","Toma poca agua ("+agua+" oz al día)","Ofrécele <b>Hydra</b> para ayudarle a hidratarse y dale la meta de 64 oz."]);
+  if(pS<0.6)op.push(["💊","Se salta los suplementos ("+dias("suplementos")+" de "+n+" días)","Pregúntale si ya se le acabaron: resurtido de <b>Vita Total</b>, <b>Ignite</b>, <b>Interrupt</b> o <b>Perfect O</b>."]);
+  if(cA<4)op.push(["🍽️","Se salta comidas ("+cA.toFixed(1)+" de 5)","Ofrécele <b>Meal Replacement</b> para las comidas que no alcanza a hacer."]);
+  if(sA<2)op.push(["🍫","Casi no hace sus snacks ("+sA.toFixed(1)+" de 3)","Ofrécele <b>Wafers</b> o <b>Hot Chocolate</b> como snack práctico."]);
+  if(pE<0.4)op.push(["🚶‍♀️","Camina o hace ejercicio poco ("+dias("ejercicio")+" de "+n+" días)","Dale una meta de caminata y ofrécele apoyo de energía: <b>B12</b>, <b>NAD+</b> o <b>Ignite</b>."]);
+  if(/antoj|dulce|pan|ansiedad|hambre|tortilla|refresco/.test(notas))op.push(["🍩","En sus notas habla de antojos o hambre","Ofrécele <b>Interrupt</b> o <b>Ignite</b> y revisen juntas sus snacks."]);
+  if(/cansad|energ|sueño|dorm/.test(notas))op.push(["😴","En sus notas habla de cansancio o poca energía","Buen momento para ofrecer <b>B12</b> o <b>NAD+</b>."]);
+  if(21-n>10)op.push(["📱","Casi no usa su registro ("+n+" de 21 días)","Pídele que lo llene diario: así le ayudan mejor en cada consulta."]);
+ }
+ if(M.length>1){const z=M[M.length-1],y=M[M.length-2];if(z.peso>=y.peso)op.push(["⚖️","Su peso no bajó desde su InBody anterior","Ofrécele el paquete de <b>Skinny Shot</b> para darle un empujón."]);
+  if(z.ecw_tbw!=null&&+z.ecw_tbw>0.39)op.push(["🫖","ECW/TBW alto ("+z.ecw_tbw+")","Revisen su consumo de agua y sal; puedes ofrecerle <b>Reset Tea</b>."])}
+ html+=`<div class="pc" style="border-color:#f3c9bf;background:#fff8f6"><h3>💡 Oportunidades para esta consulta <small>${op.length?op.length+" sugerencias":""}</small></h3>${op.length?op.map(o=>`<div class="rw" style="align-items:flex-start;gap:10px"><span style="font-size:20px;line-height:1">${o[0]}</span><div style="flex:1"><b style="display:block;font-size:13px">${o[1]}</b><span style="font-weight:500;font-size:12.5px;color:#444">${o[2]}</span></div></div>`).join(""):`<div class="sub" style="margin:0">${n?"Va muy bien en todo. Felicítala y pregúntale si quiere reforzar con algún producto.":"Sin registro todavía. Pídele que llene su registro diario en la app."}</div>`}</div>`;
  if(!n)html+=`<div class="prev">Todavía no tiene registros diarios en su app en los últimos 21 días.</div>`;
  else{const sem=[...Array(21)].map((_,i)=>dmas(hoy,i-20));
-  html+=`<div class="pc"><h3>Puntaje diario <small>últimos 21 días</small></h3><div class="bars">${sem.map(f=>{const d=by[f];return `<i title="${f}" style="height:${d?Math.max(6,d.score):3}%;${d?`background:${sColor(d.score)}`:""}"></i>`}).join("")}</div><div class="bl"><span>Hace 21 días</span><span>Hoy</span></div></div>
-  <div class="pc"><h3>Dónde necesita ayuda <small>verde bien · coral trabajar</small></h3>
-   <div class="rw"><span>Comidas por día</span><b style="color:${rColor(av("comidas")/5)}">${av("comidas").toFixed(1)} de 5</b></div>
-   <div class="rw"><span>Snacks por día</span><b style="color:${rColor(av("snacks")/3)}">${av("snacks").toFixed(1)} de 3</b></div>
-   <div class="rw"><span>Agua por día</span><b style="color:${rColor(agua/64)}">${agua} oz de 64</b></div>
-   <div class="rw"><span>Días con ejercicio</span><b style="color:${rColor(dias("ejercicio")/n)}">${dias("ejercicio")} de ${n}</b></div>
-   <div class="rw"><span>Días con suplementos</span><b style="color:${rColor(dias("suplementos")/n)}">${dias("suplementos")} de ${n}</b></div>
-   <div class="rw"><span>Días sin registrar</span><b style="color:${rColor(n/21)}">${21-n} de 21</b></div></div>`}
+  html+=`<div class="pc"><h3>Puntaje diario <small>últimos 21 días</small></h3><div class="bars">${sem.map(f=>{const d=by[f];return `<i title="${f}" style="height:${d?Math.max(6,d.score):3}%;${d?`background:${sColor(d.score)}`:""}"></i>`}).join("")}</div><div class="bl"><span>Hace 21 días</span><span>Hoy</span></div></div>`}
  if(M.length){const a=M[0],z=M[M.length-1],df=(k,u)=>{const v=z[k]-a[k];return `${v>0?"+":""}${(+v).toFixed(1)}${u}`};
   html+=`<div class="pc"><h3>InBody <small>desde ${new Date(a.fecha+"T12:00:00").toLocaleDateString("es-MX",{day:"numeric",month:"short"})}</small></h3>
   ${M.length>1?`<div class="pk" style="grid-template-columns:repeat(4,1fr)"><div><b style="font-size:16px">${df("peso"," lb")}</b><span>Peso</span></div><div><b style="font-size:16px">${df("grasa"," lb")}</b><span>Grasa</span></div><div><b style="font-size:16px">${df("musc"," lb")}</b><span>Músculo</span></div><div><b style="font-size:16px">${df("visc","")}</b><span>Visceral</span></div></div>`:""}
