@@ -1432,6 +1432,16 @@ body[data-t=diario]{--tc:#C9A96A}
 .dyHist b{font-size:13px;color:var(--tinta);display:block}
 .dyHist span{font-size:11.5px;color:var(--gris)}
 .pt.dyx .ptP{background:linear-gradient(135deg,#C9A96A,#e3cf9d);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:var(--tinta)}
+
+/* visor del menú dentro de la app */
+#pdfV{position:fixed;inset:0;z-index:120;background:#2b2f38;display:none;flex-direction:column}
+#pdfV.on{display:flex}
+#pdfV .pvBar{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:var(--crema);border-bottom:1px solid var(--borde)}
+#pdfV .pvBar button{border:none;background:var(--tinta);color:var(--papel);font-family:inherit;font-weight:800;font-size:14px;border-radius:99px;padding:10px 16px;cursor:pointer;display:flex;align-items:center;gap:6px}
+#pdfV .pvBar b{font-size:13px;color:var(--tinta);flex:1;text-align:right}
+#pdfV .pvBody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 10px calc(20px + env(safe-area-inset-bottom))}
+#pdfV canvas{display:block;width:calc(100% * var(--z,1));max-width:none;height:auto;background:#fff;border-radius:6px;margin:0 auto 12px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#pdfV .pvMsg{color:#fff;text-align:center;font-size:14px;padding:40px 20px;line-height:1.5}
 </style>
 <div class="demoBar">PROTOTIPO</div>
 <div id="app">
@@ -1456,6 +1466,7 @@ body[data-t=diario]{--tc:#C9A96A}
 <div id="toast"></div>
 <button id="cartBar" data-a="verCart"></button>
 <div id="pausa"><div class="in" id="pzIn"></div></div>
+<div id="pdfV"><div class="pvBar"><button data-a="pdfCerrar">‹ Regresar a mi app</button><b></b><button data-a="pdfZoom" data-p="-1" aria-label="Alejar" style="padding:10px 14px">−</button><button data-a="pdfZoom" data-p="1" aria-label="Acercar" style="padding:10px 14px">+</button></div><div class="pvBody" id="pvBody"></div></div>
 </div>
 <script>
 const ICON={
@@ -1804,6 +1815,22 @@ function diaGuardar(f){const d=DIARIO[f];if(!d)return;const ok=()=>{const sv=$("
   .then(x=>x.json()).then(j=>{if(j&&j.ok)ok();else{const sv=$("dySave");if(sv)sv.textContent="No se pudo guardar. Intenta de nuevo"}})
   .catch(()=>{const sv=$("dySave");if(sv)sv.textContent="Sin conexión. Se guarda cuando vuelvas a intentar"})}
 
+/* ===== visor del menú (sin salir de la app) ===== */
+let PDFJS=null,pdfCache=null;
+function cargarPdfJs(){if(PDFJS)return Promise.resolve(PDFJS);return new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="pdf.min.js";
+ sc.onload=()=>{PDFJS=window.pdfjsLib;PDFJS.GlobalWorkerOptions.workerSrc="pdf.worker.min.js";ok(PDFJS)};sc.onerror=no;document.head.appendChild(sc)})}
+async function verMenu(){const v=$("pdfV"),b=$("pvBody");v.classList.add("on");document.body.style.overflow="hidden";
+ try{history.pushState({pdf:1},"")}catch(e){}
+ b.innerHTML='<div class="pvMsg">Abriendo tu menú…</div>';
+ try{const lib=await cargarPdfJs();
+  if(!pdfCache){const src=REAL?API+"?t="+encodeURIComponent(TOK)+"&pdf=1":MENU_PDF.url;const r=await fetch(src);if(!r.ok)throw new Error("http "+r.status);pdfCache=new Uint8Array(await r.arrayBuffer())}
+  const doc=await lib.getDocument({data:pdfCache.slice()}).promise;b.innerHTML="";
+  const w=Math.min(b.clientWidth-20,900)*2,dpr=Math.min(window.devicePixelRatio||1,2);b.style.setProperty("--z",1);
+  for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i);const vp0=pg.getViewport({scale:1});const vp=pg.getViewport({scale:w/vp0.width*dpr});
+   const c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;b.appendChild(c);await pg.render({canvasContext:c.getContext("2d"),viewport:vp}).promise}
+ }catch(err){b.innerHTML=`<div class="pvMsg">No pudimos abrir tu menú aquí.<br><br><a href="${REAL?API+"?t="+encodeURIComponent(TOK)+"&pdf=1":MENU_PDF.url}" style="color:#fff;font-weight:800">Ábrelo en otra ventana</a><br><br><small>Si no abre, llámanos al (972) 785-7171.</small></div>`}}
+window.addEventListener("popstate",()=>{const v=$("pdfV");if(v&&v.classList.contains("on")){v.classList.remove("on");document.body.style.overflow=""}});
+
 function renderAll(){renderTienda();renderHoy();renderMenu();renderRecetas();renderDiario();renderProgreso();renderTu();renderPausa()}
 
 document.body.addEventListener("click",e=>{
@@ -1811,7 +1838,9 @@ document.body.addEventListener("click",e=>{
  const el=e.target.closest("[data-a]");if(!el)return;const a=el.dataset.a,p=el.dataset.p;
  if(a==="cerrar"){closeSheet();return}
  if(a==="tip"){const t=tipSemana();sheet(`<div class="tipHero"><span>Tip de la semana</span><h3>${t[0]}</h3></div><p style="font-size:15px;line-height:1.55;margin-top:14px">${t[1]}</p><p class="note">Cada lunes te llega un tip nuevo.</p>`);return}
- if(a==="verPDF"){e.stopPropagation();if(!MENU_PDF.url){toast("Tu coach te manda tu menú en tu consulta");return}const w=window.open(MENU_PDF.url,"_blank");if(!w)location.href=MENU_PDF.url;return}
+ if(a==="verPDF"){e.stopPropagation();if(!MENU_PDF.url){toast("Tu coach te manda tu menú en tu consulta");return}verMenu();return}
+ if(a==="pdfZoom"){const b=$("pvBody");const z=Math.max(1,Math.min(3,(+getComputedStyle(b).getPropertyValue("--z")||1)+(+p)*0.5));b.style.setProperty("--z",z);return}
+ if(a==="pdfCerrar"){$("pdfV").classList.remove("on");document.body.style.overflow="";if(history.state&&history.state.pdf)history.back();return}
  if(a==="addCart"){e.stopPropagation();CART[p]=(CART[p]||0)+1;saveCart();renderTienda();toast("Agregado a tu carrito");return}
  if(a==="prod"){const x=PROD.find(q=>q.k===p);sheet(`<img src="${x.img}" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;background:#fff">
    <h3 style="margin-top:12px">${x.n}</h3><p class="sm">${x.s} · <b style="color:var(--tinta)">${money(x.pr)}</b></p><p style="font-size:13.5px;margin-bottom:8px">${x.d}</p>
